@@ -27,7 +27,7 @@ export const about = {
   ],
 }
 
-// Photos without a `src` show as a gap to fill. `label` doubles as alt text.
+// Photos without a `src` show as a gap to fill. `label` is the alt text.
 export type Photo = { label: string; src?: string; tilt: number; ratio: string }
 
 export const photos: Photo[] = [
@@ -49,9 +49,12 @@ export const steps = [
   { title: 'Travel', body: 'Hike around with 30 other teenagers' },
 ]
 
+// Questions without an `a` show the holding line until their answer is written.
+export const faqHolding = "We're still writing this."
+
 export const faq: { q: string; a?: string }[] = [
-  { q: 'What can I build?', a: 'Your own projects. If you want it to exist, it counts.' }, // TODO: confirm rules
-  { q: 'How are hours tracked?', a: 'Through Hackatime, which records time while you work on your project.' },
+  { q: 'What can I build?' },
+  { q: 'How are hours tracked?' },
   { q: 'Who can join?' },
   { q: 'Does it cost anything?' },
   { q: 'Where and when is basecamp?' },

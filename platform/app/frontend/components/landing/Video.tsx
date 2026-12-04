@@ -4,13 +4,13 @@ import { video } from '@/lib/landing'
 
 import { Tape } from './Doodles'
 
-// The launch video as a big print taped to the page. Nothing loads from YouTube until it is played.
+// The launch video, taped to the page like the photos. Nothing loads from YouTube until it is played.
 export default function Video() {
   const [playing, setPlaying] = useState(false)
   const ready = Boolean(video.youtubeId)
 
   return (
-    <figure className="relative -rotate-1 bg-[#fffaf0] p-3 pb-1 shadow-[0_18px_30px_-12px_rgb(74_36_18_/_0.5)] sm:p-4 sm:pb-2">
+    <figure className="relative -rotate-1 shadow-[0_18px_30px_-12px_rgb(74_36_18_/_0.5)]">
       <Tape className="-top-3.5 left-10 -rotate-6" />
       <Tape className="-top-3 right-12 rotate-6" />
 
@@ -42,7 +42,6 @@ export default function Video() {
         )}
       </div>
 
-      <div className="h-8 sm:h-11" />
     </figure>
   )
 }

@@ -45,22 +45,6 @@ body {
   filter: url(#pencil);
 }
 
-/* Land.tsx: held just above the page, then dropped onto it. */
-.land-held {
-  opacity: 0;
-  translate: 0 -1.5rem;
-  rotate: 4deg;
-  scale: 1.06;
-}
-
-.land-down {
-  transition:
-    opacity 0.25s ease-out,
-    translate 0.5s cubic-bezier(0.3, 1.6, 0.5, 1),
-    rotate 0.5s cubic-bezier(0.3, 1.6, 0.5, 1),
-    scale 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-
 @keyframes bob {
   50% {
     translate: 0 -0.5rem;

@@ -29,8 +29,7 @@ import {
 import Faq from '@/components/landing/Faq'
 import Footer from '@/components/landing/Footer'
 import Journey from '@/components/landing/Journey'
-import Land from '@/components/landing/Land'
-import Polaroid from '@/components/landing/Polaroid'
+import Photo from '@/components/landing/Photo'
 import SignupCard from '@/components/landing/SignupCard'
 import Video from '@/components/landing/Video'
 import { about, photos } from '@/lib/landing'
@@ -94,9 +93,7 @@ export default function Index() {
             <section id="video" className="relative mx-auto max-w-4xl scroll-mt-10">
               <Sparkle className="absolute -top-10 -left-8 hidden size-14 -rotate-12 text-ember sm:block" />
               <Compass className="absolute top-[42%] -left-44 hidden size-24 -rotate-12 text-river xl:block" />
-              <Land>
-                <Video />
-              </Land>
+              <Video />
               <Star className="absolute top-[14%] -right-36 hidden size-16 rotate-12 text-moss xl:block" />
               <PineTree className="absolute right-[6%] -bottom-36 hidden size-24 rotate-6 text-moss sm:block" />
             </section>
@@ -129,18 +126,10 @@ export default function Index() {
 
               <div className="relative mt-3 grid grid-cols-2 items-center gap-x-6 gap-y-12 sm:mt-0 sm:gap-x-16 sm:gap-y-16 md:px-10">
                 <Sparkle className="absolute -top-10 left-0 hidden size-12 -scale-x-100 text-ember md:block" />
-                <Land className="sm:mt-16">
-                  <Polaroid {...photos[0]} caption={false} />
-                </Land>
-                <Land delay={120} className="sm:w-4/5 sm:justify-self-end">
-                  <Polaroid {...photos[1]} caption={false} />
-                </Land>
-                <Land className="w-4/5 justify-self-center sm:w-3/5">
-                  <Polaroid {...photos[2]} caption={false} />
-                </Land>
-                <Land delay={120} className="sm:-mt-24">
-                  <Polaroid {...photos[3]} caption={false} />
-                </Land>
+                <Photo {...photos[0]} className="sm:mt-16" />
+                <Photo {...photos[1]} className="sm:w-4/5 sm:justify-self-end" />
+                <Photo {...photos[2]} className="w-4/5 justify-self-center sm:w-3/5" />
+                <Photo {...photos[3]} className="sm:-mt-24" />
                 <Star className="absolute -bottom-10 left-[44%] hidden size-14 -rotate-12 text-river sm:block" />
                 <Lantern className="absolute top-[40%] -right-28 hidden size-20 rotate-12 text-flag xl:block" />
                 <Signpost className="absolute -bottom-32 left-[4%] hidden size-24 -rotate-6 text-moss lg:block" />
