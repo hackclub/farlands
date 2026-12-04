@@ -7,8 +7,16 @@ export const hero = {
     'A Hack Club program for teenagers. Make your own projects, log your hours, and meet us at basecamp.', // TODO: confirm
 }
 
+// Set `youtubeId` when the launch video is up. `poster` is an optional still shown before it plays.
+export const video: { youtubeId?: string; poster?: string; caption: string } = {
+  caption: 'the launch video',
+}
+
 export const about = {
   heading: 'What is Farlands?',
+  signoff: 'See you out there,', // TODO: confirm
+  signature: 'the Farlands crew', // TODO: names
+
   body: [
     'Farlands is a long walk. You pick something you want to exist, and you build it, an hour at a time, until you have spent 100 hours making things.',
     'Everyone who gets there comes to basecamp: a few days outdoors with the other people who made the same walk.', // TODO: confirm wording, dates and place
@@ -25,11 +33,17 @@ export const photos: Photo[] = [
   { label: 'The canyon', tilt: 3, ratio: '3 / 2' },
 ]
 
+// The four stages of the program, left to right, matching the pixel-art strip.
+// Set `strip.src` once the art exists; it should be one wide image split into four equal parts.
+export const strip: { src?: string; alt: string } = {
+  alt: 'The walk, from the first block to basecamp',
+}
+
 export const steps = [
-  { title: 'Pick a project', body: 'Anything you want to make. Start one, or bring one you already have.' },
-  { title: 'Build and log', body: 'Your hours are tracked with Hackatime while you work.' },
-  { title: 'Reach 100 hours', body: 'Across as many projects as it takes.' },
-  { title: 'Come to basecamp', body: 'TODO: one line about the trip.' },
+  { title: 'Start', body: 'Pick something you want to make. Anything.' },
+  { title: 'Build', body: 'Work on it. Hackatime counts your hours as you go.' },
+  { title: 'Prize', body: 'TODO: one line about prizes along the way.' },
+  { title: 'Travel', body: 'TODO: one line about the trip at 100 hours.' },
 ]
 
 export const prizes: { label: string; src?: string }[] = [

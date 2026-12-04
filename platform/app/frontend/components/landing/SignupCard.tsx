@@ -50,6 +50,10 @@ export default function SignupCard() {
           </button>
         </form>
 
+        <a href="#video" className="mt-3 inline-block text-lg text-river underline decoration-wavy decoration-2 underline-offset-4">
+          or watch the video first ↓
+        </a>
+
         <p aria-live="polite" className="text-base text-flag [&:not(:empty)]:mt-3">
           {asked && 'Not open yet. Come back soon!'}
         </p>

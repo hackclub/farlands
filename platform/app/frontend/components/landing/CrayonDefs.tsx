@@ -1,10 +1,22 @@
+import { useEffect, useState } from 'react'
+
 // SVG filters shared by everything hand-drawn on the page. Render once.
+// The crayon filter "boils": its warp changes a few times a second, the way a line
+// wobbles in hand-drawn animation. It holds still for people who ask for less motion.
 export default function CrayonDefs() {
+  const [boil, setBoil] = useState(false)
+
+  useEffect(() => {
+    setBoil(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  }, [])
+
   return (
     <svg aria-hidden="true" className="pointer-events-none absolute size-0">
       <defs>
         <filter id="crayon" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="warp" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="warp">
+            {boil && <animate attributeName="seed" values="3;9;14" dur="0.75s" calcMode="discrete" repeatCount="indefinite" />}
+          </feTurbulence>
           <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" result="warped" />
           <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="8" result="grain" />
           <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.45" result="tooth" />
