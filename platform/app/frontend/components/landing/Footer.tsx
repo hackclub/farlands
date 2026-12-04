@@ -90,7 +90,7 @@ export default function Footer() {
                   >
                     <Board colour={sign.colour} left={board.left} />
                     <span
-                      className={`marker relative block pt-2 pb-1.5 font-block text-2xl font-black tracking-wide whitespace-nowrap text-white uppercase sm:pt-2.5 sm:pb-2 sm:text-3xl ${board.pad}`}
+                      className={`crayon relative block pt-2.5 pb-2 font-block text-xl tracking-wider whitespace-nowrap text-paper uppercase sm:pt-3 sm:pb-2.5 sm:text-2xl ${board.pad}`}
                     >
                       {sign.label}
                     </span>
