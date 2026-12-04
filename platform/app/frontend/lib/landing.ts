@@ -45,8 +45,8 @@ export const strip = {
 export const steps = [
   { title: 'Start', body: 'Pick something you want to make. Anything.' },
   { title: 'Build', body: 'Work on it. Hackatime counts your hours as you go.' },
-  { title: 'Prize', body: 'TODO: one line about prizes along the way.' },
-  { title: 'Travel', body: 'TODO: one line about the trip at 100 hours.' },
+  { title: 'Prize', body: 'Earn prizes along the way' },
+  { title: 'Travel', body: 'Hike around with 30 other teenagers' },
 ]
 
 export const faq: { q: string; a?: string }[] = [
