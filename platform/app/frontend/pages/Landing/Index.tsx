@@ -23,7 +23,6 @@ import {
   Signpost,
   Sparkle,
   Star,
-  Tent,
   Trail,
   TrailMap,
 } from '@/components/landing/Doodles'
@@ -184,7 +183,7 @@ export default function Index() {
             </section>
           </div>
 
-          <section className="relative px-6 pt-10 pb-32 text-center">
+          <section className="relative px-6 pt-10 pb-20 text-center">
             <div className="relative mx-auto mb-10 h-36 max-w-md sm:h-44">
               <Trail className="size-full text-ink/55" />
               <Cross className="absolute -right-2 -bottom-6 size-12 text-flag" />
@@ -200,10 +199,6 @@ export default function Index() {
               </a>
               <Sparkle className="absolute -top-8 -right-12 size-12 rotate-45 text-river" />
             </div>
-            <Tent className="mx-auto mt-24 w-28 -rotate-3 text-ink/60" />
-            <PineTree className="absolute right-[18%] bottom-56 hidden w-16 rotate-6 text-moss sm:block" />
-            <PineTree className="absolute bottom-24 left-[24%] hidden w-12 -rotate-6 text-moss sm:block" />
-            <Star className="absolute right-[30%] bottom-20 hidden size-10 rotate-12 text-ember lg:block" />
           </section>
 
           <Footer />
