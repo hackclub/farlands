@@ -111,7 +111,7 @@ export default function Index() {
                 ))}
                 <p className="mt-8 text-2xl text-ink/90">
                   {about.signoff}
-                  <span className="mt-2 block rotate-[-2deg] text-2xl leading-snug font-bold text-balance text-flag sm:text-3xl">
+                  <span className="mt-2 block rotate-[-2deg] font-block text-3xl leading-snug tracking-wide text-balance text-flag sm:text-4xl">
                     {about.signature}
                     <Star className="ml-2 inline-block size-9 -translate-y-1 rotate-12 text-ember" />
                   </span>
@@ -122,7 +122,7 @@ export default function Index() {
               <Backpack className="absolute top-[24rem] right-72 hidden w-24 -rotate-12 text-ember lg:block" />
               <Boot className="absolute top-[31rem] left-[38%] hidden size-20 rotate-6 text-ink/60 lg:block" />
 
-              <p className="mt-28 flex -rotate-2 items-start justify-center gap-3 text-2xl text-river sm:mt-36 sm:justify-end sm:gap-5 sm:pr-[18%] sm:text-3xl">
+              <p className="mt-28 flex -rotate-2 items-start justify-center gap-3 font-block text-3xl tracking-wide text-river sm:mt-36 sm:justify-end sm:gap-5 sm:pr-[18%] sm:text-4xl">
                 <Arrow className="mt-2 h-24 shrink-0 sm:h-32" />
                 {about.photosNote}
               </p>
@@ -155,7 +155,7 @@ export default function Index() {
 
             <section id="walk" className="relative mt-16 sm:mt-20">
               <BlockTitle className={`${title} rotate-1 sm:text-center`}>The walk</BlockTitle>
-              <p className="mt-5 text-xl text-river sm:hidden">swipe along it →</p>
+              <p className="mt-5 font-block text-2xl tracking-wide text-river sm:hidden">swipe along it →</p>
               <Sparkle className="absolute -top-2 right-[22%] hidden size-12 rotate-45 text-ember lg:block" />
               <div className="mt-10 sm:mt-14">
                 <Journey />

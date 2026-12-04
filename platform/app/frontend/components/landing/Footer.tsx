@@ -78,7 +78,7 @@ export default function Footer() {
           </BlockTitle>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/85 sm:text-xl">{footer.about}</p>
 
-          <div className="mt-[clamp(2rem,6svh,3.5rem)] flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-lg text-ink/75">
+          <div className="mt-[clamp(2rem,6svh,3.5rem)] flex flex-wrap items-center justify-between gap-x-8 gap-y-3 font-block text-xl tracking-wide text-ink/75">
             <p>Made with ♥︎ by teenagers, for teenagers at Hack Club</p>
             <a href="#top" className="text-river decoration-wavy decoration-1 underline-offset-4 hover:underline">
               back to top ↑

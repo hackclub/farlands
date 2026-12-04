@@ -1,12 +1,9 @@
 @import 'tailwindcss';
-@import '@fontsource/londrina-solid/400.css';
-@import '@fontsource/londrina-solid/900.css';
-@import '@fontsource-variable/shantell-sans/full.css';
 
 @theme {
-  /* Handwriting for everything read; hand-cut blocks for everything shouted. */
-  --font-sans: 'Shantell Sans Variable', ui-rounded, system-ui, sans-serif;
-  --font-block: 'Londrina Solid', Impact, sans-serif;
+  /* A bookish serif for everything read; hand-lettered capitals for everything shouted. */
+  --font-sans: 'p22-stanyan', Georgia, serif;
+  --font-block: 'moonblossom', 'Comic Sans MS', cursive;
 
   --color-paper: #f8d9b2;
   --color-paper-deep: #ecc594;

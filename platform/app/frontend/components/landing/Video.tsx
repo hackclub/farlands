@@ -37,12 +37,12 @@ export default function Video() {
                 <path d="M6 3.5 20 12 6 20.5Z" />
               </svg>
             </span>
-            {!ready && <span className="absolute bottom-5 text-lg text-paper/70">video coming soon</span>}
+            {!ready && <span className="absolute bottom-5 font-block text-xl tracking-wide text-paper/70">video coming soon</span>}
           </button>
         )}
       </div>
 
-      <figcaption className="py-2 text-center text-lg text-ink/70">{video.caption}</figcaption>
+      <figcaption className="py-2 text-center font-block text-xl tracking-wide text-ink/70">{video.caption}</figcaption>
     </figure>
   )
 }
