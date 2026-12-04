@@ -13,19 +13,26 @@ const BOARDS = [
 
 const pen = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', vectorEffect: 'non-scaling-stroke' } as const
 
-// One board, pointing right (flipped for the ones that point left): a darker copy set down and
-// across for its thickness, the board coloured in, outlined, and gone over with a few quick strokes.
+// One board, pointing right (flipped for the ones that point left): a dark copy set down and
+// across for its thickness, the board coloured in solid, outlined, and gone over with a few quick strokes.
 const PLANK = 'M5 8 C 60 4, 120 7, 170 5 L196 31 L171 56 C 120 53, 60 57, 6 54 C 3 40, 3 22, 5 8 Z'
 
 function Board({ colour, left }: { colour: string; left: boolean }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 200 60" preserveAspectRatio="none" className={`crayon absolute inset-0 size-full overflow-visible text-ink/75 ${left ? '-scale-x-100' : ''}`}>
-      <path d={PLANK} transform="translate(4 7)" className="fill-ink/70" />
-      <path d={PLANK} className={colour} {...pen} fill={undefined} strokeWidth="4" />
-      <path d="M12 12 C 60 9, 110 11, 160 10" {...pen} strokeWidth="2.5" />
-      <path d="M14 22 L30 12 M14 34 L44 13" {...pen} strokeWidth="4" className="text-paper/45" />
-      <path d="M150 50 L172 42 M128 51 L162 38" {...pen} strokeWidth="4" className="text-ink/25" />
-    </svg>
+    <span aria-hidden="true" className={`absolute inset-0 ${left ? '-scale-x-100' : ''}`}>
+      {/* Laid down solid first, so nothing behind shows through the crayon's grain. */}
+      <svg viewBox="0 0 200 60" preserveAspectRatio="none" className="pencil absolute inset-0 size-full overflow-visible">
+        <path d={PLANK} transform="translate(4 7)" className="fill-ink" />
+        <path d={PLANK} className={colour} />
+        <path d={PLANK} className="fill-ink/15" />
+      </svg>
+      <svg viewBox="0 0 200 60" preserveAspectRatio="none" className="crayon absolute inset-0 size-full overflow-visible text-ink/85">
+        <path d={PLANK} className={colour} {...pen} fill={undefined} strokeWidth="4" />
+        <path d="M12 12 C 60 9, 110 11, 160 10" {...pen} strokeWidth="2.5" />
+        <path d="M14 22 L30 12 M14 34 L44 13" {...pen} strokeWidth="4" className="text-paper/40" />
+        <path d="M150 50 L172 42 M128 51 L162 38" {...pen} strokeWidth="4" className="text-ink/30" />
+      </svg>
+    </span>
   )
 }
 
@@ -68,7 +75,7 @@ export default function Footer() {
         <nav aria-label="Footer" className={`absolute left-[53%] w-72 -translate-x-1/2 pt-5 pb-7 sm:pt-6 sm:pb-9 sm:left-[74%] ${LEDGE}`}>
           {/* The post: two wobbly sides, coloured in, with some grain and grass at its foot. */}
           <svg aria-hidden="true" viewBox="0 0 40 300" preserveAspectRatio="none" className="crayon absolute top-0 bottom-0 left-1/2 h-full w-10 -translate-x-1/2 rotate-1 overflow-visible text-ink/75">
-            <path d="M13 6 C 16 2, 25 2, 27 6 C 29 100, 26 200, 28 298 L12 298 C 14 200, 11 100, 13 6 Z" className="fill-ink/55" {...pen} fill={undefined} strokeWidth="3.5" />
+            <path d="M13 6 C 16 2, 25 2, 27 6 C 29 100, 26 200, 28 298 L12 298 C 14 200, 11 100, 13 6 Z" className="fill-[#7a4a2c]" {...pen} fill={undefined} strokeWidth="3.5" />
             <path d="M18 30 C 19 60, 17 90, 18 120 M22 150 C 23 190, 21 230, 22 270" {...pen} strokeWidth="2.5" className="text-ink/40" />
             <path d="M2 298 L7 284 M8 298 L10 288 M31 298 L33 286 M36 298 L40 288" {...pen} strokeWidth="3" className="text-moss" />
           </svg>

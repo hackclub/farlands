@@ -22,7 +22,7 @@ export const about = {
 
   body: [
     'Farlands is a long walk. You pick something you want to work on and pass through different realms to bring it to reality.',
-    'At the end, you reach the land far beyond.',
+    "Once you've spent 100 hours building things, you reach the land far beyond.",
     'Everyone who gets there comes to the hike: a few days outdoors with the other people who made the same walk.',
   ],
 }

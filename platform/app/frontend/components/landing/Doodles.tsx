@@ -207,6 +207,17 @@ export function Lantern({ className = '' }: Stroke) {
   )
 }
 
+// A log to sit on by the fire.
+export function Log({ className = '' }: Stroke) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 140 80" className={`crayon ${className}`}>
+      <path d="M30 26 C 60 22, 96 24, 118 28 C 132 32, 132 58, 118 62 C 96 66, 60 64, 30 60" {...line} strokeWidth="5" />
+      <path d="M30 26 C 16 28, 14 58, 30 60 C 44 58, 44 28, 30 26 M30 37 C 25 39, 25 48, 30 50" {...line} strokeWidth="5" />
+      <path d="M62 36 L92 37 M70 50 L108 50 M96 28 L104 18 L112 22" {...line} strokeWidth="4" />
+    </svg>
+  )
+}
+
 // One marshmallow on a stick, held out to the fire.
 export function Marshmallow({ className = '' }: Stroke) {
   const offbeat = useOffbeat()

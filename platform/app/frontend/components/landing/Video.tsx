@@ -20,6 +20,7 @@ const TUBE =
 // Nothing loads from YouTube until it is played.
 export default function Video() {
   const [playing, setPlaying] = useState(false)
+  const [set, setSet] = useState({ playing: false, muted: false })
   const ready = Boolean(video.youtubeId)
 
   return (
@@ -29,10 +30,12 @@ export default function Video() {
         <path d="M70 732 C 300 722, 700 738, 930 728" {...line} strokeWidth="5" className="text-ink/40" />
 
         {/* Aerials */}
-        <path d="M498 98 L390 12 M502 98 L624 24" {...line} strokeWidth="7" />
+        <g className="twitch">
+          <path d="M498 98 L390 12 M502 98 L624 24" {...line} strokeWidth="7" />
+          <circle cx="390" cy="12" r="11" fill="currentColor" />
+          <circle cx="624" cy="24" r="11" fill="currentColor" />
+        </g>
         <path d="M446 118 C 452 80, 548 80, 554 118 Z" fill="currentColor" stroke="currentColor" strokeWidth="6" strokeLinejoin="round" />
-        <circle cx="390" cy="12" r="11" fill="currentColor" />
-        <circle cx="624" cy="24" r="11" fill="currentColor" />
 
         {/* Splayed legs */}
         <path d="M168 606 L122 722 L152 725 L240 608 Z M760 608 L848 725 L878 722 L832 606 Z" className="fill-flag/80" stroke="currentColor" strokeWidth="6" strokeLinejoin="round" />
@@ -60,14 +63,14 @@ export default function Video() {
           strokeLinejoin="round"
         />
 
-        {/* Tuning dial, with its marks */}
+        {/* Tuning dial, with its marks. Its needle goes round while the video plays. */}
         <path d="M904 160 C 934 160, 953 182, 952 210 C 951 238, 930 257, 902 256 C 874 255, 855 234, 856 207 C 857 181, 876 161, 908 162" className="fill-paper" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-        <path d="M903 208 L924 178" {...line} strokeWidth="8" />
+        <path d="M903 208 L924 178" {...line} strokeWidth="8" className={set.playing ? 'tuning' : ''} style={{ transformOrigin: '903px 208px' }} />
         <path d="M903 140 L903 150 M962 172 L954 178 M972 210 L962 210 M846 174 L853 179 M836 210 L846 210" {...line} strokeWidth="4" />
 
-        {/* Volume */}
+        {/* Volume: the needle drops when the sound is off. */}
         <path d="M903 292 C 924 292, 938 307, 937 327 C 936 347, 921 360, 901 359 C 881 358, 868 343, 869 324 C 870 306, 884 292, 906 294" className="fill-paper" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-        <path d="M903 326 L882 310" {...line} strokeWidth="8" />
+        <path d="M903 326 L882 310" {...line} strokeWidth="8" style={{ transformOrigin: '903px 326px', transform: `rotate(${set.muted ? -75 : 0}deg)`, transition: 'transform 0.3s steps(3)' }} />
 
         {/* Three little buttons */}
         <path d="M862 392 L882 391 L883 411 L863 412 Z M893 392 L913 391 L914 411 L894 412 Z M924 392 L944 391 L945 411 L925 412 Z" className="fill-paper" stroke="currentColor" strokeWidth="5" strokeLinejoin="round" />
@@ -78,7 +81,7 @@ export default function Video() {
 
       <div className="absolute top-[19.87%] left-[5%] aspect-video w-[76%] overflow-hidden rounded-[5.5%/9.8%] bg-ink shadow-[inset_0_0_2.5rem_rgb(0_0_0_/_0.55)] sm:shadow-[inset_0_0_4rem_rgb(0_0_0_/_0.55)]">
         {file ? (
-          <Player src={file} />
+          <Player src={file} onState={setSet} />
         ) : playing && ready ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0`}

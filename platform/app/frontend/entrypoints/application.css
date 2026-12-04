@@ -122,6 +122,30 @@ body {
   }
 }
 
+/* Video.tsx: the aerials give a shiver every so often, and the tuning needle ticks round. */
+@keyframes twitch {
+  0%,
+  84%,
+  100% {
+    transform: rotate(0deg);
+  }
+  88% {
+    transform: rotate(-2.5deg);
+  }
+  92% {
+    transform: rotate(2deg);
+  }
+  96% {
+    transform: rotate(-1deg);
+  }
+}
+
+@keyframes tuning {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes nudge-down {
   50% {
     transform: translateY(0.4rem);
@@ -163,6 +187,15 @@ body {
     transform-box: fill-box;
     transform-origin: 50% 50%;
     animation: needle 4s steps(6) infinite;
+  }
+
+  .twitch {
+    transform-origin: 500px 98px;
+    animation: twitch 7s steps(1) infinite;
+  }
+
+  .tuning {
+    animation: tuning 9s steps(12) infinite;
   }
 
   .nudge-down {

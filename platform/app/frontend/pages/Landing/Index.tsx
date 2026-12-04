@@ -14,6 +14,7 @@ import {
   Compass,
   Cross,
   Lantern,
+  Log,
   Marshmallow,
   Mountains,
   Pickaxe,
@@ -23,6 +24,7 @@ import {
   Signpost,
   Sparkle,
   Star,
+  Tent,
   TrailMap,
 } from '@/components/landing/Doodles'
 import Faq from '@/components/landing/Faq'
@@ -162,7 +164,7 @@ export default function Index() {
                 <BlockTitle className={title}>{about.heading}</BlockTitle>
                 {about.body.map((paragraph) => (
                   <p key={paragraph} className="mt-6 text-[1.75rem] leading-relaxed text-ink/90">
-                    <Circled text={paragraph} phrase="100 hours" />
+                    <Circled text={paragraph} phrase="building things" />
                   </p>
                 ))}
                 <p className="mt-8 text-[1.75rem] text-ink/90">
@@ -180,6 +182,7 @@ export default function Index() {
               <Waypoint className={`top-[30rem] left-[86%] ${wide}`} />
 
               <Mountains className="absolute top-24 right-4 hidden w-64 rotate-3 text-ink/60 lg:block" />
+              <Tent className="absolute top-[17.5rem] right-4 hidden w-24 -rotate-3 text-flag lg:block" />
               <Backpack className="absolute top-[24rem] right-72 hidden w-24 -rotate-12 text-ember lg:block" />
               <Boot className="absolute top-[31rem] left-[38%] hidden size-20 rotate-6 text-ink/60 lg:block" />
 
@@ -204,7 +207,11 @@ export default function Index() {
             </section>
 
             <div className="relative mx-auto mt-20 h-40 max-w-xl sm:mt-28 sm:h-56">
-              <Stretch />
+              {/* Narrower screens get a small turn of the same loop round the tree. */}
+              <Waypoint start className="top-[6%] left-[7.5%] xl:hidden" />
+              <Waypoint className="top-[30%] left-[28%] xl:hidden" />
+              <Trace className="top-8 right-14 sm:top-10 sm:right-16 xl:hidden" points={LOOP.map(([x, y]) => [x * 0.42, y * 0.42])} />
+              <Waypoint className="top-[94%] left-[12%] xl:hidden" />
               <Trace className={`top-10 right-16 ${wide}`} points={LOOP} />
               <Waypoint className={`top-[95%] left-[5%] ${wide}`} />
               <PineTree className="absolute top-0 right-6 size-16 rotate-6 text-moss sm:size-20" />
@@ -230,6 +237,7 @@ export default function Index() {
               <Waypoint className={`top-[80%] left-[50%] ${wide}`} />
               <Waypoint className={`top-full left-[-30%] ${wide}`} />
               <div className="absolute top-0 right-0 flex rotate-3 items-end lg:-right-28">
+                <Log className="mr-1 hidden w-20 -rotate-6 text-ink/60 sm:block" />
                 <Campfire className="size-16 text-ember sm:size-20" />
                 <Marshmallow className="-ml-2 size-12 -scale-x-100 text-ink/60 sm:size-14" />
               </div>
