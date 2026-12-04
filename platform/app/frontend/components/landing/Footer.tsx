@@ -93,6 +93,10 @@ function Drawn({ viewBox, className, colour, children }: { viewBox: string; clas
         </svg>
         <svg viewBox={viewBox} className="sketch absolute inset-0 size-full overflow-visible">
           {children}
+          {/* Gone over a second time, a little off the first, the way a quick sketch is. */}
+          <g transform="translate(1.5 -1.5) rotate(1.6)" opacity="0.45">
+            {children}
+          </g>
         </svg>
       </span>
     </span>
@@ -107,6 +111,10 @@ function River() {
       <svg {...box} className={`sketch text-river ${sheet}`}>
         <path d={WATER} className="fill-river/65" />
         <path d={BANKS} {...stroke} strokeWidth="4" />
+        <path d={BANKS} {...stroke} strokeWidth="2.5" transform="translate(3 4)" opacity="0.5" />
+        {/* Darker streaks in the water, under the moving current. */}
+        <path d={STRANDS[1]} {...stroke} strokeWidth="3" strokeDasharray="70 110" transform="translate(0 5)" opacity="0.45" />
+        <path d={STRANDS[2]} {...stroke} strokeWidth="3" strokeDasharray="50 130" strokeDashoffset="-60" transform="translate(0 -4)" opacity="0.45" />
         {/* Stones and grass, scattered along both banks. */}
         <path d={STONES} {...stroke} fill={undefined} strokeWidth="3" className="fill-paper-deep text-ink/65" />
         <path d={GRASS} {...stroke} strokeWidth="3" className="text-moss" />
@@ -135,7 +143,7 @@ const JUNIPER = {
   head: 'M50 70 C 30 75, 14 62, 23 49 C 12 39, 25 22, 40 27 C 46 12, 67 13, 71 27 C 87 25, 93 44, 81 52 C 90 65, 71 77, 50 70 Z',
 }
 
-function Juniper({ className }: { className: string }) {
+function Juniper({ className, ground }: { className: string; ground?: boolean }) {
   return (
     <Drawn
       viewBox="0 0 100 100"
@@ -147,6 +155,7 @@ function Juniper({ className }: { className: string }) {
         </>
       }
     >
+      {ground && <path d="M28 98 C 42 96, 60 99, 76 97 M30 98 L27 90 M70 98 L74 91" {...ink} strokeWidth="4" className="text-ink/45" />}
       <path d={JUNIPER.trunk} {...ink} strokeWidth="5" className="text-ink/70" />
       <g className="text-moss">
         <path d={JUNIPER.head} {...ink} strokeWidth="5" />
@@ -174,6 +183,7 @@ function Cottonwood({ className }: { className: string }) {
         </>
       }
     >
+      <path d="M34 128 C 52 126, 74 129, 92 127 M38 128 L35 119 M84 128 L88 120 M44 128 L44 122" {...ink} strokeWidth="4" className="text-ink/45" />
       <path d="M53 127 C 56 110, 52 98, 56 84 M69 127 C 66 112, 65 100, 67 86 M58 100 L62 116" {...ink} strokeWidth="5" className="text-ink/70" />
       <g className="text-moss">
         <path d={COTTONWOOD.head} {...ink} strokeWidth="5" />
@@ -239,8 +249,10 @@ function Camp({ className }: { className: string }) {
         <path d="M107 86 L137 78 M107 78 L137 86" {...ink} strokeWidth="4.5" />
       </g>
       {/* A few quick strokes across each tent, light on one side and dark on the other. */}
-      <path d="M22 60 L34 40 M28 66 L40 46 M172 66 L182 50" {...ink} strokeWidth="3.5" className="text-paper/45" />
-      <path d="M62 50 L72 66 M204 54 L214 70" {...ink} strokeWidth="3.5" className="text-ink/35" />
+      <path d="M20 62 L34 40 M27 68 L41 44 M36 68 L42 58 M170 68 L182 50 M177 72 L186 58" {...ink} strokeWidth="3.5" className="text-paper/45" />
+      <path d="M58 44 L70 64 M64 44 L76 66 M202 52 L214 70 M208 54 L218 70" {...ink} strokeWidth="3.5" className="text-ink/35" />
+      {/* The ground they are pitched on. */}
+      <path d="M2 74 C 30 72, 60 75, 92 73 M150 78 C 176 76, 206 79, 234 77 M98 90 C 112 88, 132 91, 148 89" {...ink} strokeWidth="3" className="text-ink/40" />
       <path d={CAMP.flame} {...ink} strokeWidth="3" className="smoulder text-flag" />
       <path d="M121 38 C 115 30, 127 26, 121 18 C 117 12, 125 8, 123 2" {...ink} strokeWidth="2.5" className="waft text-ink/40" />
     </Drawn>
@@ -275,9 +287,9 @@ export default function Footer() {
         </Skyline>
 
         {/* Trees along the ridge, and birds over the peak. */}
-        <Ponderosa className="sway-slow absolute bottom-[20%] left-[2.5%] hidden w-9 sm:block" />
-        <Juniper className="sway-slow absolute bottom-[23%] left-[7%] hidden w-11 sm:block" />
-        <Juniper className="sway-slow absolute bottom-[15%] left-[92%] hidden w-12 sm:block" />
+        <Ponderosa className="sway-slow absolute bottom-[calc(19.5%-3px)] left-[3.5%] -ml-[18px] hidden w-9 sm:block" />
+        <Juniper className="sway-slow absolute bottom-[calc(21.5%-3px)] left-[8%] -ml-[22px] hidden w-11 sm:block" />
+        <Juniper className="sway-slow absolute bottom-[calc(18.7%-3px)] left-[92.7%] -ml-6 hidden w-12 sm:block" />
         <Birds className="absolute top-[6%] left-[42%] hidden w-24 text-ink/55 sm:block" />
 
         <nav aria-label="Footer" className={`absolute left-[53%] w-72 -translate-x-1/2 pt-5 pb-7 sm:pt-6 sm:pb-9 sm:left-[74%] ${LEDGE}`}>
@@ -336,7 +348,7 @@ export default function Footer() {
       <div className="pointer-events-none absolute inset-x-0 top-[calc(clamp(13rem,34svh,18rem)*0.6)] hidden h-0 lg:block">
         <River />
         <Cottonwood className="sway-slow absolute top-[44px] left-[66.5%] w-16" />
-        <Juniper className="sway-slow absolute top-[236px] left-[66.5%] w-10" />
+        <Juniper ground className="sway-slow absolute top-[236px] left-[66.5%] w-10" />
         <Camp className="absolute top-[100px] right-[4%] w-56 xl:w-64" />
       </div>
     </footer>
