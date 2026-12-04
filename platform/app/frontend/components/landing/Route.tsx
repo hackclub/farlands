@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 
-type Point = { x: number; y: number }
-type Leg = { d: string; left: number; top: number; width: number; height: number; from: number; to: number }
+type Point = { x: number; y: number; bold: boolean }
+type Leg = { d: string; left: number; top: number; width: number; height: number; from: number; to: number; bold: boolean }
 
 const PAD = 16
 const DASH = 16
@@ -11,38 +11,21 @@ const GAP = 18
 // A spot the trail passes through. Put these wherever the page has room for it; the trail is
 // drawn through whichever of them are showing, so different screen sizes can take different ways.
 // `start` picks the pencil up and begins a new stretch from here.
-export function Waypoint({ className = '', start = false, style }: { className?: string; start?: boolean; style?: CSSProperties }) {
-  return <i aria-hidden="true" data-route={start ? 'start' : 'on'} style={style} className={`pointer-events-none absolute size-0 ${className}`} />
+// `bold` goes over the trail again between two such points, for a stretch that is meant to be read.
+export function Waypoint({ className = '', start = false, bold = false, style }: { className?: string; start?: boolean; bold?: boolean; style?: CSSProperties }) {
+  return <i aria-hidden="true" data-route={start ? 'start' : 'on'} data-bold={bold || undefined} style={style} className={`pointer-events-none absolute size-0 ${className}`} />
 }
 
 // A run of waypoints placed together: `points` are pixel offsets from wherever `className` puts it.
+// A third number of 1 marks a point as bold.
 export function Trace({ className = '', points }: { className?: string; points: number[][] }) {
   return (
     <span aria-hidden="true" className={`pointer-events-none absolute size-0 ${className}`}>
-      {points.map(([x, y], index) => (
-        <Waypoint key={index} style={{ left: x, top: y }} />
+      {points.map(([x, y, bold], index) => (
+        <Waypoint key={index} bold={bold === 1} style={{ left: x, top: y }} />
       ))}
     </span>
   )
-}
-
-// Points for one full turn of the trail, the way a pen loops when it wanders: it arrives travelling
-// towards `heading` (degrees clockwise from due right), goes once round and carries on the same way.
-export function loop(heading: number, radius: number, clockwise = true) {
-  const turn = (clockwise ? 1 : -1) * (Math.PI / 3)
-  const h = (heading * Math.PI) / 180
-  const side = clockwise ? 1 : -1
-  const centre = { x: -Math.sin(h) * radius * side, y: Math.cos(h) * radius * side }
-  const points: number[][] = []
-
-  // Six points round the circle, set between where it arrives and where it leaves.
-  for (let k = 0; k < 6; k++) {
-    const cos = Math.cos(turn * (k + 0.5))
-    const sin = Math.sin(turn * (k + 0.5))
-    points.push([centre.x + (-centre.x * cos + centre.y * sin), centre.y + (-centre.x * sin - centre.y * cos)])
-  }
-
-  return points.map(([x, y]) => [Math.round(x), Math.round(y)])
 }
 
 // Smooth curve through the points: each one leans towards its neighbours.
@@ -54,8 +37,8 @@ function legsThrough(points: Point[]): Leg[] {
     const a = points[i]
     const b = points[i + 1]
     const after = points[Math.min(i + 2, points.length - 1)]
-    const c1 = { x: a.x + (b.x - before.x) / 5, y: a.y + (b.y - before.y) / 5 }
-    const c2 = { x: b.x - (after.x - a.x) / 5, y: b.y - (after.y - a.y) / 5 }
+    const c1 = { ...a, x: a.x + (b.x - before.x) / 5, y: a.y + (b.y - before.y) / 5 }
+    const c2 = { ...b, x: b.x - (after.x - a.x) / 5, y: b.y - (after.y - a.y) / 5 }
 
     const xs = [a.x, b.x, c1.x, c2.x]
     const ys = [a.y, b.y, c1.y, c2.y]
@@ -71,6 +54,7 @@ function legsThrough(points: Point[]): Leg[] {
       height: Math.max(...ys) - top + PAD,
       from: a.y,
       to: b.y,
+      bold: a.bold && b.bold,
     })
   }
 
@@ -99,7 +83,7 @@ export default function Route({ className = '' }: { className?: string }) {
         if (!mark.getClientRects().length) return
         const box = mark.getBoundingClientRect()
         if (mark.dataset.route === 'start' || !stretches.length) stretches.push([])
-        stretches[stretches.length - 1].push({ x: box.left - origin.left, y: box.top - origin.top })
+        stretches[stretches.length - 1].push({ x: box.left - origin.left, y: box.top - origin.top, bold: 'bold' in mark.dataset })
       })
 
       // Legs are walked in order, each one beginning no higher than the last one ended.
@@ -197,9 +181,9 @@ export default function Route({ className = '' }: { className?: string }) {
             mask={`url(#route-${i})`}
             fill="none"
             stroke="currentColor"
-            strokeWidth="5"
+            strokeWidth={leg.bold ? 8 : 5}
             strokeLinecap="round"
-            strokeDasharray={`${DASH} ${GAP}`}
+            strokeDasharray={leg.bold ? `${DASH} 12` : `${DASH} ${GAP}`}
           />
         </svg>
       ))}
