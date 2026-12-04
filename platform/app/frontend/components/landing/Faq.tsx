@@ -1,18 +1,23 @@
 import { faq } from '@/lib/landing'
 
+import { Scribble } from './Doodles'
+
 export default function Faq() {
   return (
-    <div className="divide-y-2 divide-ink/15 border-y-2 border-ink/15">
+    <div>
       {faq.map((item) => (
-        <details key={item.q} className="group">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-xl font-semibold [&::-webkit-details-marker]:hidden">
+        <div key={item.q} className="relative">
+          <details className="group">
+          <summary className="flex cursor-pointer list-none items-baseline justify-between gap-4 pt-5 pb-4 text-2xl font-bold [&::-webkit-details-marker]:hidden">
             {item.q}
-            <span aria-hidden="true" className="font-block text-3xl leading-none text-ember transition-transform group-open:rotate-45">
+            <span aria-hidden="true" className="font-block text-4xl leading-none font-black text-ember transition-transform group-open:rotate-45">
               +
             </span>
           </summary>
-          <p className="max-w-[60ch] pb-6 text-lg text-ink/80">{item.a}</p>
-        </details>
+          <p className={`pb-6 text-xl ${item.a ? 'text-ink/80' : 'text-ink/45'}`}>{item.a ?? '(we are still writing this one)'}</p>
+          </details>
+          <Scribble className="pointer-events-none absolute bottom-0 left-0 h-2.5 w-full text-ink/50" />
+        </div>
       ))}
     </div>
   )
