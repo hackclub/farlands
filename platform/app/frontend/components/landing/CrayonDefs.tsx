@@ -28,7 +28,7 @@ export default function CrayonDefs() {
           <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="warp">
             {boil && <animate attributeName="seed" values="3;9;14" dur="0.75s" calcMode="discrete" repeatCount="indefinite" />}
           </feTurbulence>
-          <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" />
+          <feDisplacementMap in="SourceGraphic" in2="warp" scale="2" />
         </filter>
 
         <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%">
