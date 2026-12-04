@@ -225,7 +225,11 @@ const CAMP = {
   red: 'M46 14 L9 72 L84 72 Z',
   green: 'M192 28 L159 76 L227 76 Z',
   doors: 'M46 34 L35 72 L57 72 Z M192 46 L183 76 L202 76 Z',
-  flame: 'M122 82 C 109 72, 117 59, 122 48 C 126 59, 136 70, 125 82 Z',
+  // The fire is the page's own campfire doodle, shrunk to sit between the tents and coloured in.
+  fire: 'translate(88 28) scale(0.58)',
+  flame: 'M60 14 C 84 42, 90 66, 62 84 C 30 70, 42 46, 52 36 C 54 46, 58 50, 62 52 C 66 40, 64 26, 60 14 Z',
+  heart: 'M62 58 C 72 66, 70 76, 62 82 C 52 76, 52 68, 56 62 C 58 64, 60 62, 62 58 Z',
+  logs: 'M26 104 L94 88 M28 88 L96 104',
 }
 
 function Camp({ className }: { className: string }) {
@@ -238,23 +242,34 @@ function Camp({ className }: { className: string }) {
           <path d={CAMP.red} className="fill-flag" />
           <path d={CAMP.green} className="fill-moss" />
           <path d={CAMP.doors} className="fill-ink/55" />
-          <path d={CAMP.flame} className="smoulder fill-ember" />
-          <path d="M122 80 C 117 74, 120 68, 122 63 C 124 68, 128 74, 123 80 Z" className="smoulder fill-[#ffd27a]" />
+          <g transform={CAMP.fire}>
+            <g className="smoulder">
+              <path d={CAMP.flame} className="fill-ember" />
+              <path d={CAMP.heart} className="fill-[#f7b955]" />
+            </g>
+          </g>
         </>
       }
     >
       <g className="text-ink/85">
         <path d={`${CAMP.red} M46 14 L42 5 M46 14 L51 5`} {...ink} strokeWidth="3.5" />
         <path d={`${CAMP.green} M192 28 L188 19 M192 28 L197 20`} {...ink} strokeWidth="3.5" />
-        <path d="M107 86 L137 78 M107 78 L137 86" {...ink} strokeWidth="4.5" />
+        <path d={CAMP.logs} transform={CAMP.fire} {...ink} strokeWidth="8" />
       </g>
       {/* A few quick strokes across each tent, light on one side and dark on the other. */}
       <path d="M20 62 L34 40 M27 68 L41 44 M36 68 L42 58 M170 68 L182 50 M177 72 L186 58" {...ink} strokeWidth="3.5" className="text-paper/45" />
       <path d="M58 44 L70 64 M64 44 L76 66 M202 52 L214 70 M208 54 L218 70" {...ink} strokeWidth="3.5" className="text-ink/35" />
       {/* The ground they are pitched on. */}
       <path d="M2 74 C 30 72, 60 75, 92 73 M150 78 C 176 76, 206 79, 234 77 M98 90 C 112 88, 132 91, 148 89" {...ink} strokeWidth="3" className="text-ink/40" />
-      <path d={CAMP.flame} {...ink} strokeWidth="3" className="smoulder text-flag" />
-      <path d="M121 38 C 115 30, 127 26, 121 18 C 117 12, 125 8, 123 2" {...ink} strokeWidth="2.5" className="waft text-ink/40" />
+      <g transform={CAMP.fire}>
+        <g className="smoulder">
+          <path d={CAMP.flame} {...ink} strokeWidth="6" className="text-flag" />
+          <path d="M52 56 L58 70 M72 50 L68 64" {...ink} strokeWidth="5" className="text-flag/60" />
+        </g>
+      </g>
+      {/* Sparks, and a thread of smoke. */}
+      <path d="M108 40 L106 35 M138 44 L141 39 M131 30 L132 25" {...ink} strokeWidth="2.5" className="twinkle origin-center text-ember [transform-box:fill-box]" />
+      <path d="M122 28 C 116 22, 128 18, 122 11 C 118 6, 126 3, 124 -3" {...ink} strokeWidth="2.5" className="waft text-ink/40" />
     </Drawn>
   )
 }
