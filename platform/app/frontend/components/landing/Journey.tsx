@@ -1,35 +1,23 @@
 import { steps, strip } from '@/lib/landing'
 
-import BlockTitle from './BlockTitle'
-import { Cross } from './Doodles'
-
 // The whole program as one side-on strip, read left to right: start, build, prize, travel.
 // The art is a single wide pixel-art image; the four captions sit under its four quarters.
 // On a phone the strip is wider than the screen and you walk along it by swiping.
 export default function Journey() {
   return (
-    <div className="-mx-6 overflow-x-auto px-6 pb-4 [scrollbar-width:none] sm:mx-0 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
-      <div className="w-[56rem] sm:w-auto">
+    <div className="-mx-6 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:mx-0 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
+      <div className="w-[52rem] sm:w-auto">
         {strip.src ? (
           <img src={strip.src} alt={strip.alt} loading="lazy" className="pixelated w-full" />
         ) : (
-          <div role="img" aria-label="Pixel art strip to come" className="relative grid aspect-[5/1] grid-cols-4 bg-paper-deep/50">
-            {steps.map((step, index) => (
-              <div key={step.title} className={`relative ${index > 0 ? 'border-l-2 border-dashed border-ink/20' : ''}`}>
-                <Cross className="absolute inset-0 m-auto size-1/3 text-ink/15" />
-              </div>
-            ))}
-            <span className="absolute inset-x-0 bottom-2 text-center text-base text-ink/50">pixel art strip goes here</span>
-          </div>
+          <div className="flex aspect-[5/1] items-end rounded-2xl bg-paper-deep p-4 text-sm text-ink/50">Pixel art strip</div>
         )}
 
-        <ol className="mt-6 grid grid-cols-4">
-          {steps.map((step, index) => (
-            <li key={step.title} className="px-3 text-center">
-              <BlockTitle as="h3" className={`text-4xl sm:text-5xl ${index % 2 ? 'rotate-2' : '-rotate-2'}`}>
-                {step.title}
-              </BlockTitle>
-              <p className="mx-auto mt-3 max-w-[14rem] text-lg text-ink/80">{step.body}</p>
+        <ol className="mt-5 grid grid-cols-4 gap-4">
+          {steps.map((step) => (
+            <li key={step.title}>
+              <h3 className="font-block text-4xl leading-none uppercase">{step.title}</h3>
+              <p className="mt-2 max-w-[15rem] text-lg text-ink/80">{step.body}</p>
             </li>
           ))}
         </ol>
