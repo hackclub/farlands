@@ -82,6 +82,25 @@ body {
   }
 }
 
+/* WalkStrip.tsx: a sheet of frames stacked top to bottom, stepped through one frame at a time. */
+.walk-strip {
+  background: var(--still) 0 0 / 100% 100% no-repeat;
+}
+
+@keyframes walk-strip {
+  to {
+    background-position-y: var(--travel);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .walk-strip-loop {
+    background-image: var(--sheet);
+    background-size: 100% calc(var(--frames) * 100%);
+    animation: walk-strip var(--loop) steps(var(--frames)) infinite;
+  }
+}
+
 /* Pixel art is never smoothed. */
 .pixelated {
   image-rendering: pixelated;

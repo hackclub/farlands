@@ -8,8 +8,7 @@ import sunset from '@/assets/landing/photos/sunset.webp'
 
 export const hero = {
   tagline: 'Build for 100 hours. Walk to the Farlands.',
-  blurb:
-    'A Hack Club program for teenagers. Make your own projects, log your hours, and meet us at basecamp.', // TODO: confirm
+  blurb: ['A Hack Club program for teenagers.', 'Work on projects, and join us for a hike.'],
 }
 
 // Set `youtubeId` when the launch video is up. `poster` is an optional still shown before it plays.
@@ -17,13 +16,13 @@ export const video: { youtubeId?: string; poster?: string } = {}
 
 export const about = {
   heading: 'What is Farlands?',
-  signoff: 'See you out there,', // TODO: confirm
+  signoff: 'See you out there,',
   signature: 'Fiona, Manan, Kartikey, Daamin and Evan',
   photosNote: 'pics from our previous hike!',
 
   body: [
-    'Farlands is a long walk. You pick something you want to exist, and you build it, an hour at a time, until you have spent 100 hours making things.',
-    'Everyone who gets there comes to basecamp: a few days outdoors with the other people who made the same walk.', // TODO: confirm wording, dates and place
+    'Farlands is a long walk. You pick something you want to work on and pass through different realms to bring it to reality. At the end, you reach the land far beyond.',
+    'Everyone who gets there comes to the hike: a few days outdoors with the other people who made the same walk.',
   ],
 }
 
@@ -37,10 +36,9 @@ export const photos: Photo[] = [
   { label: 'Packing up camp among the pines', src: camp, tilt: 3, ratio: '16 / 9' },
 ]
 
-// The four stages of the program, left to right, matching the pixel-art strip.
-// Set `strip.src` once the art exists; it should be one wide image split into four equal parts.
-export const strip: { src?: string; alt: string } = {
-  alt: 'The walk, from the first block to basecamp',
+// The four stages of the program, left to right, matching the four scenes of the pixel-art strip.
+export const strip = {
+  alt: 'Orpheus sets out from camp, builds at a workbench, finds a chest with Heidi, and walks to the canyon gate.',
 }
 
 export const steps = [

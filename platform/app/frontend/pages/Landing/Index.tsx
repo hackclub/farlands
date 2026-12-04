@@ -155,7 +155,7 @@ export default function Index() {
 
             <section id="walk" className="relative mt-16 sm:mt-20">
               <BlockTitle className={`${title} rotate-1 sm:text-center`}>The walk</BlockTitle>
-              <p className="mt-5 font-block text-2xl tracking-wide text-river sm:hidden">swipe along it →</p>
+              <p className="mt-5 font-block text-2xl tracking-wide text-river min-[1200px]:hidden">swipe along it →</p>
               <Sparkle className="absolute -top-2 right-[22%] hidden size-12 rotate-45 text-ember lg:block" />
               <div className="mt-10 sm:mt-14">
                 <Journey />

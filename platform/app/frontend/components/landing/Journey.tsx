@@ -1,19 +1,20 @@
-import { steps, strip } from '@/lib/landing'
+import { steps } from '@/lib/landing'
 
 import BlockTitle from './BlockTitle'
 import { Cross } from './Doodles'
+import WalkStrip, { hasWalkStrip, STRIP_WIDTH } from './WalkStrip'
 
 // The whole program as one side-on strip, read left to right: start, build, prize, travel.
-// The art is a single wide pixel-art image; the four captions sit under its four quarters.
-// On a phone the strip is wider than the screen and you walk along it by swiping.
+// The strip has a fixed pixel width and the four captions sit under its four scenes.
+// Where the screen is narrower than the strip, you walk along it by swiping.
 export default function Journey() {
   return (
-    <div className="-mx-6 overflow-x-auto px-6 pb-4 [scrollbar-width:none] sm:mx-0 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
-      <div className="w-[56rem] sm:w-auto">
-        {strip.src ? (
-          <img src={strip.src} alt={strip.alt} loading="lazy" className="pixelated w-full" />
+    <div className="-mx-6 overflow-x-auto px-6 pb-4 [scrollbar-width:none] min-[1200px]:overflow-visible min-[1200px]:px-0 [&::-webkit-scrollbar]:hidden">
+      <div style={{ width: STRIP_WIDTH }}>
+        {hasWalkStrip ? (
+          <WalkStrip />
         ) : (
-          <div role="img" aria-label="Pixel art strip to come" className="relative grid aspect-[5/1] grid-cols-4 bg-paper-deep/50">
+          <div role="img" aria-label="Pixel art strip to come" className="relative grid aspect-[384/80] grid-cols-4 bg-paper-deep/50">
             {steps.map((step, index) => (
               <div key={step.title} className={`relative ${index > 0 ? 'border-l-2 border-dashed border-ink/20' : ''}`}>
                 <Cross className="absolute inset-0 m-auto size-1/3 text-ink/15" />
