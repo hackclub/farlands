@@ -1,3 +1,4 @@
+import camp from '@/assets/landing/photos/camp.webp'
 import group from '@/assets/landing/photos/group.webp'
 import rocks from '@/assets/landing/photos/rocks.webp'
 import sunset from '@/assets/landing/photos/sunset.webp'
@@ -35,7 +36,7 @@ export const photos: Photo[] = [
   { label: 'Hikers climbing a pile of boulders', src: rocks, tilt: -8, ratio: '16 / 10' },
   { label: 'The group sitting on a rock above a forest', src: group, tilt: 4, ratio: '3 / 2' },
   { label: 'Hikers on a trail at sunset', src: sunset, tilt: -3, ratio: '3 / 4' },
-  { label: 'Photo to come', tilt: 3, ratio: '3 / 2' },
+  { label: 'Packing up camp among the pines', src: camp, tilt: 3, ratio: '16 / 9' },
 ]
 
 // The four stages of the program, left to right, matching the pixel-art strip.
