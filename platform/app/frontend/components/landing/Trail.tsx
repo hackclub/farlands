@@ -1,40 +1,66 @@
 import { steps } from '@/lib/landing'
 
-// The program as a dotted trail across the map, ending at an X.
+import BlockTitle from './BlockTitle'
+import { Cross, Ring } from './Doodles'
+
+const CRAYONS = ['text-river', 'text-moss', 'text-ember', 'text-flag']
+
+// The program drawn as a route on the map: a dotted line wandering from stop to stop
+// and ending at the X.
 export default function Trail() {
   return (
     <div className="relative">
+      {/* Wide screens: the line swings left and right between stops. */}
       <svg
         aria-hidden="true"
-        viewBox="0 0 1200 120"
+        viewBox="0 0 100 100"
         preserveAspectRatio="none"
-        className="absolute top-0 left-0 hidden h-28 w-full text-ink/45 md:block"
+        className="pencil absolute inset-0 hidden size-full text-ink/55 md:block"
       >
         <path
-          d="M50 70 C 150 10, 230 120, 320 70 S 520 10, 620 65 S 820 120, 905 70"
+          d="M17.5 8 C 17.5 21, 82.5 7, 82.5 20.5 M82.5 27.5 C 82.5 40, 17.5 27, 17.5 40 M17.5 47 C 17.5 60, 82.5 46, 82.5 59.5 M82.5 66.5 C 82.5 78, 50 70, 50 83"
           fill="none"
           stroke="currentColor"
           strokeWidth="5"
           strokeLinecap="round"
-          strokeDasharray="2 18"
+          strokeDasharray="1 16"
           vectorEffect="non-scaling-stroke"
         />
       </svg>
 
-      <ol className="grid gap-10 md:grid-cols-4 md:gap-8 md:pt-32">
-        {steps.map((step, index) => (
-          <li key={step.title} className="relative border-l-4 border-dotted border-ink/35 pl-5 md:border-0 md:pl-0">
-            <span
-              className={`flex size-11 items-center justify-center border-4 border-ink text-xl font-extrabold md:absolute md:-top-24 ${
-                index === steps.length - 1 ? 'rotate-6 bg-flag text-white' : '-rotate-3 bg-white/70'
-              }`}
+      <ol className="relative">
+        {steps.map((step, index) => {
+          const right = index % 2 === 1
+          return (
+            <li
+              key={step.title}
+              className="relative border-l-4 border-dotted border-ink/40 pb-12 pl-6 md:h-56 md:border-0 md:p-0"
             >
-              {index === steps.length - 1 ? '✕' : index + 1}
-            </span>
-            <h3 className="mt-3 text-xl font-extrabold md:mt-0">{step.title}</h3>
-            <p className="mt-1 text-ink/75">{step.body}</p>
-          </li>
-        ))}
+              <div
+                className={`md:absolute md:top-[4%] md:flex md:w-[44%] md:items-start md:gap-5 ${
+                  right ? 'md:right-[13%] md:flex-row-reverse md:text-right' : 'md:left-[13%]'
+                }`}
+              >
+                <span className="relative flex size-16 shrink-0 items-center justify-center">
+                  <Ring className={`absolute inset-0 size-full ${CRAYONS[index % CRAYONS.length]}`} />
+                  <span className="font-block text-3xl font-black">{index + 1}</span>
+                </span>
+                <div className="mt-2 md:mt-1">
+                  <h3 className="text-2xl font-bold">{step.title}</h3>
+                  <p className="mt-1 text-lg text-ink/75">{step.body}</p>
+                </div>
+              </div>
+            </li>
+          )
+        })}
+
+        <li className="relative flex flex-col items-center pt-4 text-center md:h-64 md:justify-end md:pt-0">
+          <Cross className="size-24 text-flag" />
+          <BlockTitle as="p" className="mt-2 text-7xl sm:text-8xl">
+            100 hours
+          </BlockTitle>
+          <p className="mt-3 text-xl text-ink/75">and you are there.</p>
+        </li>
       </ol>
     </div>
   )

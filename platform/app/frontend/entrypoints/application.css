@@ -1,8 +1,12 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource/londrina-solid/400.css';
+@import '@fontsource/londrina-solid/900.css';
+@import '@fontsource-variable/shantell-sans/full.css';
 
 @theme {
-  --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  /* Handwriting for everything read; hand-cut blocks for everything shouted. */
+  --font-sans: 'Shantell Sans Variable', ui-rounded, system-ui, sans-serif;
+  --font-block: 'Londrina Solid', Impact, sans-serif;
 
   --color-paper: #f8d9b2;
   --color-paper-deep: #ecc594;
@@ -11,6 +15,7 @@
   --color-flag: #bf2f1b;
   --color-river: #1f8fd0;
   --color-moss: #6b7a2a;
+  --color-tape: #f3e6c4;
 }
 
 html {
@@ -20,4 +25,14 @@ html {
 body {
   background: var(--color-paper);
   color: var(--color-ink);
+  font-variation-settings: 'BNCE' 14, 'INFM' 55, 'SPAC' 4;
+}
+
+/* Lines and shapes drawn "by hand": warped and grainy like the crayon doodles on the paper. */
+.crayon {
+  filter: url(#crayon);
+}
+
+.pencil {
+  filter: url(#pencil);
 }
