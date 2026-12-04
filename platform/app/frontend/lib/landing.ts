@@ -60,3 +60,58 @@ export const faq: { q: string; a?: string }[] = [
   { q: 'Where and when is basecamp?' },
   { q: 'Can I work with friends?' },
 ]
+
+// The footer: who Hack Club is, and where to go next.
+export type FooterLink = { label: string; href: string }
+
+export const footer: { columns: { title: string; links: FooterLink[] }[]; proof: FooterLink[]; press: FooterLink[]; watch: FooterLink } = {
+  columns: [
+    {
+      title: 'Farlands',
+      links: [
+        { label: 'Sign up', href: '#top' },
+        { label: 'Watch the video', href: '#video' },
+        { label: 'The walk', href: '#walk' },
+        { label: 'Questions', href: '#faq' },
+      ],
+    },
+    {
+      title: 'Hack Club',
+      links: [
+        { label: 'Philosophy', href: 'https://hackclub.com/philosophy/' },
+        { label: 'Our Team & Board', href: 'https://hackclub.com/team/' },
+        { label: 'Branding', href: 'https://hackclub.com/brand/' },
+        { label: 'Donate', href: 'https://hackclub.com/philanthropy/' },
+      ],
+    },
+    {
+      title: 'Community',
+      links: [
+        { label: 'Join our Slack', href: 'https://hackclub.com/slack/' },
+        { label: 'Clubs', href: 'https://hackclub.com/clubs/' },
+        { label: 'Hackathons', href: 'https://hackathons.hackclub.com/' },
+        { label: 'Community Events', href: 'https://events.hackclub.com/' },
+        { label: 'Jams', href: 'https://jams.hackclub.com/' },
+        { label: 'Workshops', href: 'https://workshops.hackclub.com/' },
+      ],
+    },
+    {
+      title: 'Fine print',
+      links: [
+        { label: 'Code of Conduct', href: 'https://hackclub.com/conduct/' },
+        { label: 'Privacy Policy', href: 'https://hackclub.com/privacy-and-terms' },
+      ],
+    },
+  ],
+  proof: [
+    { label: 'sent 30 teen hackers hiking the Pacific Crest Trail', href: 'https://www.youtube.com/watch?v=ufMUJ9D1fi8' },
+    { label: 'hosted a hackathon for the worst ideas', href: 'https://www.youtube.com/watch?v=8iM1W8kXrQA' },
+    { label: 'ran the largest hardware hackathon at GitHub HQ', href: 'https://www.youtube.com/watch?v=kaEFv7e49mo' },
+  ],
+  press: [
+    { label: 'The Wall Street Journal', href: 'https://www.wsj.com/articles/teen-hackers-try-to-convince-parents-they-are-up-to-good-11569922200' },
+    { label: 'CBS News', href: 'https://www.cbsnews.com/sanfrancisco/news/hack-club-hosts-teen-coders-san-francisco/' },
+    { label: 'NASA.gov', href: 'https://www.nasa.gov/learning-resources/space-out-this-summer-with-variety-of-nasa-stem-activities/' },
+  ],
+  watch: { label: 'on stage with AMD CEO Lisa Su at CES', href: 'https://www.youtube.com/live/UbfAhFxDomE?t=7033' },
+}

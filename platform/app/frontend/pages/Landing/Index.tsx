@@ -28,6 +28,7 @@ import {
   TrailMap,
 } from '@/components/landing/Doodles'
 import Faq from '@/components/landing/Faq'
+import Footer from '@/components/landing/Footer'
 import Journey from '@/components/landing/Journey'
 import Land from '@/components/landing/Land'
 import Polaroid from '@/components/landing/Polaroid'
@@ -183,7 +184,7 @@ export default function Index() {
             </section>
           </div>
 
-          <section className="relative px-6 pt-10 pb-40 text-center">
+          <section className="relative px-6 pt-10 pb-32 text-center">
             <div className="relative mx-auto mb-10 h-36 max-w-md sm:h-44">
               <Trail className="size-full text-ink/55" />
               <Cross className="absolute -right-2 -bottom-6 size-12 text-flag" />
@@ -205,13 +206,7 @@ export default function Index() {
             <Star className="absolute right-[30%] bottom-20 hidden size-10 rotate-12 text-ember lg:block" />
           </section>
 
-          <footer className="px-6 pb-14 text-center text-xl text-ink/70">
-            Farlands is a{' '}
-            <a href="https://hackclub.com" className="font-bold text-flag underline decoration-wavy decoration-2 underline-offset-4">
-              Hack Club
-            </a>{' '}
-            program.
-          </footer>
+          <Footer />
         </div>
       </main>
     </>
