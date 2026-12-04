@@ -12,7 +12,7 @@ The Rails app lives in `platform/`. Run every command from there. The repo root 
 platform/
   app/frontend/
     entrypoints/   Vite entrypoints (inertia.tsx, application.css)
-    pages/         Inertia pages, one folder per controller (Home/Index.tsx)
+    pages/         Inertia pages, one folder per controller (Landing/Index.tsx)
     components/
     layouts/
     lib/
