@@ -29,7 +29,7 @@ import Faq from '@/components/landing/Faq'
 import Footer from '@/components/landing/Footer'
 import Journey from '@/components/landing/Journey'
 import Photo from '@/components/landing/Photo'
-import Route, { Waypoint } from '@/components/landing/Route'
+import Route, { loop, Trace, Waypoint } from '@/components/landing/Route'
 import SignupCard from '@/components/landing/SignupCard'
 import Video from '@/components/landing/Video'
 import { about, photos } from '@/lib/landing'
@@ -49,6 +49,26 @@ const BEND = [
 ]
 
 // `end` places the last point by class instead, for a stretch that has somewhere exact to finish.
+// Beside the questions the trail writes one of its own: it swings in from the left, goes over
+// the top and down the stem, through the dot, and carries on.
+const ASK = [
+  [-185, -45],
+  [-232, 30],
+  [-216, 104],
+  [-188, 126],
+  [-170, 72],
+  [-150, 22],
+  [-108, 0],
+  [-64, 18],
+  [-44, 62],
+  [-60, 108],
+  [-94, 138],
+  [-102, 175],
+  [-102, 220],
+  [-102, 256],
+  [-84, 312],
+]
+
 function Stretch({ flip = false, end }: { flip?: boolean; end?: string }) {
   return BEND.map(([x, y], index) => {
     const last = end && index === BEND.length - 1
@@ -116,6 +136,7 @@ export default function Index() {
               <Compass className="absolute top-[42%] -left-44 hidden size-24 -rotate-12 text-river xl:block" />
               <Video />
               <Waypoint start className={`top-[100.5%] left-[44%] ${wide}`} />
+              <Trace className={`top-[calc(100%+6.5rem)] left-[57%] ${wide}`} points={loop(55, 50, false)} />
               <Star className="absolute top-[14%] -right-36 hidden size-16 rotate-12 text-moss xl:block" />
               <PineTree className="absolute right-[6%] -bottom-36 hidden size-24 rotate-6 text-moss sm:block" />
             </section>
@@ -201,8 +222,9 @@ export default function Index() {
             </div>
 
             <section id="faq" className="relative mx-auto mt-16 max-w-3xl sm:mt-20">
-              <Waypoint className={`top-[20%] -left-10 ${wide}`} />
-              <Waypoint className={`top-[60%] -left-16 ${wide}`} />
+              <Trace className={`top-0 left-0 ${wide}`} points={ASK} />
+              <span aria-hidden="true" className={`crayon absolute top-[248px] left-[-110px] size-4 rounded-full bg-ink/55 ${wide}`} />
+              <Waypoint className={`top-[70%] -left-14 ${wide}`} />
               <Waypoint className={`top-full -left-8 ${wide}`} />
               <BlockTitle className={`${title} rotate-1`}>Questions</BlockTitle>
               <QuestionMark className="absolute -top-8 right-2 h-28 rotate-12 text-river sm:right-10 sm:h-36" />
@@ -217,10 +239,11 @@ export default function Index() {
           <section className="relative px-6 pt-10 pb-20 text-center">
             <div className="relative mx-auto mb-10 h-36 max-w-md sm:h-44">
               <Stretch end="right-4 bottom-0" />
+              <Trace className={`top-[-65%] left-[-22%] ${wide}`} points={loop(42, 50)} />
               <Waypoint className={`top-[10%] left-[10%] ${wide}`} />
               <Waypoint className={`top-1/2 left-1/2 ${wide}`} />
               <Waypoint className={`right-4 bottom-0 ${wide}`} />
-              <Cross className="absolute -right-2 -bottom-6 size-12 rotate-12 text-flag" />
+              <Cross className="absolute -right-2 -bottom-6 size-12 rotate-[24deg] text-flag" />
             </div>
             <Backpack className="absolute top-24 left-[12%] hidden w-20 rotate-12 text-ember lg:block" />
             <BlockTitle className="text-7xl sm:text-9xl">Start walking</BlockTitle>
