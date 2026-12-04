@@ -23,13 +23,17 @@ export const about = {
   ],
 }
 
-// Swap `src` in when the real photos arrive. `label` doubles as alt text.
+import group from '@/assets/landing/photos/group.webp'
+import rocks from '@/assets/landing/photos/rocks.webp'
+import sunset from '@/assets/landing/photos/sunset.webp'
+
+// Photos without a `src` show as a gap to fill. `label` doubles as alt text.
 export type Photo = { label: string; src?: string; tilt: number; ratio: string }
 
 export const photos: Photo[] = [
-  { label: 'The Trail (video still)', tilt: -8, ratio: '16 / 10' },
-  { label: 'Group photo', tilt: 4, ratio: '3 / 2' },
-  { label: 'Campfire', tilt: -3, ratio: '1 / 1' },
+  { label: 'Up the rocks', src: rocks, tilt: -8, ratio: '16 / 10' },
+  { label: 'Group photo', src: group, tilt: 4, ratio: '3 / 2' },
+  { label: 'Sunset on the trail', src: sunset, tilt: -3, ratio: '3 / 4' },
   { label: 'The canyon', tilt: 3, ratio: '3 / 2' },
 ]
 
