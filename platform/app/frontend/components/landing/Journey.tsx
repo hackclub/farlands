@@ -2,6 +2,7 @@ import { steps } from '@/lib/landing'
 
 import BlockTitle from './BlockTitle'
 import { Cross } from './Doodles'
+import { Waypoint } from './Route'
 import WalkStrip, { hasWalkStrip, STRIP_WIDTH } from './WalkStrip'
 
 // The whole program as one side-on strip, read left to right: start, build, prize, travel.
@@ -12,7 +13,13 @@ export default function Journey() {
     <div className="-mx-6 overflow-x-auto px-6 pb-4 [scrollbar-width:none] min-[1200px]:overflow-visible min-[1200px]:px-0 [&::-webkit-scrollbar]:hidden">
       <div style={{ width: STRIP_WIDTH }}>
         {hasWalkStrip ? (
-          <WalkStrip />
+          <div className="relative">
+            {/* On wide screens the trail comes in at one end of the strip's own path, runs under its ground and leaves at the other. */}
+            <Waypoint className="top-[30%] -left-14 hidden xl:block" />
+            <Waypoint className="top-[81%] left-1 hidden xl:block" />
+            <Waypoint className="top-[81%] right-1 hidden xl:block" />
+            <WalkStrip />
+          </div>
         ) : (
           <div role="img" aria-label="Pixel art strip to come" className="relative grid aspect-[384/80] grid-cols-4 bg-paper-deep/50">
             {steps.map((step, index) => (

@@ -48,8 +48,12 @@ const BEND = [
   [93, 94],
 ]
 
-function Stretch({ flip = false }: { flip?: boolean }) {
-  return BEND.map(([x, y], index) => <Waypoint key={index} start={index === 0} className="xl:hidden" style={{ left: `${flip ? 100 - x : x}%`, top: `${y}%` }} />)
+// `end` places the last point by class instead, for a stretch that has somewhere exact to finish.
+function Stretch({ flip = false, end }: { flip?: boolean; end?: string }) {
+  return BEND.map(([x, y], index) => {
+    const last = end && index === BEND.length - 1
+    return <Waypoint key={index} start={index === 0} className={`xl:hidden ${last ? end : ''}`} style={last ? undefined : { left: `${flip ? 100 - x : x}%`, top: `${y}%` }} />
+  })
 }
 
 // Rings one phrase in crayon, the way you would circle the important bit of a note.
@@ -111,7 +115,7 @@ export default function Index() {
               <Sparkle className="absolute -top-10 -left-8 hidden size-14 -rotate-12 text-ember sm:block" />
               <Compass className="absolute top-[42%] -left-44 hidden size-24 -rotate-12 text-river xl:block" />
               <Video />
-              <Waypoint start className={`top-[104%] left-[44%] ${wide}`} />
+              <Waypoint start className={`top-[100.5%] left-[44%] ${wide}`} />
               <Star className="absolute top-[14%] -right-36 hidden size-16 rotate-12 text-moss xl:block" />
               <PineTree className="absolute right-[6%] -bottom-36 hidden size-24 rotate-6 text-moss sm:block" />
             </section>
@@ -171,9 +175,6 @@ export default function Index() {
             </div>
 
             <section id="walk" className="relative mt-16 sm:mt-20">
-              <Waypoint className={`top-[17rem] -left-10 ${wide}`} />
-              <Waypoint start className={`top-[17rem] -right-10 ${wide}`} />
-              <Waypoint className={`top-full -right-6 ${wide}`} />
               <BlockTitle className={`${title} rotate-1 sm:text-center`}>The walk</BlockTitle>
               <p className="mt-5 font-block text-2xl tracking-wide text-river min-[1200px]:hidden">
                 swipe along it <span className="nudge-right inline-block">→</span>
@@ -182,6 +183,7 @@ export default function Index() {
               <div className="mt-10 sm:mt-14">
                 <Journey />
               </div>
+              <Waypoint className={`top-full -right-8 ${wide}`} />
             </section>
 
             <div className="relative mx-auto mt-16 h-40 max-w-xl sm:mt-24 sm:h-56">
@@ -214,11 +216,11 @@ export default function Index() {
 
           <section className="relative px-6 pt-10 pb-20 text-center">
             <div className="relative mx-auto mb-10 h-36 max-w-md sm:h-44">
-              <Stretch />
+              <Stretch end="right-4 bottom-0" />
               <Waypoint className={`top-[10%] left-[10%] ${wide}`} />
               <Waypoint className={`top-1/2 left-1/2 ${wide}`} />
-              <Waypoint className={`top-[94%] left-[93%] ${wide}`} />
-              <Cross className="absolute -right-2 -bottom-6 size-12 text-flag" />
+              <Waypoint className={`right-4 bottom-0 ${wide}`} />
+              <Cross className="absolute -right-2 -bottom-6 size-12 rotate-12 text-flag" />
             </div>
             <Backpack className="absolute top-24 left-[12%] hidden w-20 rotate-12 text-ember lg:block" />
             <BlockTitle className="text-7xl sm:text-9xl">Start walking</BlockTitle>
