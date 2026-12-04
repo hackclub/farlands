@@ -1,1 +1,23 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+
+@theme {
+  --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f8d9b2;
+  --color-paper-deep: #ecc594;
+  --color-ink: #4a2412;
+  --color-ember: #f9703a;
+  --color-flag: #bf2f1b;
+  --color-river: #1f8fd0;
+  --color-moss: #6b7a2a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
