@@ -24,8 +24,8 @@ export default function SignupCard() {
         style={{ backgroundImage: `url(${paper})` }}
         className="bg-paper bg-[length:38rem] px-6 pt-7 pb-6 [clip-path:polygon(0_3%,5%_0,31%_2%,62%_0,96%_1.5%,100%_6%,99%_48%,100%_95%,95%_100%,61%_98%,29%_100%,3%_98.5%,0_93%,1%_50%)] sm:px-8 sm:pt-9 sm:pb-8"
       >
-        <p className="font-block text-3xl leading-tight tracking-wide text-balance sm:text-[2.1rem]">{hero.tagline}</p>
-        <p className="mt-2 hidden text-lg text-ink/80 sm:block">{hero.blurb}</p>
+        <p className="marker font-block text-3xl leading-tight tracking-wide text-balance sm:text-[2.25rem]">{hero.tagline}</p>
+        <p className="mt-2 hidden text-xl leading-snug text-ink/85 sm:block">{hero.blurb}</p>
 
         <form onSubmit={submit} className="mt-5 flex items-end gap-4">
           <div className="relative min-w-0 flex-1">
@@ -37,14 +37,14 @@ export default function SignupCard() {
               type="email"
               required
               placeholder="your email"
-              className="w-full bg-transparent px-1 pb-1.5 text-lg placeholder:text-ink/45 focus:outline-none"
+              className="w-full bg-transparent px-1 pb-1.5 text-xl placeholder:text-ink/45 focus:outline-none"
             />
             <Scribble className="pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full text-ink/60" />
           </div>
 
           <button
             type="submit"
-            className="rotate-2 bg-ember px-4 pt-1.5 pb-1 font-block text-2xl font-black tracking-wide text-white uppercase shadow-[1px_1px_0_var(--color-flag),2px_2px_0_var(--color-flag),3px_3px_0_var(--color-flag),4px_4px_0_var(--color-flag),5px_5px_0_var(--color-flag)] transition-transform hover:-rotate-1 active:translate-1 active:shadow-none"
+            className="rotate-2 bg-ember px-4 pt-1.5 pb-1 marker font-block text-2xl font-black tracking-wide text-white uppercase shadow-[1px_1px_0_var(--color-flag),2px_2px_0_var(--color-flag),3px_3px_0_var(--color-flag),4px_4px_0_var(--color-flag),5px_5px_0_var(--color-flag)] transition-transform hover:-rotate-1 active:translate-1 active:shadow-none"
           >
             Sign up
           </button>

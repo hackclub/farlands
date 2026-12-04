@@ -105,11 +105,11 @@ export default function Index() {
               <div className="max-w-2xl -rotate-1">
                 <BlockTitle className={title}>{about.heading}</BlockTitle>
                 {about.body.map((paragraph) => (
-                  <p key={paragraph} className="mt-6 text-2xl leading-relaxed text-ink/90">
+                  <p key={paragraph} className="mt-6 text-[1.75rem] leading-relaxed text-ink/90">
                     <Circled text={paragraph} phrase="100 hours" />
                   </p>
                 ))}
-                <p className="mt-8 text-2xl text-ink/90">
+                <p className="mt-8 text-[1.75rem] text-ink/90">
                   {about.signoff}
                   <span className="mt-2 block rotate-[-2deg] font-block text-3xl leading-snug tracking-wide text-balance text-flag sm:text-4xl">
                     {about.signature}
@@ -193,7 +193,7 @@ export default function Index() {
             <div className="relative mx-auto mt-10 w-fit">
               <a
                 href="#top"
-                className="inline-block -rotate-2 bg-ember px-6 pt-2 pb-1.5 font-block text-3xl font-black tracking-wide text-white uppercase shadow-[1px_1px_0_var(--color-flag),2px_2px_0_var(--color-flag),3px_3px_0_var(--color-flag),4px_4px_0_var(--color-flag),5px_5px_0_var(--color-flag),6px_6px_0_var(--color-flag)] transition-transform hover:rotate-1 active:translate-1 active:shadow-none"
+                className="marker inline-block -rotate-2 bg-ember px-6 pt-2 pb-1.5 font-block text-3xl font-black tracking-wide text-white uppercase shadow-[1px_1px_0_var(--color-flag),2px_2px_0_var(--color-flag),3px_3px_0_var(--color-flag),4px_4px_0_var(--color-flag),5px_5px_0_var(--color-flag),6px_6px_0_var(--color-flag)] transition-transform hover:rotate-1 active:translate-1 active:shadow-none"
               >
                 Sign up
               </a>

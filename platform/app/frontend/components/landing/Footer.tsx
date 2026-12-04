@@ -59,7 +59,7 @@ export default function Footer() {
                     className="block drop-shadow-[4px_4px_0_var(--color-ink)] transition-transform hover:scale-105 hover:-rotate-2"
                   >
                     <span
-                      className={`block pt-2 pb-1.5 font-block text-2xl font-black sm:pt-2.5 sm:pb-2 sm:text-3xl tracking-wide whitespace-nowrap text-white uppercase ${sign.colour} ${board.point}`}
+                      className={`marker block pt-2 pb-1.5 font-block text-2xl font-black sm:pt-2.5 sm:pb-2 sm:text-3xl tracking-wide whitespace-nowrap text-white uppercase ${sign.colour} ${board.point}`}
                     >
                       {sign.label}
                     </span>
@@ -76,7 +76,7 @@ export default function Footer() {
           <BlockTitle as="p" className="text-5xl sm:text-6xl">
             Farlands
           </BlockTitle>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/85 sm:text-xl">{footer.about}</p>
+          <p className="mt-5 max-w-3xl text-xl leading-relaxed text-ink/85 sm:text-2xl">{footer.about}</p>
 
           <div className="mt-[clamp(2rem,6svh,3.5rem)] flex flex-wrap items-center justify-between gap-x-8 gap-y-3 font-block text-xl tracking-wide text-ink/75">
             <p>Made with ♥︎ by teenagers, for teenagers at Hack Club</p>

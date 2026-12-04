@@ -25,6 +25,17 @@ body {
   font-variation-settings: 'BNCE' 14, 'INFM' 55, 'SPAC' 4;
 }
 
+/* The handwritten face comes in one thin weight. Going over each letter again in its own
+   colour thickens it, the way you would with a marker: a little for notes, more for headings. */
+.font-block {
+  -webkit-text-stroke: 0.03em currentColor;
+  paint-order: stroke fill;
+}
+
+.marker {
+  -webkit-text-stroke: 0.065em currentColor;
+}
+
 /* Lines and shapes drawn "by hand": warped and grainy like the crayon doodles on the paper. */
 .crayon {
   filter: url(#crayon);

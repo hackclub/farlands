@@ -29,7 +29,7 @@ export default function Journey() {
               <BlockTitle as="h3" className={`text-4xl sm:text-5xl ${index % 2 ? 'rotate-2' : '-rotate-2'}`}>
                 {step.title}
               </BlockTitle>
-              <p className="mx-auto mt-3 max-w-[14rem] text-lg text-ink/80">{step.body}</p>
+              <p className="mx-auto mt-3 max-w-[15rem] text-xl leading-snug text-ink/85">{step.body}</p>
             </li>
           ))}
         </ol>

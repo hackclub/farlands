@@ -13,7 +13,7 @@ export default function BlockTitle({ children, as: Tag = 'h2', className = '' }:
   let n = 0
 
   return (
-    <Tag aria-label={children} className={`font-block leading-[0.95] font-black text-ember uppercase ${className}`}>
+    <Tag aria-label={children} className={`marker font-block leading-[0.95] font-black text-ember uppercase ${className}`}>
       {children.split(' ').map((word, w) => (
         <span key={w} aria-hidden="true" className="mr-[0.28em] inline-block whitespace-nowrap last:mr-0">
           {[...word].map((letter) => {
