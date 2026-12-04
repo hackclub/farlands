@@ -103,12 +103,18 @@ export default function Route({ className = '' }: { className?: string }) {
       })
 
       // Legs are walked in order, each one beginning no higher than the last one ended.
+      // Loops and level ground are each given a little scrolling of their own; if that runs the
+      // trail on past where it really ends, the whole walk is squeezed back to finish there.
       let reached = 0
-      const next = stretches.flatMap(legsThrough).map((leg) => {
+      const paced = stretches.flatMap(legsThrough).map((leg) => {
         const from = Math.max(leg.from, reached)
-        reached = Math.max(leg.to, from + 90)
+        reached = Math.max(leg.to, from + 40)
         return { ...leg, from, to: reached }
       })
+      const first = paced[0]?.from ?? 0
+      const last = Math.max(...stretches.flat().map((point) => point.y), first + 1)
+      const squeeze = Math.min(1, (last - first) / Math.max(reached - first, 1))
+      const next = paced.map((leg) => ({ ...leg, from: first + (leg.from - first) * squeeze, to: first + (leg.to - first) * squeeze }))
 
       setLegs((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next))
     }
