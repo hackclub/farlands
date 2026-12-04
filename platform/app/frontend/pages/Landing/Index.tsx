@@ -48,17 +48,20 @@ const BEND = [
   [93, 94],
 ]
 
-// One loop on the way to the walk: in underneath, up and over, and out across its own path.
+// One loop on the way to the walk, wandering right round the pine tree: in underneath, up the far
+// side, back over the top and out across its own path. Offsets are from the middle of the tree.
 const LOOP = [
-  [-38, 28],
-  [0, 46],
-  [33, 33],
-  [46, 0],
-  [33, -33],
-  [0, -46],
-  [-33, -33],
-  [-47, 0],
-  [-58, 46],
+  [-150, 78],
+  [-84, 112],
+  [-6, 128],
+  [72, 104],
+  [112, 36],
+  [98, -52],
+  [34, -98],
+  [-46, -84],
+  [-104, -18],
+  [-146, 70],
+  [-196, 122],
 ]
 
 // Beside the questions the trail writes one of its own: it comes round from the left, then goes
@@ -201,7 +204,7 @@ export default function Index() {
 
             <div className="relative mx-auto mt-20 h-40 max-w-xl sm:mt-28 sm:h-56">
               <Stretch />
-              <Trace className={`top-[46%] left-[62%] ${wide}`} points={LOOP} />
+              <Trace className={`top-10 right-16 ${wide}`} points={LOOP} />
               <Waypoint className={`top-[95%] left-[5%] ${wide}`} />
               <PineTree className="absolute top-0 right-6 size-16 rotate-6 text-moss sm:size-20" />
               <TrailMap className="absolute bottom-2 -left-64 hidden w-28 rotate-6 text-river lg:block" />
