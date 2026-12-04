@@ -50,6 +50,10 @@ body {
   filter: url(#jiggle);
 }
 
+.chalk {
+  filter: url(#chalk);
+}
+
 @keyframes bob {
   50% {
     translate: 0 -0.5rem;
@@ -162,9 +166,10 @@ body {
   }
 }
 
+/* Water is the one thing that moves smoothly: each line of current slides one dash-and-gap along. */
 @keyframes flow {
   to {
-    stroke-dashoffset: -36;
+    stroke-dashoffset: var(--run);
   }
 }
 
@@ -184,7 +189,17 @@ body {
   }
 
   .flow {
-    animation: flow 1.8s steps(6) infinite;
+    animation: flow var(--pace) linear infinite;
+  }
+
+  .smoulder {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: flicker 2.6s steps(3) infinite;
+  }
+
+  .waft {
+    animation: drift 9s steps(6) infinite;
   }
 
   .drift {

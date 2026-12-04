@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 import { footer } from '@/lib/landing'
 
 import BlockTitle from './BlockTitle'
-import { Birds, PineTree } from './Doodles'
+import { Birds } from './Doodles'
 
 // Each board is cut to a point and nailed to the post at its own angle.
 const BOARDS = [
@@ -12,7 +12,13 @@ const BOARDS = [
   { left: false, pad: 'pr-12 pl-6', hang: 'translate-x-4 rotate-1' },
 ]
 
-const pen = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', vectorEffect: 'non-scaling-stroke' } as const
+const pen = {
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  vectorEffect: 'non-scaling-stroke',
+} as const
 
 // One board, pointing right (flipped for the ones that point left): a dark copy set down and
 // across for its thickness, the board coloured in solid, outlined, and gone over with a few quick strokes.
@@ -44,61 +50,128 @@ const WIDE =
 const NARROW = 'M0 262 L 30 232 L 45 240 L 70 200 C 73 192, 78 190, 86 190 L 340 188 C 350 188, 353 194, 356 204 L 366 240 L 380 248 L 400 268'
 const LEDGE = 'bottom-[36%] sm:bottom-[33%]'
 
-const stroke = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', vectorEffect: 'non-scaling-stroke' } as const
+const stroke = {
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  vectorEffect: 'non-scaling-stroke',
+} as const
 
-// The river rises in the valley between the two peaks and runs down between them to the foot of
-// the skyline (the first pair of banks, drawn in the skyline's own space), then carries on across
-// the ground below and off the page (the second pair, in a box 1000 wide and 100 tall stretched
-// over the whole of the ground).
-const SPRING = {
-  water: 'M425 180 C 445 215, 500 262, 573 300 L 550 300 C 470 268, 425 225, 425 180 Z',
-  banks: 'M425 180 C 445 215, 500 262, 573 300 M550 300 C 470 268, 425 225, 425 180',
-  current: 'M429 198 C 440 232, 492 272, 560 298',
-}
-const REACH = {
-  water:
-    'M573 0 C 610 4, 650 9, 700 18 C 770 30, 830 30, 890 38 C 940 44, 970 46, 1000 50 L 1000 70 C 960 66, 920 62, 860 54 C 800 44, 740 41, 672 28 C 630 19, 590 5, 550 0 Z',
-  banks: 'M573 0 C 610 4, 650 9, 700 18 C 770 30, 830 30, 890 38 C 940 44, 970 46, 1000 50 M550 0 C 590 5, 630 19, 672 28 C 740 41, 800 44, 860 54 C 920 62, 960 66, 1000 70',
-  current: 'M562 2 C 600 9, 650 15, 690 23 C 760 36, 820 38, 880 47 C 930 53, 970 57, 1000 60 M760 40 C 830 44, 900 56, 990 65',
-}
+// The river rises in the valley between the two peaks and winds down across the ground and off
+// the page. It is drawn in one piece, in a box that starts at the valley: 1000 wide (so across is a
+// share of the page) and 340 tall (so down is in pixels, and the bends keep their shape).
+const WATER =
+  'M425 0 C 433.8 6, 458.8 25, 478 36 C 497.2 47, 519.7 58.7, 540 66 C 560.3 73.3, 582.5 74.3, 600 80 C 617.5 85.7, 633.7 90, 645 100 C 656.3 110, 658.8 128, 668 140 C 677.2 152, 683 163.3, 700 172 C 717 180.7, 745 185.7, 770 192 C 795 198.3, 824.2 202.7, 850 210 C 875.8 217.3, 900 228.7, 925 236 C 950 243.3, 987.5 251, 1000 254 L 1000 312 C 985.8 309, 943.3 302, 915 294 C 886.7 286, 859.2 272.3, 830 264 C 800.8 255.7, 769.2 252.2, 740 244 C 710.8 235.8, 674.7 226.5, 655 215 C 635.3 203.5, 630.2 188.8, 622 175 C 613.8 161.2, 613.8 142.8, 606 132 C 598.2 121.2, 589 116.7, 575 110 C 561 103.3, 540.8 102, 522 92 C 503.2 82, 478.2 65.3, 462 50 C 445.8 34.7, 431.2 8.3, 425 0 Z'
+const BANKS =
+  'M425 0 C 433.8 6, 458.8 25, 478 36 C 497.2 47, 519.7 58.7, 540 66 C 560.3 73.3, 582.5 74.3, 600 80 C 617.5 85.7, 633.7 90, 645 100 C 656.3 110, 658.8 128, 668 140 C 677.2 152, 683 163.3, 700 172 C 717 180.7, 745 185.7, 770 192 C 795 198.3, 824.2 202.7, 850 210 C 875.8 217.3, 900 228.7, 925 236 C 950 243.3, 987.5 251, 1000 254 M425 0 C 431.2 8.3, 445.8 34.7, 462 50 C 478.2 65.3, 503.2 82, 522 92 C 540.8 102, 561 103.3, 575 110 C 589 116.7, 598.2 121.2, 606 132 C 613.8 142.8, 613.8 161.2, 622 175 C 630.2 188.8, 635.3 203.5, 655 215 C 674.7 226.5, 710.8 235.8, 740 244 C 769.2 252.2, 800.8 255.7, 830 264 C 859.2 272.3, 886.7 286, 915 294 C 943.3 302, 985.8 309, 1000 312'
+const STRANDS = [
+  'M470 43 C 480.2 49, 511.4 70.3, 531 79 C 550.6 87.7, 571.8 88.8, 587.5 95 C 603.2 101.2, 615.9 105.6, 625.5 116 C 635.1 126.4, 636.3 144.6, 645 157.5 C 653.7 170.4, 659.2 183.4, 677.5 193.5 C 695.8 203.6, 727.9 210.8, 755 218 C 782.1 225.2, 812.5 229.2, 840 237 C 867.5 244.8, 893.3 257.3, 920 265 C 946.7 272.7, 986.7 280, 1000 283',
+  'M594 87.2 C 600.9 90.6, 625.1 97.5, 635.6 107.7 C 646.1 117.9, 648 136, 657 148.4 C 665.9 160.8, 671.6 173, 689.2 182.3 C 706.8 191.7, 736.8 197.7, 762.8 204.5 C 788.8 211.3, 818.6 215.4, 845.2 223 C 871.8 230.5, 896.8 242.4, 922.6 249.9 C 948.4 257.4, 987.1 264.9, 1000 267.9',
+  'M614.6 125 C 617.5 132, 623.7 153.9, 632.1 167.3 C 640.5 180.7, 645.8 194.7, 664.9 205.5 C 684 216.4, 718.4 224.8, 746.6 232.6 C 774.9 240.3, 806 244, 834.4 252.1 C 862.8 260.2, 889.6 273.4, 917.2 281.2 C 944.8 289.1, 986.2 296.2, 1000 299.2',
+]
+const STONES =
+  'M596 135.5 C 596.7 122.9, 607.2 122, 610 135.5 Z M668 228.6 C 668.5 220.2, 675.2 219.6, 677 228.6 Z M683 237.8 C 683.8 223.8, 695.8 222.8, 699 237.8 Z M790 263.7 C 790.6 252.5, 799.6 251.7, 802 263.7 Z M905 302.8 C 905.9 287.4, 918.6 286.3, 922 302.8 Z M922 306.4 C 922.4 299.4, 928.4 298.9, 930 306.4 Z M742 179.7 C 742.6 168.5, 752.4 167.7, 755 179.7 Z M880 213.9 C 880.5 205.5, 888 204.9, 890 213.9 Z M960 240.2 C 960.8 227.6, 972 226.7, 975 240.2 Z'
+const GRASS =
+  'M560 117.1 L560.3 107.5 M565.4 115.6 L566.2 103.9 M636 204.4 L633.3 190.1 M639.8 206 L637.5 193.9 M720 248.1 L718.1 237.8 M724.6 247.5 L725.3 235 M730.1 247 L729.9 232 M846 280.5 L844.5 267.4 M851.3 281.8 L852.6 269.4 M872 288.4 L871.1 273.1 M877.4 289.5 L874.9 275.7 M882.3 288.6 L881.3 277.2 M950 316.5 L952.7 303.7 M953.6 317.5 L954.8 302.5 M700 166.2 L702.3 153.5 M704.2 164 L704.9 152.4 M708.1 166.1 L709.6 153.1 M806 195.6 L806.3 179.4 M811.2 194.2 L809.9 182.7 M826 196.4 L824.1 186.6 M830.5 195.7 L831 186.3 M930 233.2 L928.9 222.2 M935.4 232 L936.3 217.9 M940.5 232.3 L943.2 218.3'
 
-function River({ water, banks, current, narrow }: typeof SPRING & { narrow?: boolean }) {
+// Three lines of current, each with its own length of dash and its own pace.
+const CURRENT = [
+  { dash: '26 38', run: 64, pace: '5.5s', width: 3 },
+  { dash: '14 44', run: 58, pace: '7s', width: 2.5 },
+  { dash: '18 50', run: 68, pace: '6.2s', width: 2.5 },
+]
+
+function River() {
   return (
-    <g className="crayon text-river">
-      <path d={water} className={narrow ? 'fill-river/80' : 'fill-river/60'} />
-      <path d={banks} {...stroke} strokeWidth="3.5" />
-      <path d={current} {...stroke} strokeWidth={narrow ? 2 : 3} strokeDasharray="16 20" className="flow text-paper/80" />
-    </g>
+    <svg aria-hidden="true" viewBox="0 0 1000 340" preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-[340px] w-full overflow-visible">
+      <g className="chalk text-river">
+        <path d={WATER} className="fill-river/65" />
+        <path d={BANKS} {...stroke} strokeWidth="3.5" />
+      </g>
+      {STRANDS.map((strand, index) => {
+        const { dash, run, pace, width } = CURRENT[index]
+        return <path key={strand} d={strand} {...stroke} strokeWidth={width} strokeDasharray={dash} style={{ '--run': `${-run}px`, '--pace': pace } as CSSProperties} className="flow text-paper/75" />
+      })}
+      {/* Stones and grass, scattered along both banks. */}
+      <g className="pencil">
+        <path d={STONES} {...stroke} fill={undefined} strokeWidth="2.5" className="fill-paper-deep text-ink/60" />
+        <path d={GRASS} {...stroke} strokeWidth="2.5" className="text-moss" />
+      </g>
+    </svg>
   )
 }
 
-const fire = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round' } as const
+const ink = {
+  stroke: 'currentColor',
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+} as const
+const TRUNK = 'fill-[#7a4a2c]'
 
-// A camp on the bank: two tents, and two people sat either side of a fire, one of them toasting something.
+// The trees of canyon country, coloured in so the paper's doodles stay behind them.
+// A juniper: short, with a twisted trunk and a scrubby round head.
+function Juniper({ className }: { className: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 100 100" className={`pencil overflow-visible text-ink/75 ${className}`}>
+      <path d="M45 97 C 48 86, 41 78, 49 62 L57 62 C 52 78, 59 86, 56 97 Z" className={TRUNK} {...ink} strokeWidth="3" />
+      <path d="M50 70 C 30 75, 14 62, 23 49 C 12 39, 25 22, 40 27 C 46 12, 67 13, 71 27 C 87 25, 93 44, 81 52 C 90 65, 71 77, 50 70 Z" className="fill-[#7f8f3a]" {...ink} strokeWidth="3" />
+      <path d="M36 44 C 40 40, 44 40, 47 44 M58 36 C 62 32, 66 33, 68 37 M52 56 C 56 53, 60 53, 63 57" fill="none" {...ink} strokeWidth="2.5" className="text-ink/45" />
+    </svg>
+  )
+}
+
+// A cottonwood, the big shady tree that grows along the river.
+function Cottonwood({ className }: { className: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 120 130" className={`pencil overflow-visible text-ink/75 ${className}`}>
+      <path d="M53 127 C 56 110, 52 98, 56 84 L45 68 L52 65 L61 78 L72 62 L79 66 L67 86 C 65 100, 66 112, 69 127 Z" className={TRUNK} {...ink} strokeWidth="3" />
+      <path
+        d="M60 80 C 40 88, 13 77, 18 56 C 4 44, 15 21, 36 26 C 40 8, 70 4, 79 20 C 99 14, 115 34, 104 50 C 116 67, 96 87, 78 77 C 72 83, 66 82, 60 80 Z"
+        className="fill-[#93a548]"
+        {...ink}
+        strokeWidth="3"
+      />
+      <path d="M34 48 C 39 43, 45 43, 49 48 M64 30 C 69 25, 76 26, 79 31 M72 56 C 77 52, 84 53, 87 58 M44 66 C 48 63, 53 63, 56 67" fill="none" {...ink} strokeWidth="2.5" className="text-ink/40" />
+    </svg>
+  )
+}
+
+// A ponderosa pine: a tall bare trunk with its needles in clumps near the top.
+function Ponderosa({ className }: { className: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 80 150" className={`pencil overflow-visible text-ink/75 ${className}`}>
+      <path d="M35 147 C 37 120, 36 90, 38 62 L44 62 C 44 90, 45 120, 47 147 Z M41 96 L56 86 M40 110 L27 102" className={TRUNK} {...ink} strokeWidth="3" />
+      <path
+        d="M40 7 C 30 13, 26 24, 32 30 C 18 34, 15 48, 28 52 C 13 58, 16 75, 32 74 C 40 81, 52 79, 54 72 C 69 70, 69 56, 56 52 C 67 44, 61 32, 50 30 C 56 20, 50 10, 40 7 Z"
+        className="fill-[#5f7a33]"
+        {...ink}
+        strokeWidth="3"
+      />
+      <path d="M32 30 C 37 34, 44 34, 50 30 M28 52 C 36 57, 48 57, 56 52" fill="none" {...ink} strokeWidth="2.5" className="text-ink/40" />
+    </svg>
+  )
+}
+
+// A camp on the bank: a tent either side of a fire.
 function Camp({ className }: { className: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 280 110" className={`overflow-visible ${className}`}>
-      {/* Coloured in solid first, as the signpost's boards are. */}
+    <svg aria-hidden="true" viewBox="0 0 240 96" className={`overflow-visible ${className}`}>
+      {/* Each tent's colour and its outline are warped together, so the colour reaches every edge. */}
+      <g className="pencil text-ink/85">
+        <path d="M46 14 L42 5 M46 14 L51 5 M192 28 L188 19 M192 28 L197 20" fill="none" {...ink} strokeWidth="3" />
+        <path d="M46 14 L9 72 L84 72 Z" className="fill-flag" {...ink} strokeWidth="3" />
+        <path d="M46 34 L35 72 L57 72 Z" className="fill-[#6d1a10]" />
+        <path d="M192 28 L159 76 L227 76 Z" className="fill-moss" {...ink} strokeWidth="3" />
+        <path d="M192 46 L183 76 L202 76 Z" className="fill-[#3d4718]" />
+        <path d="M107 86 L137 78 M107 78 L137 86" fill="none" {...ink} strokeWidth="4" />
+        <path d="M99 88 C 100 83, 106 83, 107 88 Z M138 88 C 139 83, 145 83, 146 88 Z" className="fill-paper-deep" {...ink} strokeWidth="2.5" />
+      </g>
       <g className="pencil">
-        <path d="M40 10 L8 54 L72 54 Z" className="fill-flag" />
-        <path d="M92 28 L64 66 L120 66 Z" className="fill-moss" />
-        <path d="M40 26 L31 54 L49 54 Z M92 42 L85 66 L99 66 Z" className="fill-ink/45" />
+        <path d="M122 82 C 109 72, 117 59, 122 48 C 126 59, 136 70, 125 82 Z" className="smoulder fill-ember text-flag" {...ink} strokeWidth="2.5" />
+        <path d="M122 80 C 117 74, 120 68, 122 63 C 124 68, 128 74, 123 80 Z" className="smoulder fill-[#ffd27a]" />
       </g>
-      <g className="crayon text-ink/90">
-        <path d="M40 10 L8 54 L72 54 Z M40 10 L37 4 M40 10 L44 4" {...fire} strokeWidth="2.5" />
-        <path d="M92 28 L64 66 L120 66 Z M92 28 L89 22 M92 28 L96 22" {...fire} strokeWidth="2.5" />
-        {/* The one on the left warms their hands; the one on the right holds a stick over the flames. */}
-        <circle cx="146" cy="56" r="6.5" {...fire} strokeWidth="3" />
-        <path d="M146 63 L148 82 L163 83 L165 96 M147 70 L162 74 M136 88 L156 87" {...fire} strokeWidth="3" />
-        <circle cx="222" cy="58" r="6.5" {...fire} strokeWidth="3" />
-        <path d="M222 65 L220 84 L205 85 L203 97 M221 72 L207 75 L190 68 M212 90 L232 89" {...fire} strokeWidth="3" />
-        <path d="M172 98 L198 92 M172 92 L198 98" {...fire} strokeWidth="3.5" />
-      </g>
-      <g className="crayon text-ember">
-        <path d="M185 94 C 175 86, 181 76, 185 68 C 188 76, 196 84, 187 94 Z" className="flicker fill-ember/70" {...fire} fill={undefined} strokeWidth="2.5" />
-        <circle cx="188" cy="66" r="2.5" className="fill-paper" {...fire} fill={undefined} strokeWidth="1.5" />
-      </g>
-      <path d="M186 56 C 180 48, 192 44, 186 36 C 182 30, 190 26, 188 20" {...fire} strokeWidth="2" className="crayon drift text-ink/35" />
+      <path d="M121 38 C 115 30, 127 26, 121 18 C 117 12, 125 8, 123 2" fill="none" {...ink} strokeWidth="2" className="pencil waft text-ink/30" />
     </svg>
   )
 }
@@ -119,7 +192,7 @@ function Skyline({ d, width, className, children }: { d: string; width: number; 
 // one board for each place you can go from here, and the last words are written on its side.
 export default function Footer() {
   return (
-    <footer className="mt-36 sm:mt-24">
+    <footer className="relative mt-36 sm:mt-24">
       <div className="relative h-44 sm:h-[clamp(13rem,34svh,18rem)]">
         <Skyline d={NARROW} width={400} className="sm:hidden">
           <path d="M361 214 L359 230 M36 240 L33 254" {...stroke} strokeWidth="4" />
@@ -127,21 +200,23 @@ export default function Footer() {
         <Skyline d={WIDE} width={1000} className="hidden sm:block">
           {/* Snow on the peak, and a few strokes down the cliff faces. */}
           <path d="M262 92 L278 106 L292 90 L308 108 L322 92 M480 106 L490 116 L498 104 L506 116 L514 108" {...stroke} strokeWidth="4" />
-          <path d="M912 238 L908 256 M130 232 L150 206 M392 196 L404 220 M476 168 L488 190" {...stroke} strokeWidth="4" />
+          <path d="M912 238 L908 256 M130 232 L150 206 M380 190 L392 214 M486 150 L498 172" {...stroke} strokeWidth="4" />
         </Skyline>
-        <svg aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none" className="absolute inset-0 hidden size-full lg:block">
-          <River {...SPRING} narrow />
-        </svg>
 
-        {/* A few trees along the ridge, and birds over the peak. */}
-        <PineTree className="absolute bottom-[19%] left-[2%] hidden w-16 text-moss sm:block" />
-        <PineTree className="absolute bottom-[23%] left-[7.5%] hidden w-12 text-moss sm:block" />
-        <PineTree className="absolute bottom-[15%] left-[91.5%] hidden w-14 text-moss sm:block" />
+        {/* Trees along the ridge, and birds over the peak. */}
+        <Ponderosa className="absolute bottom-[20%] left-[2.5%] hidden w-9 sm:block" />
+        <Juniper className="absolute bottom-[23%] left-[7%] hidden w-11 sm:block" />
+        <Juniper className="absolute bottom-[15%] left-[92%] hidden w-12 sm:block" />
         <Birds className="absolute top-[6%] left-[42%] hidden w-24 text-ink/55 sm:block" />
 
         <nav aria-label="Footer" className={`absolute left-[53%] w-72 -translate-x-1/2 pt-5 pb-7 sm:pt-6 sm:pb-9 sm:left-[74%] ${LEDGE}`}>
           {/* The post: two wobbly sides, coloured in, with some grain and grass at its foot. */}
-          <svg aria-hidden="true" viewBox="0 0 40 300" preserveAspectRatio="none" className="crayon absolute top-0 bottom-0 left-1/2 h-full w-10 -translate-x-1/2 rotate-1 overflow-visible text-ink/75">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 40 300"
+            preserveAspectRatio="none"
+            className="crayon absolute top-0 bottom-0 left-1/2 h-full w-10 -translate-x-1/2 rotate-1 overflow-visible text-ink/75"
+          >
             <path d="M13 6 C 16 2, 25 2, 27 6 C 29 100, 26 200, 28 298 L12 298 C 14 200, 11 100, 13 6 Z" className="fill-[#7a4a2c]" {...pen} fill={undefined} strokeWidth="3.5" />
             <path d="M18 30 C 19 60, 17 90, 18 120 M22 150 C 23 190, 21 230, 22 270" {...pen} strokeWidth="2.5" className="text-ink/40" />
             <path d="M2 298 L7 284 M8 298 L10 288 M31 298 L33 286 M36 298 L40 288" {...pen} strokeWidth="3" className="text-moss" />
@@ -151,10 +226,7 @@ export default function Footer() {
               const board = BOARDS[index % BOARDS.length]
               return (
                 <li key={sign.href} className={`flex justify-center ${board.hang}`}>
-                  <a
-                    href={sign.href}
-                    className="relative block transition-transform hover:scale-105 hover:-rotate-2"
-                  >
+                  <a href={sign.href} className="relative block transition-transform hover:scale-105 hover:-rotate-2">
                     <Board colour={sign.colour} left={board.left} />
                     <span
                       className={`marker jiggle relative block pt-2.5 pb-2 font-block text-xl tracking-wider whitespace-nowrap text-paper uppercase [text-shadow:1px_2px_0_rgb(74_36_18_/_0.7)] sm:pt-3 sm:pb-2.5 sm:text-2xl ${board.pad}`}
@@ -170,15 +242,6 @@ export default function Footer() {
       </div>
 
       <div className="relative bg-slope px-6 pt-[clamp(1rem,4svh,2.5rem)] pb-[clamp(1.25rem,5svh,4rem)]">
-        <svg aria-hidden="true" viewBox="0 0 1000 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden size-full lg:block">
-          <River {...REACH} />
-          {/* Stones and reeds on the near bank. */}
-          <g className="crayon">
-            <path d="M704 39 C 706 35, 718 35, 720 39 Z M905 66 C 907 62, 919 62, 921 66 Z" {...stroke} strokeWidth="3" className="text-ink/55" />
-            <path d="M800 52 L799 46 M805 53 L806 48 M810 54 L813 50 M962 72 L961 66 M967 73 L969 68" {...stroke} strokeWidth="3" className="text-moss" />
-          </g>
-        </svg>
-        <Camp className="pointer-events-none absolute top-0 right-[3%] hidden w-64 -translate-y-[38%] lg:block xl:w-80" />
         <div className="relative mx-auto max-w-5xl">
           <BlockTitle as="p" className="text-5xl sm:text-6xl">
             Farlands
@@ -196,6 +259,14 @@ export default function Footer() {
             </a>
           </div>
         </div>
+      </div>
+
+      {/* The river and what stands along it, hung from the valley it comes out of (six tenths of the way down the skyline). */}
+      <div className="pointer-events-none absolute inset-x-0 top-[calc(clamp(13rem,34svh,18rem)*0.6)] hidden h-0 lg:block">
+        <River />
+        <Cottonwood className="absolute top-[44px] left-[66.5%] w-16" />
+        <Juniper className="absolute top-[236px] left-[66.5%] w-10" />
+        <Camp className="absolute top-[100px] right-[4%] w-56 xl:w-64" />
       </div>
     </footer>
   )

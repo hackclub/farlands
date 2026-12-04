@@ -23,6 +23,15 @@ export default function CrayonDefs() {
           <feComposite in="warped" in2="tooth" operator="in" />
         </filter>
 
+        {/* Crayon that holds still, for big shapes that would be tiring to watch boil. */}
+        <filter id="chalk" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5" result="warp" />
+          <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" result="warped" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="8" result="grain" />
+          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.45" result="tooth" />
+          <feComposite in="warped" in2="tooth" operator="in" />
+        </filter>
+
         {/* The same wobble as the crayon with none of its grain, for lettering that has to stay solid. */}
         <filter id="jiggle" x="-10%" y="-10%" width="120%" height="120%">
           <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="warp">
