@@ -13,9 +13,7 @@ export const hero = {
 }
 
 // Set `youtubeId` when the launch video is up. `poster` is an optional still shown before it plays.
-export const video: { youtubeId?: string; poster?: string; caption: string } = {
-  caption: 'the launch video',
-}
+export const video: { youtubeId?: string; poster?: string } = {}
 
 export const about = {
   heading: 'What is Farlands?',

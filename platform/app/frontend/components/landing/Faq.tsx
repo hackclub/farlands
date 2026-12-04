@@ -8,7 +8,7 @@ export default function Faq() {
       {faq.map((item) => (
         <div key={item.q} className="relative">
           <details className="group">
-          <summary className="flex cursor-pointer list-none items-baseline justify-between gap-4 marker pt-5 pb-4 font-block text-3xl tracking-wide [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-baseline justify-between gap-4 marker pt-5 pb-4 font-block text-2xl tracking-wide [&::-webkit-details-marker]:hidden">
             {item.q}
             <span aria-hidden="true" className="font-block text-4xl leading-none font-black text-ember transition-transform group-open:rotate-45">
               +

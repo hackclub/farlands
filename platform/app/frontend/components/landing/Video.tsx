@@ -42,7 +42,7 @@ export default function Video() {
         )}
       </div>
 
-      <figcaption className="py-2 text-center font-block text-xl tracking-wide text-ink/70">{video.caption}</figcaption>
+      <div className="h-8 sm:h-11" />
     </figure>
   )
 }

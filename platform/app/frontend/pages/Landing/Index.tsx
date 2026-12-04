@@ -127,7 +127,7 @@ export default function Index() {
                 {about.photosNote}
               </p>
 
-              <div className="relative mt-12 grid grid-cols-2 items-center gap-x-6 gap-y-12 sm:mt-16 sm:gap-x-16 sm:gap-y-16 md:px-10">
+              <div className="relative mt-3 grid grid-cols-2 items-center gap-x-6 gap-y-12 sm:mt-0 sm:gap-x-16 sm:gap-y-16 md:px-10">
                 <Sparkle className="absolute -top-10 left-0 hidden size-12 -scale-x-100 text-ember md:block" />
                 <Land className="sm:mt-16">
                   <Polaroid {...photos[0]} caption={false} />
