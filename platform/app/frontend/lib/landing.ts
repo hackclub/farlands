@@ -14,6 +14,9 @@ export const hero = {
 // Set `youtubeId` when the launch video is up. `poster` is an optional still shown before it plays.
 export const video: { youtubeId?: string; poster?: string } = {}
 
+// Pops up beside the television when the video starts.
+export const soundNote = 'sound on!'
+
 export const about = {
   heading: 'What is Farlands?',
   signoff: 'See you out there,',
