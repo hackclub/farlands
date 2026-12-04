@@ -51,17 +51,18 @@ const BEND = [
 // One loop on the way to the walk, wandering right round the pine tree: in underneath, up the far
 // side, back over the top and out across its own path. Offsets are from the middle of the tree.
 const LOOP = [
-  [-150, 78],
-  [-84, 112],
-  [-6, 128],
-  [72, 104],
-  [112, 36],
-  [98, -52],
-  [34, -98],
-  [-46, -84],
-  [-104, -18],
-  [-146, 70],
-  [-196, 122],
+  [-152, 58],
+  [-40, 90],
+  [60, 94],
+  [112, 56],
+  [154, -10],
+  [166, -74],
+  [140, -106],
+  [60, -122],
+  [-20, -82],
+  [-62, -10],
+  [-104, 42],
+  [-196, 112],
 ]
 
 // Beside the questions the trail writes one of its own: it comes round from the left, then goes

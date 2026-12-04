@@ -15,8 +15,11 @@ export default function Journey() {
         {hasWalkStrip ? (
           <div className="relative">
             {/* On wide screens the trail comes in at one end of the strip's own path, runs under its ground and leaves at the other. */}
-            <Waypoint className="top-[30%] -left-14 hidden xl:block" />
-            <Waypoint className="top-[81%] left-1 hidden xl:block" />
+            <Waypoint className="-top-[45%] left-0 hidden xl:block" />
+            <Waypoint className="top-[10%] -left-9 hidden xl:block" />
+            <Waypoint className="top-[52%] -left-10 hidden xl:block" />
+            <Waypoint className="top-[76%] -left-4 hidden xl:block" />
+            <Waypoint className="top-[81%] left-3 hidden xl:block" />
             <Waypoint className="top-[81%] right-1 hidden xl:block" />
             <WalkStrip />
           </div>

@@ -8,6 +8,9 @@ const PAD = 16
 const DASH = 16
 const GAP = 18
 
+// How much page the drawing is averaged over. A multiple of 32.
+const WINDOW = 800
+
 // A spot the trail passes through. Put these wherever the page has room for it; the trail is
 // drawn through whichever of them are showing, so different screen sizes can take different ways.
 // `start` picks the pencil up and begins a new stretch from here.
@@ -67,6 +70,7 @@ function legsThrough(points: Point[]): Leg[] {
 export default function Route({ className = '' }: { className?: string }) {
   const root = useRef<HTMLDivElement>(null)
   const walked = useRef(0)
+  const drawn = useRef(0)
   const [legs, setLegs] = useState<Leg[]>([])
 
   // Find the waypoints and lay the legs between them, again whenever the page changes size.
@@ -116,7 +120,7 @@ export default function Route({ className = '' }: { className?: string }) {
     }
   }, [])
 
-  // Uncover each leg as far as the reader has scrolled.
+  // Uncover the trail as far as the reader has scrolled.
   useEffect(() => {
     const node = root.current
     const page = node?.parentElement
@@ -135,23 +139,68 @@ export default function Route({ className = '' }: { className?: string }) {
       run += length
     })
 
-    let frame = 0
-    const draw = () => {
-      const head = window.innerHeight * 0.72 - page.getBoundingClientRect().top
-      walked.current = still ? Infinity : Math.max(walked.current, head)
+    const starts = lengths.map((_, i) => lengths.slice(0, i).reduce((sum, length) => sum + length, 0))
 
-      legs.forEach((leg, i) => {
-        const done = Math.min(1, Math.max(0, (walked.current - leg.from) / (leg.to - leg.from)))
-        const offset = String(((lengths[i] + 1) * (1 - done)).toFixed(1))
+    // How much trail lies above a line across the page, as a length along it.
+    const above = (line: number) => legs.reduce((sum, leg, i) => sum + lengths[i] * Math.min(1, Math.max(0, (line - leg.from) / (leg.to - leg.from))), 0)
+
+    // The trail packs far more of itself into some stretches of page than others (a loop, the run
+    // under the strip), so drawing strictly to the scroll line would crawl and then race. Instead the
+    // amount due is averaged over a long window of page, which evens the pace out, and only held to
+    // within a little way either side of the line. Reaching the foot of the page finishes it.
+    const STEP = 16
+    const first = legs[0]?.from ?? 0
+    const base = first - WINDOW
+    const count = Math.ceil(((legs[legs.length - 1]?.to ?? 0) + WINDOW - base) / STEP) + 1
+    const sums = [0]
+    for (let k = 0; k < count + WINDOW / STEP; k++) sums.push(sums[k] + above(base + (k - WINDOW / STEP / 2) * STEP))
+    const table = Array.from({ length: count }, (_, k) => {
+      const line = base + k * STEP
+      const mean = (sums[k + WINDOW / STEP] - sums[k]) / (WINDOW / STEP)
+      return Math.max(above(line - 400), Math.min(above(line + 300), mean))
+    })
+
+    const due = () => {
+      const head = window.innerHeight * 0.55 - page.getBoundingClientRect().top
+      const ended = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
+      walked.current = still || ended ? Infinity : Math.max(walked.current, head)
+      const at = Math.min(count - 1, Math.max(0, (walked.current - base) / STEP))
+      const low = Math.floor(at)
+      return table[low] + ((table[Math.min(low + 1, count - 1)] ?? table[low]) - table[low]) * (at - low)
+    }
+
+    const show = (length: number) => {
+      legs.forEach((_, i) => {
+        const done = Math.min(lengths[i], Math.max(0, length - starts[i]))
+        const offset = (lengths[i] + 1 - done).toFixed(1)
         if (covers[i].style.strokeDashoffset !== offset) covers[i].style.strokeDashoffset = offset
       })
     }
+
+    // The pencil eases after the amount due, so it never jumps.
+    let frame = 0
+    let last = 0
+    const step = (now: number) => {
+      const target = due()
+      const elapsed = last ? Math.min(now - last, 50) / 1000 : 0
+      last = now
+
+      if (still) drawn.current = target
+      else if (target > drawn.current) drawn.current += (target - drawn.current) * (1 - Math.exp(-elapsed * 7))
+      show(drawn.current)
+
+      if (target - drawn.current > 0.5) frame = requestAnimationFrame(step)
+      else {
+        frame = 0
+        last = 0
+      }
+    }
     const onScroll = () => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(draw)
+      if (!frame) frame = requestAnimationFrame(step)
     }
 
-    draw()
+    drawn.current = Math.min(drawn.current, starts[starts.length - 1] + lengths[lengths.length - 1] || 0)
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     return () => {
