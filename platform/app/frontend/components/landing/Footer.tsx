@@ -37,7 +37,7 @@ function Skyline({ d, width, className, children }: { d: string; width: number; 
 export default function Footer() {
   return (
     <footer className="mt-36 sm:mt-24">
-      <div className="relative h-44 sm:h-[clamp(15rem,40svh,20rem)]">
+      <div className="relative h-44 sm:h-[clamp(13rem,34svh,18rem)]">
         <Skyline d={NARROW} width={400} className="sm:hidden">
           <path d="M361 214 L359 230 M36 240 L33 254" {...stroke} strokeWidth="4" />
         </Skyline>
@@ -71,14 +71,14 @@ export default function Footer() {
         </nav>
       </div>
 
-      <div className="bg-paper-deep/60 px-6 pt-2 pb-8">
+      <div className="bg-paper-deep/60 px-6 pt-[clamp(1rem,4svh,2.5rem)] pb-[clamp(2rem,6svh,4rem)]">
         <div className="mx-auto max-w-5xl">
           <BlockTitle as="p" className="text-5xl sm:text-6xl">
             Farlands
           </BlockTitle>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink/85 sm:text-xl">{footer.about}</p>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/85 sm:text-xl">{footer.about}</p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-lg text-ink/75">
+          <div className="mt-[clamp(2rem,6svh,3.5rem)] flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-lg text-ink/75">
             <p>Made with ♥︎ by teenagers, for teenagers at Hack Club</p>
             <a href="#top" className="text-river decoration-wavy decoration-1 underline-offset-4 hover:underline">
               back to top ↑
