@@ -1,0 +1,176 @@
+import { useEffect, useRef, useState } from 'react'
+import type { KeyboardEvent, PointerEvent, ReactNode } from 'react'
+
+const line = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: 10 } as const
+
+// The controls are drawn like the rest of the page: a few pencil strokes each.
+const ICONS = {
+  play: 'M30 18 L80 50 L30 82 Z',
+  pause: 'M34 20 L32 80 M68 20 L66 80',
+  sound: 'M12 40 L30 40 L52 20 L52 80 L30 60 L12 60 Z M68 36 C 78 44, 78 56, 68 64 M80 22 C 98 40, 98 60, 80 78',
+  muted: 'M12 40 L30 40 L52 20 L52 80 L30 60 L12 60 Z M68 38 L92 62 M92 38 L68 62',
+  grow: 'M14 38 L14 14 L38 14 M62 14 L86 14 L86 38 M86 62 L86 86 L62 86 M38 86 L14 86 L14 62',
+  shrink: 'M38 14 L38 38 L14 38 M62 14 L62 38 L86 38 M86 62 L62 62 L62 86 M38 86 L38 62 L14 62',
+}
+
+function Widget({ icon, label, onClick, children }: { icon: keyof typeof ICONS; label: string; onClick: () => void; children?: ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className="size-8 shrink-0 cursor-pointer text-paper transition-transform hover:scale-115 hover:-rotate-6 hover:text-ember focus-visible:text-ember sm:size-10"
+    >
+      <svg aria-hidden="true" viewBox="0 0 100 100" className="pencil size-full overflow-visible">
+        <path d={ICONS[icon]} {...line} />
+      </svg>
+      {children}
+    </button>
+  )
+}
+
+type FullscreenVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void }
+
+// A video file with hand-drawn controls instead of the browser's own: play, a scribbled
+// progress line, mute and fullscreen. Click the picture to pause. The controls stay up while
+// paused and tuck away a moment after the pointer stops moving.
+export default function Player({ src }: { src: string }) {
+  const box = useRef<HTMLDivElement>(null)
+  const film = useRef<FullscreenVideo>(null)
+  const idle = useRef<number>(undefined)
+
+  const [started, setStarted] = useState(false)
+  const [playing, setPlaying] = useState(false)
+  const [muted, setMuted] = useState(false)
+  const [full, setFull] = useState(false)
+  const [awake, setAwake] = useState(false)
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    const changed = () => setFull(document.fullscreenElement === box.current)
+    document.addEventListener('fullscreenchange', changed)
+    return () => {
+      document.removeEventListener('fullscreenchange', changed)
+      window.clearTimeout(idle.current)
+    }
+  }, [])
+
+  function wake() {
+    setAwake(true)
+    window.clearTimeout(idle.current)
+    idle.current = window.setTimeout(() => setAwake(false), 2500)
+  }
+
+  function toggle() {
+    const video = film.current
+    if (!video) return
+    if (video.paused) void video.play()
+    else video.pause()
+  }
+
+  function toggleMute() {
+    const video = film.current
+    if (!video) return
+    video.muted = !video.muted
+    setMuted(video.muted)
+  }
+
+  function toggleFull() {
+    // iPhones only let the video itself go fullscreen, so that is the fallback.
+    const fallback = () => film.current?.webkitEnterFullscreen?.()
+    if (document.fullscreenElement) void document.exitFullscreen()
+    else if (box.current?.requestFullscreen) box.current.requestFullscreen().catch(fallback)
+    else fallback()
+  }
+
+  function seekTo(ratio: number) {
+    const video = film.current
+    if (!video || !Number.isFinite(video.duration)) return
+    video.currentTime = Math.min(1, Math.max(0, ratio)) * video.duration
+    setProgress(video.currentTime / video.duration)
+  }
+
+  function drag(event: PointerEvent<HTMLDivElement>) {
+    if (event.type === 'pointermove' && event.buttons !== 1) return
+    const track = event.currentTarget.getBoundingClientRect()
+    seekTo((event.clientX - track.left) / track.width)
+  }
+
+  function nudge(event: KeyboardEvent<HTMLDivElement>) {
+    const video = film.current
+    if (!video || !Number.isFinite(video.duration)) return
+    const step = { ArrowLeft: -5, ArrowRight: 5 }[event.key]
+    if (!step) return
+    event.preventDefault()
+    seekTo((video.currentTime + step) / video.duration)
+  }
+
+  const showControls = started && (!playing || awake)
+
+  return (
+    <div ref={box} onPointerMove={wake} onPointerDown={wake} className="group absolute inset-0 bg-black">
+      <video
+        ref={film}
+        src={`${src}#t=0.1`}
+        preload="metadata"
+        playsInline
+        onClick={toggle}
+        onPlay={() => {
+          setStarted(true)
+          setPlaying(true)
+        }}
+        onPause={() => setPlaying(false)}
+        onTimeUpdate={(event) => setProgress(event.currentTarget.currentTime / (event.currentTarget.duration || 1))}
+        className={`size-full cursor-pointer ${full ? 'object-contain' : 'object-cover'}`}
+      />
+
+      {!playing && (
+        <button type="button" aria-label="Play the video" onClick={toggle} className="group/play absolute inset-0 flex cursor-pointer items-center justify-center">
+          <span className="flex size-14 rotate-3 items-center justify-center bg-ember shadow-[1px_1px_0_var(--color-flag),2px_2px_0_var(--color-flag),3px_3px_0_var(--color-flag),4px_4px_0_var(--color-flag)] transition-transform group-hover/play:scale-110 group-hover/play:-rotate-3 sm:size-28 sm:shadow-[1px_1px_0_var(--color-flag),3px_3px_0_var(--color-flag),5px_5px_0_var(--color-flag),7px_7px_0_var(--color-flag)]">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-0.5 size-7 fill-white sm:ml-1 sm:size-14">
+              <path d="M6 3.5 20 12 6 20.5Z" />
+            </svg>
+          </span>
+        </button>
+      )}
+
+      <div
+        className={`absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-black/75 to-transparent px-3 pt-8 pb-2 transition-opacity duration-300 focus-within:opacity-100 sm:gap-4 sm:px-6 sm:pt-12 sm:pb-4 ${showControls ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+      >
+        <Widget icon={playing ? 'pause' : 'play'} label={playing ? 'Pause' : 'Play'} onClick={toggle} />
+
+        <div
+          role="slider"
+          tabIndex={0}
+          aria-label="Seek"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progress * 100)}
+          onPointerDown={drag}
+          onPointerMove={drag}
+          onKeyDown={nudge}
+          className="relative h-8 min-w-0 flex-1 cursor-pointer touch-none sm:h-10"
+        >
+          <svg aria-hidden="true" viewBox="0 0 200 20" preserveAspectRatio="none" className="pencil absolute inset-0 size-full overflow-visible">
+            <path d="M2 11 C 40 7, 70 14, 110 9 S 170 8, 198 11" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="text-paper/40" />
+          </svg>
+          <div className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${progress * 100}%` }}>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 200 20"
+              preserveAspectRatio="none"
+              className="pencil absolute inset-y-0 left-0 h-full overflow-visible"
+              style={{ width: progress > 0 ? `${100 / progress}%` : 0 }}
+            >
+              <path d="M2 11 C 40 7, 70 14, 110 9 S 170 8, 198 11" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="text-ember" />
+            </svg>
+          </div>
+          <span aria-hidden="true" className="absolute top-1/2 size-3 -translate-1/2 rounded-full bg-ember sm:size-4" style={{ left: `${progress * 100}%` }} />
+        </div>
+
+        <Widget icon={muted ? 'muted' : 'sound'} label={muted ? 'Unmute' : 'Mute'} onClick={toggleMute} />
+        <Widget icon={full ? 'shrink' : 'grow'} label={full ? 'Leave fullscreen' : 'Fullscreen'} onClick={toggleFull} />
+      </div>
+    </div>
+  )
+}

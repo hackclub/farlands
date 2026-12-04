@@ -2,6 +2,8 @@ import { useState } from 'react'
 
 import { video } from '@/lib/landing'
 
+import Player from './Player'
+
 // A video file dropped into assets/landing/video/ plays in place of the YouTube embed.
 // Looked up rather than imported, so the page builds whether or not a file is there.
 const files = import.meta.glob<string>('@/assets/landing/video/*.{mp4,webm,mov,m4v}', { eager: true, query: '?url', import: 'default' })
@@ -18,7 +20,7 @@ const TUBE =
 // Nothing loads from YouTube until it is played.
 export default function Video() {
   const [playing, setPlaying] = useState(false)
-  const ready = Boolean(file || video.youtubeId)
+  const ready = Boolean(video.youtubeId)
 
   return (
     <figure className="relative aspect-[1000/670] -rotate-1">
@@ -54,8 +56,8 @@ export default function Video() {
       </svg>
 
       <div className="absolute top-[22.1%] left-[5%] aspect-video w-[76%] overflow-hidden rounded-[5.5%/9.8%] bg-ink shadow-[inset_0_0_2.5rem_rgb(0_0_0_/_0.55)] sm:shadow-[inset_0_0_4rem_rgb(0_0_0_/_0.55)]">
-        {playing && file ? (
-          <video src={file} controls autoPlay playsInline className="absolute inset-0 size-full bg-black object-contain" />
+        {file ? (
+          <Player src={file} />
         ) : playing && ready ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
@@ -72,11 +74,7 @@ export default function Video() {
             aria-label={ready ? 'Play the launch video' : 'Launch video coming soon'}
             className="group absolute inset-0 flex size-full items-center justify-center enabled:cursor-pointer"
           >
-            {video.poster ? (
-              <img src={video.poster} alt="" className="absolute inset-0 size-full object-cover" />
-            ) : (
-              file && <video src={`${file}#t=0.1`} preload="metadata" muted playsInline tabIndex={-1} className="absolute inset-0 size-full object-cover" />
-            )}
+            {video.poster && <img src={video.poster} alt="" className="absolute inset-0 size-full object-cover" />}
             <span className="relative flex size-14 rotate-3 items-center justify-center bg-ember shadow-[1px_1px_0_var(--color-flag),2px_2px_0_var(--color-flag),3px_3px_0_var(--color-flag),4px_4px_0_var(--color-flag)] sm:shadow-[1px_1px_0_var(--color-flag),3px_3px_0_var(--color-flag),5px_5px_0_var(--color-flag),7px_7px_0_var(--color-flag)] transition-transform group-enabled:group-hover:scale-110 group-enabled:group-hover:-rotate-3 sm:size-28">
               <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-0.5 size-7 fill-white sm:ml-1 sm:size-14">
                 <path d="M6 3.5 20 12 6 20.5Z" />
