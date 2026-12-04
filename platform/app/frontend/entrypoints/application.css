@@ -1,13 +1,12 @@
 @import 'tailwindcss';
-@import '@fontsource/jersey-25/400.css';
-@import '@fontsource-variable/pixelify-sans/index.css';
+@import '@fontsource/londrina-solid/400.css';
+@import '@fontsource/londrina-solid/900.css';
+@import '@fontsource-variable/shantell-sans/full.css';
 
 @theme {
-  /* Pixel type throughout: a soft one for everything read, a tall one for everything shouted. */
-  --font-sans: 'Pixelify Sans Variable', ui-monospace, system-ui, sans-serif;
-  --font-block: 'Jersey 25', Impact, sans-serif;
-  /* At 700 the counters of the pixel face fill in and C reads as O. */
-  --font-weight-bold: 550;
+  /* Handwriting for everything read; hand-cut blocks for everything shouted. */
+  --font-sans: 'Shantell Sans Variable', ui-rounded, system-ui, sans-serif;
+  --font-block: 'Londrina Solid', Impact, sans-serif;
 
   --color-paper: #f8d9b2;
   --color-paper-deep: #ecc594;
@@ -26,6 +25,7 @@ html {
 body {
   background: var(--color-paper);
   color: var(--color-ink);
+  font-variation-settings: 'BNCE' 14, 'INFM' 55, 'SPAC' 4;
 }
 
 /* Lines and shapes drawn "by hand": warped and grainy like the crayon doodles on the paper. */
