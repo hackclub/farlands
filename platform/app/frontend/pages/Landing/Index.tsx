@@ -6,7 +6,27 @@ import paper from '@/assets/landing/paper.webp'
 import paperEdge from '@/assets/landing/paper-edge.webp'
 import BlockTitle from '@/components/landing/BlockTitle'
 import CrayonDefs from '@/components/landing/CrayonDefs'
-import { Arrow, Campfire, Cross, LoopArrow, Mountains, QuestionMark, Ring, Sparkle, Star, Tent, Trail } from '@/components/landing/Doodles'
+import {
+  Arrow,
+  Backpack,
+  Boot,
+  Campfire,
+  Compass,
+  Cross,
+  Lantern,
+  Marshmallow,
+  Mountains,
+  Pickaxe,
+  PineTree,
+  QuestionMark,
+  Ring,
+  Signpost,
+  Sparkle,
+  Star,
+  Tent,
+  Trail,
+  TrailMap,
+} from '@/components/landing/Doodles'
 import Faq from '@/components/landing/Faq'
 import Journey from '@/components/landing/Journey'
 import Land from '@/components/landing/Land'
@@ -16,6 +36,9 @@ import Video from '@/components/landing/Video'
 import { about, photos } from '@/lib/landing'
 
 const title = 'text-6xl sm:text-7xl'
+
+// A line scribbled under a doodle. It is centred on the doodle and tilts with it.
+const quote = 'text-center text-xl leading-snug text-river'
 
 // Rings one phrase in crayon, the way you would circle the important bit of a note.
 function Circled({ text, phrase }: { text: string; phrase: string }) {
@@ -71,15 +94,14 @@ export default function Index() {
         <div className="bg-[length:clamp(30rem,50vw,64rem)]" style={{ backgroundImage: `url(${paper})` }}>
           <div className="mx-auto max-w-6xl px-6 pt-20 pb-32 sm:pt-28">
             <section id="video" className="relative mx-auto max-w-4xl scroll-mt-10">
-              <p className="absolute -top-16 right-0 z-10 flex rotate-3 items-start gap-1 text-xl text-river sm:-top-20 sm:right-6 sm:text-2xl lg:-right-20">
-                <LoopArrow className="mt-3 size-16 -scale-x-100 sm:size-24" />
-                watch this first!
-              </p>
+              <Compass className="absolute -top-16 -right-24 hidden size-24 rotate-12 text-river xl:block" />
               <Sparkle className="absolute -top-10 -left-8 hidden size-14 -rotate-12 text-ember sm:block" />
               <Land>
                 <Video />
               </Land>
               <Star className="absolute -right-14 -bottom-10 hidden size-16 rotate-12 text-moss lg:block" />
+              <PineTree className="absolute bottom-6 -left-28 hidden size-24 -rotate-6 text-moss xl:block" />
+              <PineTree className="absolute -bottom-2 -left-16 hidden size-16 rotate-3 text-moss xl:block" />
             </section>
 
             <section id="about" className="relative mt-40 sm:mt-52">
@@ -99,13 +121,18 @@ export default function Index() {
                 </p>
               </div>
 
-              <div className="absolute top-10 right-0 hidden w-72 rotate-3 text-ink/60 lg:block">
-                <Mountains className="w-full" />
-                <p className="-mt-1 -rotate-6 text-center text-xl text-river">basecamp is up here somewhere</p>
+              <div className="absolute top-10 right-0 hidden w-72 rotate-3 lg:block">
+                <Mountains className="w-full text-ink/60" />
+                <p className={`mt-2 ${quote}`}>Adventuring Time</p>
               </div>
+              <div className="absolute top-[23rem] right-44 hidden w-44 -rotate-6 lg:block">
+                <Backpack className="mx-auto w-28 text-ember" />
+                <p className={`mt-1 ${quote}`}>Taking Inventory</p>
+              </div>
+              <Boot className="absolute top-[27rem] right-6 hidden size-20 rotate-12 text-ink/60 lg:block" />
 
-              <p className="mt-20 flex -rotate-2 items-start justify-center gap-2 text-2xl text-river sm:mt-24 sm:justify-end sm:pr-[18%] sm:text-3xl">
-                <Arrow className="mt-4 size-16 shrink-0 sm:size-24" />
+              <p className="mt-20 flex -rotate-2 items-start justify-center text-2xl text-river sm:mt-24 sm:justify-end sm:pr-[18%] sm:text-3xl">
+                <Arrow className="mt-1 h-24 shrink-0 sm:h-32" />
                 {about.photosNote}
               </p>
 
@@ -124,23 +151,22 @@ export default function Index() {
                   <Polaroid {...photos[3]} caption={false} />
                 </Land>
                 <Star className="absolute -bottom-10 left-[44%] hidden size-14 -rotate-12 text-river sm:block" />
+                <Signpost className="absolute top-[30%] -right-24 hidden size-24 rotate-6 text-moss xl:block" />
               </div>
             </section>
 
             <div className="relative mx-auto mt-20 h-40 max-w-xl sm:mt-28 sm:h-56">
               <Trail className="size-full text-ink/55" />
-              <p className="absolute bottom-0 left-2 w-40 -rotate-3 text-xl leading-snug text-river sm:top-1/2 sm:-right-16 sm:bottom-auto sm:left-auto sm:w-44 sm:rotate-6">
-                it is a long way. keep going!
-              </p>
+              <PineTree className="absolute top-0 right-6 size-16 rotate-6 text-moss sm:size-20" />
+              <PineTree className="absolute top-6 right-0 size-12 -rotate-3 text-moss sm:-right-8 sm:size-14" />
+              <Pickaxe className="absolute bottom-0 left-4 size-14 -rotate-12 text-ink/60 sm:size-16" />
             </div>
 
             <section id="walk" className="relative mt-16 sm:mt-20">
               <BlockTitle className={`${title} rotate-1 sm:text-center`}>The walk</BlockTitle>
               <p className="mt-5 text-xl text-river sm:hidden">swipe along it →</p>
-              <p className="absolute top-2 left-0 hidden -rotate-6 text-2xl text-river lg:block">
-                you are here
-                <Arrow className="ml-10 size-20 -scale-x-100" />
-              </p>
+              <TrailMap className="absolute -top-4 left-4 hidden w-28 -rotate-12 text-river lg:block" />
+              <Sparkle className="absolute top-0 right-16 hidden size-12 rotate-45 text-ember lg:block" />
               <div className="mt-10 sm:mt-14">
                 <Journey />
               </div>
@@ -148,7 +174,14 @@ export default function Index() {
 
             <div className="relative mx-auto mt-16 h-40 max-w-xl sm:mt-24 sm:h-56">
               <Trail flip className="size-full text-ink/55" />
-              <Campfire className="absolute top-2 right-4 size-16 rotate-6 text-ember sm:size-20" />
+              <div className="absolute top-0 right-0 rotate-3 lg:top-2 lg:-right-44 lg:w-64">
+                <div className="flex items-end justify-center">
+                  <Campfire className="size-16 text-ember sm:size-20" />
+                  <Marshmallow className="-ml-2 size-12 -scale-x-100 text-ink/60 sm:size-14" />
+                </div>
+                <p className={`mt-1 hidden lg:block ${quote}`}>You may not rest now; there are monsters nearby</p>
+              </div>
+              <Lantern className="absolute bottom-0 left-2 size-14 -rotate-6 text-flag sm:size-16" />
             </div>
 
             <section id="faq" className="relative mx-auto mt-16 max-w-3xl sm:mt-20">
@@ -164,6 +197,7 @@ export default function Index() {
             <div className="relative mx-auto mb-10 h-36 max-w-md sm:h-44">
               <Trail className="size-full text-ink/55" />
               <Cross className="absolute -right-2 -bottom-6 size-12 text-flag" />
+              <Boot className="absolute top-0 right-10 size-16 -rotate-12 text-ink/60 sm:size-20" />
             </div>
             <BlockTitle className="text-7xl sm:text-9xl">Start walking</BlockTitle>
             <div className="relative mx-auto mt-10 w-fit">
@@ -175,7 +209,14 @@ export default function Index() {
               </a>
               <Sparkle className="absolute -top-8 -right-12 size-12 rotate-45 text-river" />
             </div>
-            <Tent className="mx-auto mt-24 w-28 -rotate-3 text-ink/60" />
+            <div className="mx-auto mt-24 w-fit -rotate-3">
+              <div className="flex items-end justify-center gap-1">
+                <PineTree className="w-12 text-moss" />
+                <Tent className="w-28 text-ink/60" />
+                <PineTree className="w-16 text-moss" />
+              </div>
+              <p className={`mt-2 ${quote}`}>Sweet Dreams</p>
+            </div>
           </section>
 
           <footer className="px-6 pb-14 text-center text-xl text-ink/70">
