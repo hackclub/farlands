@@ -57,17 +57,17 @@ const SPRING = {
 }
 const REACH = {
   water:
-    'M573 0 C 600 5, 650 9, 700 18 C 770 30, 830 30, 890 38 C 940 44, 970 46, 1000 50 L 1000 70 C 960 66, 920 62, 860 54 C 800 44, 740 41, 672 28 C 615 17, 562 10, 550 0 Z',
-  banks: 'M573 0 C 600 5, 650 9, 700 18 C 770 30, 830 30, 890 38 C 940 44, 970 46, 1000 50 M550 0 C 562 10, 615 17, 672 28 C 740 41, 800 44, 860 54 C 920 62, 960 66, 1000 70',
+    'M573 0 C 610 4, 650 9, 700 18 C 770 30, 830 30, 890 38 C 940 44, 970 46, 1000 50 L 1000 70 C 960 66, 920 62, 860 54 C 800 44, 740 41, 672 28 C 630 19, 590 5, 550 0 Z',
+  banks: 'M573 0 C 610 4, 650 9, 700 18 C 770 30, 830 30, 890 38 C 940 44, 970 46, 1000 50 M550 0 C 590 5, 630 19, 672 28 C 740 41, 800 44, 860 54 C 920 62, 960 66, 1000 70',
   current: 'M562 2 C 600 9, 650 15, 690 23 C 760 36, 820 38, 880 47 C 930 53, 970 57, 1000 60 M760 40 C 830 44, 900 56, 990 65',
 }
 
-function River({ water, banks, current }: typeof SPRING) {
+function River({ water, banks, current, narrow }: typeof SPRING & { narrow?: boolean }) {
   return (
     <g className="crayon text-river">
-      <path d={water} className="fill-river/60" />
+      <path d={water} className={narrow ? 'fill-river/80' : 'fill-river/60'} />
       <path d={banks} {...stroke} strokeWidth="3.5" />
-      <path d={current} {...stroke} strokeWidth="3" strokeDasharray="16 20" className="flow text-paper/80" />
+      <path d={current} {...stroke} strokeWidth={narrow ? 2 : 3} strokeDasharray="16 20" className="flow text-paper/80" />
     </g>
   )
 }
@@ -130,7 +130,7 @@ export default function Footer() {
           <path d="M912 238 L908 256 M130 232 L150 206 M392 196 L404 220 M476 168 L488 190" {...stroke} strokeWidth="4" />
         </Skyline>
         <svg aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none" className="absolute inset-0 hidden size-full lg:block">
-          <River {...SPRING} />
+          <River {...SPRING} narrow />
         </svg>
 
         {/* A few trees along the ridge, and birds over the peak. */}
