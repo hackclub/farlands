@@ -14,11 +14,12 @@ export default function Journey() {
       <div style={{ width: STRIP_WIDTH }}>
         {hasWalkStrip ? (
           <div className="relative">
-            {/* On wide screens the trail comes in at one end of the strip's own path, runs under its ground and leaves at the other. */}
+            {/* On wide screens the trail swings out wide and comes in at one end of the strip's own path, runs under its ground and leaves at the other. */}
             <Waypoint className="-top-[45%] left-0 hidden xl:block" />
             <Waypoint className="top-[10%] -left-9 hidden xl:block" />
-            <Waypoint className="top-[52%] -left-10 hidden xl:block" />
-            <Waypoint className="top-[76%] -left-4 hidden xl:block" />
+            <Waypoint className="top-[36%] -left-12 hidden min-[1440px]:-left-24 xl:block" />
+            <Waypoint className="top-[62%] -left-14 hidden min-[1440px]:-left-32 xl:block" />
+            <Waypoint className="top-[82%] -left-9 hidden min-[1440px]:-left-20 xl:block" />
             <Waypoint className="top-[81%] left-3 hidden xl:block" />
             <Waypoint className="top-[81%] right-1 hidden xl:block" />
             <WalkStrip />

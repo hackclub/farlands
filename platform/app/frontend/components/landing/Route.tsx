@@ -11,6 +11,9 @@ const GAP = 18
 // How much page the drawing is averaged over. A multiple of 32.
 const WINDOW = 800
 
+// How far the drawing may trail behind the scroll line; the rest of the window lies ahead of it.
+const BEHIND = 260
+
 // A spot the trail passes through. Put these wherever the page has room for it; the trail is
 // drawn through whichever of them are showing, so different screen sizes can take different ways.
 // `start` picks the pencil up and begins a new stretch from here.
@@ -147,21 +150,21 @@ export default function Route({ className = '' }: { className?: string }) {
     // The trail packs far more of itself into some stretches of page than others (a loop, the run
     // under the strip), so drawing strictly to the scroll line would crawl and then race. Instead the
     // amount due is averaged over a long window of page, which evens the pace out, and only held to
-    // within a little way either side of the line. Reaching the foot of the page finishes it.
+    // within a little way of the line, which sits low in the window so the pencil keeps ahead of the reader. Reaching the foot of the page finishes it.
     const STEP = 16
     const first = legs[0]?.from ?? 0
     const base = first - WINDOW
     const count = Math.ceil(((legs[legs.length - 1]?.to ?? 0) + WINDOW - base) / STEP) + 1
     const sums = [0]
-    for (let k = 0; k < count + WINDOW / STEP; k++) sums.push(sums[k] + above(base + (k - WINDOW / STEP / 2) * STEP))
+    for (let k = 0; k < count + WINDOW / STEP; k++) sums.push(sums[k] + above(base + k * STEP - BEHIND))
     const table = Array.from({ length: count }, (_, k) => {
       const line = base + k * STEP
       const mean = (sums[k + WINDOW / STEP] - sums[k]) / (WINDOW / STEP)
-      return Math.max(above(line - 400), Math.min(above(line + 300), mean))
+      return Math.max(above(line - BEHIND), Math.min(above(line + 230), mean))
     })
 
     const due = () => {
-      const head = window.innerHeight * 0.55 - page.getBoundingClientRect().top
+      const head = window.innerHeight * 0.66 - page.getBoundingClientRect().top
       const ended = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
       walked.current = still || ended ? Infinity : Math.max(walked.current, head)
       const at = Math.min(count - 1, Math.max(0, (walked.current - base) / STEP))
@@ -186,7 +189,7 @@ export default function Route({ className = '' }: { className?: string }) {
       last = now
 
       if (still) drawn.current = target
-      else if (target > drawn.current) drawn.current += (target - drawn.current) * (1 - Math.exp(-elapsed * 7))
+      else if (target > drawn.current) drawn.current += (target - drawn.current) * (1 - Math.exp(-elapsed * 10))
       show(drawn.current)
 
       if (target - drawn.current > 0.5) frame = requestAnimationFrame(step)
