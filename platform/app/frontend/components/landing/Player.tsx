@@ -13,6 +13,10 @@ const ICONS = {
   shrink: 'M38 14 L38 38 L14 38 M62 14 L62 38 L86 38 M86 62 L62 62 L62 86 M38 86 L38 62 L14 62',
 }
 
+// The big play button: a block of crayon with a thick side, and the arrow drawn on it.
+const SLAB = 'M16 14 C 40 9, 66 12, 86 15 C 90 38, 88 64, 87 86 C 62 90, 38 88, 14 87 C 11 62, 12 38, 16 14 Z'
+const ARROW = 'M39 29 C 51 36, 62 43, 72 51 C 61 58, 50 66, 38 73 C 39 58, 38 44, 39 29 Z'
+
 function Widget({ icon, label, onClick, children }: { icon: keyof typeof ICONS; label: string; onClick: () => void; children?: ReactNode }) {
   return (
     <button
@@ -160,9 +164,18 @@ export default function Player({ src, onState }: { src: string; onState?: (state
 
       {!playing && (
         <button type="button" aria-label="Play the video" onClick={toggle} className="group/play absolute inset-0 flex cursor-pointer items-center justify-center">
-          <span className="flex size-14 rotate-3 items-center justify-center bg-ember shadow-[1px_1px_0_var(--color-flag),2px_2px_0_var(--color-flag),3px_3px_0_var(--color-flag),4px_4px_0_var(--color-flag)] transition-transform group-hover/play:scale-110 group-hover/play:-rotate-3 sm:size-28 sm:shadow-[1px_1px_0_var(--color-flag),3px_3px_0_var(--color-flag),5px_5px_0_var(--color-flag),7px_7px_0_var(--color-flag)]">
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-0.5 size-7 fill-white sm:ml-1 sm:size-14">
-              <path d="M6 3.5 20 12 6 20.5Z" />
+          <span className="relative block size-16 rotate-3 transition-transform group-hover/play:scale-110 group-hover/play:-rotate-3 sm:size-32">
+            {/* Coloured in solid first, so the picture does not show through the crayon's grain. */}
+            <svg aria-hidden="true" viewBox="0 0 100 100" className="pencil absolute inset-0 size-full overflow-visible">
+              <path d={SLAB} transform="translate(6 7)" className="fill-flag" />
+              <path d={SLAB} className="fill-ember" />
+              <path d={ARROW} className="fill-paper" />
+            </svg>
+            <svg aria-hidden="true" viewBox="0 0 100 100" className="crayon absolute inset-0 size-full overflow-visible text-ink/85">
+              <path d={SLAB} {...line} strokeWidth="4" />
+              <path d={ARROW} {...line} strokeWidth="4" />
+              <path d="M22 34 L34 20 M22 48 L46 20" {...line} strokeWidth="5" className="text-paper/45" />
+              <path d="M64 80 L80 66 M50 81 L58 74" {...line} strokeWidth="5" className="text-ink/30" />
             </svg>
           </span>
         </button>
