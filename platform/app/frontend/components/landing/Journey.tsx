@@ -2,8 +2,18 @@ import { steps } from '@/lib/landing'
 
 import BlockTitle from './BlockTitle'
 import { Cross } from './Doodles'
-import { Waypoint } from './Route'
+import { Trace, Waypoint } from './Route'
 import WalkStrip, { hasWalkStrip, STRIP_WIDTH } from './WalkStrip'
+
+// The trail's way in at the left end of the strip: one round bend, the same as its way out at the
+// right. Offsets are from the left end of the strip's ground line.
+const BEND = [
+  [-30, -120],
+  [-62, -84],
+  [-70, -42],
+  [-46, -10],
+  [6, 0],
+]
 
 // The whole program as one side-on strip, read left to right: start, build, prize, travel.
 // The strip has a fixed pixel width and the four captions sit under its four scenes.
@@ -14,13 +24,8 @@ export default function Journey() {
       <div style={{ width: STRIP_WIDTH }}>
         {hasWalkStrip ? (
           <div className="relative">
-            {/* On wide screens the trail swings out wide and comes in at one end of the strip's own path, runs under its ground and leaves at the other. */}
-            <Waypoint className="-top-[45%] left-0 hidden xl:block" />
-            <Waypoint className="top-[10%] -left-9 hidden xl:block" />
-            <Waypoint className="top-[36%] -left-12 hidden min-[1440px]:-left-24 xl:block" />
-            <Waypoint className="top-[62%] -left-14 hidden min-[1440px]:-left-32 xl:block" />
-            <Waypoint className="top-[82%] -left-9 hidden min-[1440px]:-left-20 xl:block" />
-            <Waypoint className="top-[81%] left-3 hidden xl:block" />
+            {/* On wide screens the trail comes in at one end of the strip's own path, runs under its ground and leaves at the other. */}
+            <Trace className="top-[81%] left-0 hidden xl:block" points={BEND} />
             <Waypoint className="top-[81%] right-1 hidden xl:block" />
             <WalkStrip />
           </div>

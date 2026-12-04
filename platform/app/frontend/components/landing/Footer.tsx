@@ -23,7 +23,7 @@ const stroke = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', s
 function Skyline({ d, width, className, children }: { d: string; width: number; className: string; children?: ReactNode }) {
   return (
     <svg aria-hidden="true" viewBox={`0 0 ${width} 300`} preserveAspectRatio="none" className={`absolute inset-0 size-full ${className}`}>
-      <path d={`${d} L ${width} 300 L 0 300 Z`} className="fill-paper-deep/60" />
+      <path d={`${d} L ${width} 300 L 0 300 Z`} className="fill-slope" />
       <g className="crayon text-ink/65">
         <path d={d} {...stroke} strokeWidth="5" />
         {children}
@@ -71,7 +71,7 @@ export default function Footer() {
         </nav>
       </div>
 
-      <div className="bg-paper-deep/60 px-6 pt-[clamp(1rem,4svh,2.5rem)] pb-[clamp(2rem,6svh,4rem)]">
+      <div className="bg-slope px-6 pt-[clamp(1rem,4svh,2.5rem)] pb-[clamp(2rem,6svh,4rem)]">
         <div className="mx-auto max-w-5xl">
           <BlockTitle as="p" className="text-5xl sm:text-6xl">
             Farlands

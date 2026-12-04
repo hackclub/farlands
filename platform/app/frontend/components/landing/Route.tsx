@@ -43,8 +43,16 @@ function legsThrough(points: Point[]): Leg[] {
     const a = points[i]
     const b = points[i + 1]
     const after = points[Math.min(i + 2, points.length - 1)]
-    const c1 = { ...a, x: a.x + (b.x - before.x) / 5, y: a.y + (b.y - before.y) / 5 }
-    const c2 = { ...b, x: b.x - (after.x - a.x) / 5, y: b.y - (after.y - a.y) / 5 }
+    // A handle is never longer than a fraction of its own leg, or a short leg after a long one overshoots and kinks.
+    const reach = Math.hypot(b.x - a.x, b.y - a.y) * 0.4
+    const lean = (x: number, y: number) => {
+      const scale = Math.min(1, reach / Math.max(Math.hypot(x, y), 1))
+      return { x: x * scale, y: y * scale }
+    }
+    const out = lean((b.x - before.x) / 5, (b.y - before.y) / 5)
+    const back = lean((after.x - a.x) / 5, (after.y - a.y) / 5)
+    const c1 = { ...a, x: a.x + out.x, y: a.y + out.y }
+    const c2 = { ...b, x: b.x - back.x, y: b.y - back.y }
 
     const xs = [a.x, b.x, c1.x, c2.x]
     const ys = [a.y, b.y, c1.y, c2.y]
