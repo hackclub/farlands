@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 
-type Point = { x: number; y: number; bold: boolean }
-type Leg = { d: string; left: number; top: number; width: number; height: number; from: number; to: number; bold: boolean }
+type Point = { x: number; y: number; bold: boolean; dot: boolean }
+type Leg = { d: string; left: number; top: number; width: number; height: number; from: number; to: number; bold: boolean; dot: [number, number] | null }
 
 const PAD = 16
 const DASH = 16
@@ -18,17 +18,20 @@ const BEHIND = 260
 // drawn through whichever of them are showing, so different screen sizes can take different ways.
 // `start` picks the pencil up and begins a new stretch from here.
 // `bold` goes over the trail again between two such points, for a stretch that is meant to be read.
-export function Waypoint({ className = '', start = false, bold = false, style }: { className?: string; start?: boolean; bold?: boolean; style?: CSSProperties }) {
-  return <i aria-hidden="true" data-route={start ? 'start' : 'on'} data-bold={bold || undefined} style={style} className={`pointer-events-none absolute size-0 ${className}`} />
+// `dot` leaves a full stop where the trail arrives.
+type Mark = { className?: string; start?: boolean; bold?: boolean; dot?: boolean; style?: CSSProperties }
+
+export function Waypoint({ className = '', start = false, bold = false, dot = false, style }: Mark) {
+  return <i aria-hidden="true" data-route={start ? 'start' : 'on'} data-bold={bold || undefined} data-dot={dot || undefined} style={style} className={`pointer-events-none absolute size-0 ${className}`} />
 }
 
 // A run of waypoints placed together: `points` are pixel offsets from wherever `className` puts it.
-// A third number of 1 marks a point as bold.
+// A third number of 1 marks a point as bold, and 2 as a dot.
 export function Trace({ className = '', points }: { className?: string; points: number[][] }) {
   return (
     <span aria-hidden="true" className={`pointer-events-none absolute size-0 ${className}`}>
       {points.map(([x, y, bold], index) => (
-        <Waypoint key={index} bold={bold === 1} style={{ left: x, top: y }} />
+        <Waypoint key={index} bold={bold === 1} dot={bold === 2} style={{ left: x, top: y }} />
       ))}
     </span>
   )
@@ -69,6 +72,7 @@ function legsThrough(points: Point[]): Leg[] {
       from: a.y,
       to: b.y,
       bold: a.bold && b.bold,
+      dot: b.dot ? [b.x - left, b.y - top] : null,
     })
   }
 
@@ -98,7 +102,7 @@ export default function Route({ className = '' }: { className?: string }) {
         if (!mark.getClientRects().length) return
         const box = mark.getBoundingClientRect()
         if (mark.dataset.route === 'start' || !stretches.length) stretches.push([])
-        stretches[stretches.length - 1].push({ x: box.left - origin.left, y: box.top - origin.top, bold: 'bold' in mark.dataset })
+        stretches[stretches.length - 1].push({ x: box.left - origin.left, y: box.top - origin.top, bold: 'bold' in mark.dataset, dot: 'dot' in mark.dataset })
       })
 
       // Legs are walked in order, each one beginning no higher than the last one ended.
@@ -146,7 +150,7 @@ export default function Route({ className = '' }: { className?: string }) {
     let run = 0
     lengths.forEach((length, i) => {
       lines[i].style.strokeDashoffset = String(run % (DASH + GAP))
-      covers[i].style.strokeDasharray = `${length + 1} ${length + 1}`
+      covers[i].style.strokeDasharray = `${length + 1} ${length + 3}`
       run += length
     })
 
@@ -185,6 +189,8 @@ export default function Route({ className = '' }: { className?: string }) {
         const done = Math.min(lengths[i], Math.max(0, length - starts[i]))
         const offset = (lengths[i] + 1 - done).toFixed(1)
         if (covers[i].style.strokeDashoffset !== offset) covers[i].style.strokeDashoffset = offset
+        const dot = covers[i].ownerSVGElement?.querySelector<SVGCircleElement>('[data-dot]')
+        if (dot) dot.style.opacity = done >= lengths[i] - 1 ? '1' : '0'
       })
     }
 
@@ -233,7 +239,7 @@ export default function Route({ className = '' }: { className?: string }) {
           className="crayon absolute overflow-visible"
         >
           <mask id={`route-${i}`} maskUnits="userSpaceOnUse" x="0" y="0" width={leg.width} height={leg.height}>
-            <path data-cover d={leg.d} fill="none" stroke="white" strokeWidth="14" strokeLinecap="round" style={{ strokeDashoffset: 99999, strokeDasharray: '99999 99999' }} />
+            <path data-cover d={leg.d} fill="none" stroke="white" strokeWidth="14" style={{ strokeDashoffset: 99999, strokeDasharray: '99999 99999' }} />
           </mask>
           <path
             data-line
@@ -245,6 +251,7 @@ export default function Route({ className = '' }: { className?: string }) {
             strokeLinecap="round"
             strokeDasharray={leg.bold ? `${DASH} 12` : `${DASH} ${GAP}`}
           />
+          {leg.dot && <circle data-dot cx={leg.dot[0]} cy={leg.dot[1]} r="10" fill="currentColor" style={{ opacity: 0, transition: 'opacity 0.2s' }} />}
         </svg>
       ))}
     </div>

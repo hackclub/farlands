@@ -81,7 +81,7 @@ const ASK = [
   [-96, 148, 1],
   [-104, 188, 1],
   [-104, 236, 1],
-  [-104, 276],
+  [-104, 276, 2],
   [-86, 334],
 ]
 
@@ -239,7 +239,6 @@ export default function Index() {
 
             <section id="faq" className="relative mx-auto mt-16 max-w-3xl sm:mt-20">
               <Trace className={`top-0 left-0 ${wide}`} points={ASK} />
-              <span aria-hidden="true" className={`crayon absolute top-[266px] left-[-114px] size-5 rounded-full bg-ink/60 ${wide}`} />
               <Waypoint className={`top-[70%] -left-14 ${wide}`} />
               <Waypoint className={`top-full -left-8 ${wide}`} />
               <BlockTitle className={`${title} rotate-1`}>Questions</BlockTitle>
