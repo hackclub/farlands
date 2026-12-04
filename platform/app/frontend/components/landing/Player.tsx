@@ -29,6 +29,34 @@ function Widget({ icon, label, onClick, children }: { icon: keyof typeof ICONS; 
   )
 }
 
+// The progress line is a wavy stroke, so the marker has to ride up and down with it.
+// These are the stroke's two curves (in its 200x20 drawing space), sampled once into points.
+const WAVE = 'M2 11 C 40 7, 70 14, 110 9 S 170 8, 198 11'
+const CURVES = [
+  [2, 11, 40, 7, 70, 14, 110, 9],
+  [110, 9, 150, 4, 170, 8, 198, 11],
+]
+const POINTS = CURVES.flatMap(([x0, y0, x1, y1, x2, y2, x3, y3]) =>
+  Array.from({ length: 41 }, (_, i) => {
+    const t = i / 40
+    const u = 1 - t
+    return [
+      u * u * u * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3,
+      u * u * u * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3,
+    ]
+  }),
+)
+
+// Where on the line the marker sits for a given progress, as fractions of the track's box.
+function onWave(progress: number) {
+  const x = 2 + 196 * Math.min(1, Math.max(0, progress))
+  const next = Math.max(1, POINTS.findIndex(([px]) => px >= x))
+  const [ax, ay] = POINTS[next - 1]
+  const [bx, by] = POINTS[next]
+  const y = bx === ax ? ay : ay + ((x - ax) / (bx - ax)) * (by - ay)
+  return { left: x / 200, top: y / 20 }
+}
+
 type FullscreenVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void }
 
 // A video file with hand-drawn controls instead of the browser's own: play, a scribbled
@@ -93,7 +121,7 @@ export default function Player({ src }: { src: string }) {
   function drag(event: PointerEvent<HTMLDivElement>) {
     if (event.type === 'pointermove' && event.buttons !== 1) return
     const track = event.currentTarget.getBoundingClientRect()
-    seekTo((event.clientX - track.left) / track.width)
+    seekTo(((event.clientX - track.left) / track.width - 0.01) / 0.98)
   }
 
   function nudge(event: KeyboardEvent<HTMLDivElement>) {
@@ -106,6 +134,7 @@ export default function Player({ src }: { src: string }) {
   }
 
   const showControls = started && (!playing || awake)
+  const marker = onWave(progress)
 
   return (
     <div ref={box} onPointerMove={wake} onPointerDown={wake} className="group absolute inset-0 bg-black">
@@ -151,21 +180,26 @@ export default function Player({ src }: { src: string }) {
           onKeyDown={nudge}
           className="relative h-8 min-w-0 flex-1 cursor-pointer touch-none sm:h-10"
         >
-          <svg aria-hidden="true" viewBox="0 0 200 20" preserveAspectRatio="none" className="pencil absolute inset-0 size-full overflow-visible">
-            <path d="M2 11 C 40 7, 70 14, 110 9 S 170 8, 198 11" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="text-paper/40" />
+          {/* Not run through the pencil filter: its wobble would pull the line out from under the marker. */}
+          <svg aria-hidden="true" viewBox="0 0 200 20" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible">
+            <path d={WAVE} fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="text-paper/40" />
           </svg>
-          <div className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${progress * 100}%` }}>
+          <div className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${marker.left * 100}%` }}>
             <svg
               aria-hidden="true"
               viewBox="0 0 200 20"
               preserveAspectRatio="none"
-              className="pencil absolute inset-y-0 left-0 h-full overflow-visible"
-              style={{ width: progress > 0 ? `${100 / progress}%` : 0 }}
+              className="absolute inset-y-0 left-0 h-full overflow-visible"
+              style={{ width: `${100 / marker.left}%` }}
             >
-              <path d="M2 11 C 40 7, 70 14, 110 9 S 170 8, 198 11" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="text-ember" />
+              <path d={WAVE} fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="text-ember" />
             </svg>
           </div>
-          <span aria-hidden="true" className="absolute top-1/2 size-3 -translate-1/2 rounded-full bg-ember sm:size-4" style={{ left: `${progress * 100}%` }} />
+          <span
+            aria-hidden="true"
+            className="absolute size-3 -translate-1/2 rounded-full bg-ember sm:size-4"
+            style={{ left: `${marker.left * 100}%`, top: `${marker.top * 100}%` }}
+          />
         </div>
 
         <Widget icon={muted ? 'muted' : 'sound'} label={muted ? 'Unmute' : 'Mute'} onClick={toggleMute} />
