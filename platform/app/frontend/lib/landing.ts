@@ -11,8 +11,11 @@ export const hero = {
   blurb: ['A Hack Club program for teenagers.', 'Work on projects, and join us for a hike.'],
 }
 
-// Set `youtubeId` when the launch video is up. `poster` is an optional still shown before it plays.
-export const video: { youtubeId?: string; poster?: string } = {}
+// The launch video. `file` is a video file's address and plays in the page's own player;
+// without it, `youtubeId` embeds from YouTube. `poster` is an optional still shown before the embed plays.
+export const video: { file?: string; youtubeId?: string; poster?: string } = {
+  file: 'https://cdn.hackclub.com/01a24183-c112-7471-ac01-b0aa20637387/trail-test.mp4',
+}
 
 export const about = {
   heading: 'What is Farlands?',

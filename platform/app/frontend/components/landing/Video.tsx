@@ -4,10 +4,11 @@ import { video } from '@/lib/landing'
 
 import Player from './Player'
 
-// A video file dropped into assets/landing/video/ plays in place of the YouTube embed.
+// A video file dropped into assets/landing/video/ plays first, for trying one out locally;
+// otherwise the address in `video.file`, and failing that the YouTube embed.
 // Looked up rather than imported, so the page builds whether or not a file is there.
 const files = import.meta.glob<string>('@/assets/landing/video/*.{mp4,webm,mov,m4v}', { eager: true, query: '?url', import: 'default' })
-const file = Object.values(files)[0]
+const file = Object.values(files)[0] ?? video.file
 
 const line = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
