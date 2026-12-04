@@ -62,7 +62,7 @@ type FullscreenVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void }
 // A video file with hand-drawn controls instead of the browser's own: play, a scribbled
 // progress line, mute and fullscreen. Click the picture to pause. The controls stay up while
 // paused and tuck away a moment after the pointer stops moving.
-export default function Player({ src, onStart }: { src: string; onStart?: () => void }) {
+export default function Player({ src }: { src: string }) {
   const box = useRef<HTMLDivElement>(null)
   const film = useRef<FullscreenVideo>(null)
   const idle = useRef<number>(undefined)
@@ -145,7 +145,6 @@ export default function Player({ src, onStart }: { src: string; onStart?: () => 
         playsInline
         onClick={toggle}
         onPlay={() => {
-          if (!started) onStart?.()
           setStarted(true)
           setPlaying(true)
         }}
