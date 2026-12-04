@@ -1,79 +1,54 @@
-import { Fragment } from 'react'
-
 import { footer } from '@/lib/landing'
-import type { FooterLink } from '@/lib/landing'
 
-import { PineTree, Scribble } from './Doodles'
+import BlockTitle from './BlockTitle'
+import { Scribble } from './Doodles'
 
-const inline = 'font-bold text-flag underline decoration-wavy decoration-1 underline-offset-4 hover:text-ember'
+// Each board is cut to a point and nailed to the post at its own angle.
+const BOARDS = [
+  { point: '[clip-path:polygon(0_0,86%_0,100%_50%,86%_100%,0_100%)] pr-12 pl-6', hang: 'translate-x-8 -rotate-3' },
+  { point: '[clip-path:polygon(14%_0,100%_0,100%_100%,14%_100%,0_50%)] pr-6 pl-12', hang: '-translate-x-10 rotate-2' },
+  { point: '[clip-path:polygon(0_0,86%_0,100%_50%,86%_100%,0_100%)] pr-12 pl-6', hang: 'translate-x-4 rotate-1' },
+]
 
-// "a, b, and c" with each item a link.
-function Listed({ links }: { links: FooterLink[] }) {
-  return (
-    <>
-      {links.map((link, index) => (
-        <Fragment key={link.href}>
-          {index > 0 && (index === links.length - 1 ? ', and ' : ', ')}
-          <a href={link.href} className={inline}>
-            {link.label}
-          </a>
-        </Fragment>
-      ))}
-    </>
-  )
-}
-
+// The page ends at a trail signpost: one board for each place you can go from here.
 export default function Footer() {
   return (
-    <footer className="relative mx-auto max-w-6xl px-6 pb-14 text-ink/80">
-      <Scribble className="h-3 w-full text-ink/40" />
-
-      <div className="mt-14 grid gap-x-12 gap-y-14 lg:grid-cols-[5fr_7fr]">
-        <div className="max-w-xl text-lg leading-relaxed">
-          <p className="font-block text-4xl text-ember">
-            Farlands is a{' '}
-            <a href="https://hackclub.com" className="text-flag hover:text-ember">
-              Hack Club
-            </a>{' '}
-            program.
-          </p>
-          <p className="mt-5">
-            Hack Club is a 501(c)(3) nonprofit and network of 100k+ technical high schoolers. We believe you learn best by building, so
-            we're creating community and providing grants so you can make awesome projects. In the past few years, we've{' '}
-            <Listed links={footer.proof} />.
-          </p>
-          <p className="mt-4">
-            Read about Hack Club in <Listed links={footer.press} />, or watch us{' '}
-            <a href={footer.watch.href} className={inline}>
-              {footer.watch.label}
-            </a>
-            .
-          </p>
+    <footer className="mx-auto max-w-5xl px-6 pb-12">
+      <div className="grid items-end gap-x-16 gap-y-16 md:grid-cols-[1fr_auto]">
+        <div className="max-w-lg">
+          <BlockTitle as="p" className="text-6xl sm:text-7xl">
+            Farlands
+          </BlockTitle>
+          <p className="mt-6 text-xl leading-relaxed text-ink/85">{footer.about}</p>
         </div>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
-          {footer.columns.map((column) => (
-            <div key={column.title}>
-              <h2 className="font-block text-2xl tracking-wide text-ink uppercase">{column.title}</h2>
-              <ul className="mt-3 space-y-2 text-lg leading-snug">
-                {column.links.map((link) => (
-                  <li key={link.href}>
-                    <a href={link.href} className="decoration-wavy decoration-1 underline-offset-4 hover:text-flag hover:underline">
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <nav aria-label="Footer" className="relative mx-auto w-72 pt-6 pb-10 md:mr-10">
+          <span aria-hidden="true" className="absolute top-0 bottom-1 left-1/2 w-3.5 -translate-x-1/2 rotate-1 rounded-sm bg-ink/75" />
+          <ul className="relative space-y-4">
+            {footer.signs.map((sign, index) => {
+              const board = BOARDS[index % BOARDS.length]
+              return (
+                <li key={sign.href} className={`flex justify-center ${board.hang}`}>
+                  <a
+                    href={sign.href}
+                    className="block drop-shadow-[4px_4px_0_var(--color-ink)] transition-transform hover:scale-105 hover:-rotate-2"
+                  >
+                    <span
+                      className={`block pt-2.5 pb-2 font-block text-3xl font-black tracking-wide whitespace-nowrap text-white uppercase ${sign.colour} ${board.point}`}
+                    >
+                      {sign.label}
+                    </span>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+          <Scribble className="absolute bottom-0 left-1/2 h-3 w-40 -translate-x-1/2 text-ink/60" />
         </nav>
       </div>
 
-      <div className="mt-16 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 text-lg">
-        <p className="flex items-end gap-2">
-          <PineTree className="w-8 shrink-0 text-moss" />
-          Made with ♥︎ by teenagers, for teenagers at Hack Club
-        </p>
+      <div className="mt-16 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-lg text-ink/75">
+        <p>Made with ♥︎ by teenagers, for teenagers at Hack Club</p>
         <a href="#top" className="text-river decoration-wavy decoration-1 underline-offset-4 hover:underline">
           back to top ↑
         </a>
