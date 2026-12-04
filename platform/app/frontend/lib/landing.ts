@@ -66,8 +66,8 @@ export const footer = {
   about:
     'Farlands is a Hack Club program for teenagers. Hack Club is a 501(c\u200c)(3) nonprofit and a network of 100k+ technical high schoolers who learn by building.',
   signs: [
-    { label: 'Hack Club', href: 'https://hackclub.com', colour: 'bg-ember' },
-    { label: 'Slack', href: 'https://hackclub.com/slack/', colour: 'bg-river' },
-    { label: 'Hackatime', href: 'https://hackatime.hackclub.com', colour: 'bg-moss' },
+    { label: 'Hack Club', href: 'https://hackclub.com', colour: 'fill-ember' },
+    { label: 'Slack', href: 'https://hackclub.com/slack/', colour: 'fill-river' },
+    { label: 'Hackatime', href: 'https://hackatime.hackclub.com', colour: 'fill-moss' },
   ],
 }

@@ -6,10 +6,28 @@ import BlockTitle from './BlockTitle'
 
 // Each board is cut to a point and nailed to the post at its own angle.
 const BOARDS = [
-  { point: '[clip-path:polygon(0_0,86%_0,100%_50%,86%_100%,0_100%)] pr-12 pl-6', hang: 'translate-x-8 -rotate-3' },
-  { point: '[clip-path:polygon(14%_0,100%_0,100%_100%,14%_100%,0_50%)] pr-6 pl-12', hang: '-translate-x-10 rotate-2' },
-  { point: '[clip-path:polygon(0_0,86%_0,100%_50%,86%_100%,0_100%)] pr-12 pl-6', hang: 'translate-x-4 rotate-1' },
+  { left: false, pad: 'pr-12 pl-6', hang: 'translate-x-8 -rotate-3' },
+  { left: true, pad: 'pr-6 pl-12', hang: '-translate-x-10 rotate-2' },
+  { left: false, pad: 'pr-12 pl-6', hang: 'translate-x-4 rotate-1' },
 ]
+
+const pen = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', vectorEffect: 'non-scaling-stroke' } as const
+
+// One board, pointing right (flipped for the ones that point left): a darker copy set down and
+// across for its thickness, the board coloured in, outlined, and gone over with a few quick strokes.
+const PLANK = 'M5 8 C 60 4, 120 7, 170 5 L196 31 L171 56 C 120 53, 60 57, 6 54 C 3 40, 3 22, 5 8 Z'
+
+function Board({ colour, left }: { colour: string; left: boolean }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 200 60" preserveAspectRatio="none" className={`crayon absolute inset-0 size-full overflow-visible text-ink/75 ${left ? '-scale-x-100' : ''}`}>
+      <path d={PLANK} transform="translate(4 7)" className="fill-ink/70" />
+      <path d={PLANK} className={colour} {...pen} fill={undefined} strokeWidth="4" />
+      <path d="M12 12 C 60 9, 110 11, 160 10" {...pen} strokeWidth="2.5" />
+      <path d="M14 22 L30 12 M14 34 L44 13" {...pen} strokeWidth="4" className="text-paper/45" />
+      <path d="M150 50 L172 42 M128 51 L162 38" {...pen} strokeWidth="4" className="text-ink/25" />
+    </svg>
+  )
+}
 
 // The skyline of the mountain, left to right. Both versions rise to a flat shelf
 // (LEDGE of the way up, kept low so the whole footer fits on one screen) for the signpost: the wide one has a peak beside it, the narrow one is all shelf.
@@ -48,7 +66,12 @@ export default function Footer() {
         </Skyline>
 
         <nav aria-label="Footer" className={`absolute left-[53%] w-72 -translate-x-1/2 pt-5 pb-7 sm:pt-6 sm:pb-9 sm:left-[74%] ${LEDGE}`}>
-          <span aria-hidden="true" className="absolute top-0 bottom-0 left-1/2 w-3.5 -translate-x-1/2 rotate-1 rounded-t-sm bg-ink/75" />
+          {/* The post: two wobbly sides, coloured in, with some grain and grass at its foot. */}
+          <svg aria-hidden="true" viewBox="0 0 40 300" preserveAspectRatio="none" className="crayon absolute top-0 bottom-0 left-1/2 h-full w-10 -translate-x-1/2 rotate-1 overflow-visible text-ink/75">
+            <path d="M13 6 C 16 2, 25 2, 27 6 C 29 100, 26 200, 28 298 L12 298 C 14 200, 11 100, 13 6 Z" className="fill-ink/55" {...pen} fill={undefined} strokeWidth="3.5" />
+            <path d="M18 30 C 19 60, 17 90, 18 120 M22 150 C 23 190, 21 230, 22 270" {...pen} strokeWidth="2.5" className="text-ink/40" />
+            <path d="M2 298 L7 284 M8 298 L10 288 M31 298 L33 286 M36 298 L40 288" {...pen} strokeWidth="3" className="text-moss" />
+          </svg>
           <ul className="relative space-y-3 sm:space-y-4">
             {footer.signs.map((sign, index) => {
               const board = BOARDS[index % BOARDS.length]
@@ -56,10 +79,11 @@ export default function Footer() {
                 <li key={sign.href} className={`flex justify-center ${board.hang}`}>
                   <a
                     href={sign.href}
-                    className="block drop-shadow-[4px_4px_0_var(--color-ink)] transition-transform hover:scale-105 hover:-rotate-2"
+                    className="relative block transition-transform hover:scale-105 hover:-rotate-2"
                   >
+                    <Board colour={sign.colour} left={board.left} />
                     <span
-                      className={`marker block pt-2 pb-1.5 font-block text-2xl font-black sm:pt-2.5 sm:pb-2 sm:text-3xl tracking-wide whitespace-nowrap text-white uppercase ${sign.colour} ${board.point}`}
+                      className={`marker relative block pt-2 pb-1.5 font-block text-2xl font-black tracking-wide whitespace-nowrap text-white uppercase sm:pt-2.5 sm:pb-2 sm:text-3xl ${board.pad}`}
                     >
                       {sign.label}
                     </span>
