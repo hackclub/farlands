@@ -1,6 +1,14 @@
 // Small hand-drawn marks in the same crayon colours as the doodles on the paper.
 
+import { useId } from 'react'
+
 type Stroke = { className?: string }
+
+// Starts each doodle's movement at a different point, so no two of them keep time.
+function useOffbeat() {
+  const beat = [...useId()].reduce((sum, letter) => sum * 31 + letter.charCodeAt(0), 7) % 40
+  return { animationDelay: `${-beat / 8}s` }
+}
 
 export function Scribble({ className = '' }: Stroke) {
   return (
@@ -36,8 +44,9 @@ export function Ring({ className = '' }: Stroke) {
 
 // Sets off sideways from a note, then drops straight down onto what the note is about.
 export function Arrow({ className = '' }: Stroke) {
+  const offbeat = useOffbeat()
   return (
-    <svg aria-hidden="true" viewBox="0 0 100 140" className={`crayon ${className}`}>
+    <svg aria-hidden="true" viewBox="0 0 100 140" style={offbeat} className={`crayon nudge-down ${className}`}>
       <path d="M94 14 C 50 6, 30 52, 46 124" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
       <path d="M22 100 L46 127 L72 102" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
@@ -57,8 +66,9 @@ export function Tape({ className = '' }: Stroke) {
 const line = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
 export function Star({ className = '' }: Stroke) {
+  const offbeat = useOffbeat()
   return (
-    <svg aria-hidden="true" viewBox="0 0 120 120" className={`crayon ${className}`}>
+    <svg aria-hidden="true" viewBox="0 0 120 120" style={offbeat} className={`crayon twinkle ${className}`}>
       <path d="M61 12 L73 45 L108 49 L81 71 L91 106 L60 85 L31 108 L40 71 L12 50 L47 46 L62 13" {...line} strokeWidth="6" />
     </svg>
   )
@@ -66,8 +76,9 @@ export function Star({ className = '' }: Stroke) {
 
 // Three quick flicks, the way you mark something as shiny.
 export function Sparkle({ className = '' }: Stroke) {
+  const offbeat = useOffbeat()
   return (
-    <svg aria-hidden="true" viewBox="0 0 100 100" className={`crayon ${className}`}>
+    <svg aria-hidden="true" viewBox="0 0 100 100" style={offbeat} className={`crayon twinkle ${className}`}>
       <path d="M12 62 L40 68 M34 22 L50 48 M70 8 L68 38" {...line} strokeWidth="7" />
     </svg>
   )
@@ -98,37 +109,18 @@ export function Tent({ className = '' }: Stroke) {
 export function Campfire({ className = '' }: Stroke) {
   return (
     <svg aria-hidden="true" viewBox="0 0 120 120" className={`crayon ${className}`}>
-      <path d="M60 14 C 84 42, 90 66, 62 84 C 30 70, 42 46, 52 36 C 54 46, 58 50, 62 52 C 66 40, 64 26, 60 14" {...line} strokeWidth="5" />
+      <path d="M60 14 C 84 42, 90 66, 62 84 C 30 70, 42 46, 52 36 C 54 46, 58 50, 62 52 C 66 40, 64 26, 60 14" {...line} strokeWidth="5" className="flicker" />
       <path d="M26 104 L94 88 M28 88 L96 104" {...line} strokeWidth="6" />
     </svg>
   )
 }
 
 export function QuestionMark({ className = '' }: Stroke) {
+  const offbeat = useOffbeat()
   return (
-    <svg aria-hidden="true" viewBox="0 0 100 130" className={`crayon ${className}`}>
+    <svg aria-hidden="true" viewBox="0 0 100 130" style={offbeat} className={`crayon drift ${className}`}>
       <path d="M26 40 C 24 10, 78 8, 78 40 C 78 62, 52 60, 52 88" {...line} strokeWidth="8" />
       <path d="M52 112 L53 114" {...line} strokeWidth="10" />
-    </svg>
-  )
-}
-
-// A dashed route across the map, from one section down to the next.
-export function Trail({ className = '', flip = false }: Stroke & { flip?: boolean }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 400 200"
-      preserveAspectRatio="none"
-      className={`crayon ${flip ? '-scale-x-100' : ''} ${className}`}
-    >
-      <path
-        d="M30 12 C 150 20, 90 96, 200 100 S 300 150, 372 188"
-        {...line}
-        strokeWidth="5"
-        strokeDasharray="16 18"
-        vectorEffect="non-scaling-stroke"
-      />
     </svg>
   )
 }
@@ -136,8 +128,9 @@ export function Trail({ className = '', flip = false }: Stroke & { flip?: boolea
 // Things you would find in the pack, or pass on the way.
 
 export function Backpack({ className = '' }: Stroke) {
+  const offbeat = useOffbeat()
   return (
-    <svg aria-hidden="true" viewBox="0 0 120 120" className={`crayon ${className}`}>
+    <svg aria-hidden="true" viewBox="0 0 120 120" style={offbeat} className={`crayon drift ${className}`}>
       <path d="M34 50 C 34 34, 86 34, 86 50 L91 100 C 90 110, 30 110, 29 100 L34 50" {...line} strokeWidth="5" />
       <path d="M49 37 C 48 18, 72 18, 71 37" {...line} strokeWidth="5" />
       <path d="M33 60 C 50 68, 70 68, 87 60 M60 66 L60 76" {...line} strokeWidth="4" />
@@ -148,8 +141,9 @@ export function Backpack({ className = '' }: Stroke) {
 }
 
 export function Boot({ className = '' }: Stroke) {
+  const offbeat = useOffbeat()
   return (
-    <svg aria-hidden="true" viewBox="0 0 130 120" className={`crayon ${className}`}>
+    <svg aria-hidden="true" viewBox="0 0 130 120" style={offbeat} className={`crayon drift ${className}`}>
       <path d="M36 12 L38 60 C 38 70, 28 74, 27 92 L112 92 C 114 76, 102 68, 84 64 C 72 61, 68 52, 68 42 L67 12 L36 12" {...line} strokeWidth="5" />
       <path d="M22 103 L116 103 M38 103 L38 110 M58 103 L58 110 M78 103 L78 110 M98 103 L98 110" {...line} strokeWidth="5" />
       <path d="M68 26 L55 30 M68 40 L56 45 M74 58 L62 65" {...line} strokeWidth="4" />
@@ -162,15 +156,16 @@ export function Compass({ className = '' }: Stroke) {
     <svg aria-hidden="true" viewBox="0 0 120 120" className={`crayon ${className}`}>
       <path d="M62 24 C 88 24, 102 46, 100 68 C 98 92, 80 108, 58 106 C 34 104, 18 86, 20 64 C 22 42, 38 25, 66 26" {...line} strokeWidth="5" />
       <path d="M54 22 C 50 8, 70 8, 66 22" {...line} strokeWidth="4" />
-      <path d="M80 44 L67 72 L40 88 L53 60 L80 44 M53 60 L67 72" {...line} strokeWidth="4" />
+      <path d="M80 44 L67 72 L40 88 L53 60 L80 44 M53 60 L67 72" {...line} strokeWidth="4" className="needle" />
       <path d="M60 34 L60 39 M90 66 L85 66 M60 98 L60 93 M30 66 L35 66" {...line} strokeWidth="4" />
     </svg>
   )
 }
 
 export function Signpost({ className = '' }: Stroke) {
+  const offbeat = useOffbeat()
   return (
-    <svg aria-hidden="true" viewBox="0 0 120 130" className={`crayon ${className}`}>
+    <svg aria-hidden="true" viewBox="0 0 120 130" style={offbeat} className={`crayon sway ${className}`}>
       <path d="M60 10 L60 24 M60 50 L59 60 M59 84 L58 118" {...line} strokeWidth="6" />
       <path d="M30 26 L84 24 L100 37 L85 50 L31 50 L30 26" {...line} strokeWidth="5" />
       <path d="M92 60 L38 60 L22 72 L37 84 L92 84 L92 60" {...line} strokeWidth="5" />
@@ -180,8 +175,9 @@ export function Signpost({ className = '' }: Stroke) {
 }
 
 export function PineTree({ className = '' }: Stroke) {
+  const offbeat = useOffbeat()
   return (
-    <svg aria-hidden="true" viewBox="0 0 120 130" className={`crayon ${className}`}>
+    <svg aria-hidden="true" viewBox="0 0 120 130" style={offbeat} className={`crayon sway ${className}`}>
       <path d="M60 10 L40 42 L51 41 L30 72 L44 71 L20 102 L100 102 L77 71 L90 72 L70 41 L80 42 L60 10" {...line} strokeWidth="5" />
       <path d="M54 103 L53 120 M66 103 L67 120" {...line} strokeWidth="5" />
     </svg>
@@ -189,8 +185,9 @@ export function PineTree({ className = '' }: Stroke) {
 }
 
 export function TrailMap({ className = '' }: Stroke) {
+  const offbeat = useOffbeat()
   return (
-    <svg aria-hidden="true" viewBox="0 0 130 120" className={`crayon ${className}`}>
+    <svg aria-hidden="true" viewBox="0 0 130 120" style={offbeat} className={`crayon drift ${className}`}>
       <path d="M12 30 L46 18 L82 32 L118 20 L118 92 L82 104 L46 90 L12 102 L12 30 M46 18 L46 90 M82 32 L82 104" {...line} strokeWidth="5" />
       <path d="M22 84 C 34 62, 50 74, 62 58 S 84 62, 94 50" {...line} strokeWidth="4" strokeDasharray="7 9" />
       <path d="M94 36 L108 50 M108 36 L94 50" {...line} strokeWidth="5" />
@@ -199,20 +196,22 @@ export function TrailMap({ className = '' }: Stroke) {
 }
 
 export function Lantern({ className = '' }: Stroke) {
+  const offbeat = useOffbeat()
   return (
-    <svg aria-hidden="true" viewBox="0 0 120 130" className={`crayon ${className}`}>
+    <svg aria-hidden="true" viewBox="0 0 120 130" style={offbeat} className={`crayon sway-hung ${className}`}>
       <path d="M46 34 C 40 6, 80 6, 74 34" {...line} strokeWidth="4" />
       <path d="M46 34 L74 34 L82 48 L38 48 L46 34" {...line} strokeWidth="5" />
       <path d="M43 48 L41 102 M77 48 L79 102 M34 102 L86 102 L86 112 L34 112 L34 102" {...line} strokeWidth="5" />
-      <path d="M60 60 C 72 74, 68 90, 60 90 C 51 90, 50 76, 60 60" {...line} strokeWidth="4" />
+      <path d="M60 60 C 72 74, 68 90, 60 90 C 51 90, 50 76, 60 60" {...line} strokeWidth="4" className="flicker" />
     </svg>
   )
 }
 
 // One marshmallow on a stick, held out to the fire.
 export function Marshmallow({ className = '' }: Stroke) {
+  const offbeat = useOffbeat()
   return (
-    <svg aria-hidden="true" viewBox="0 0 120 120" className={`crayon ${className}`}>
+    <svg aria-hidden="true" viewBox="0 0 120 120" style={offbeat} className={`crayon drift ${className}`}>
       <path d="M10 108 L74 44" {...line} strokeWidth="5" />
       <rect x="70" y="16" width="32" height="24" rx="7" transform="rotate(-45 86 28)" {...line} strokeWidth="5" />
     </svg>
@@ -220,8 +219,9 @@ export function Marshmallow({ className = '' }: Stroke) {
 }
 
 export function Pickaxe({ className = '' }: Stroke) {
+  const offbeat = useOffbeat()
   return (
-    <svg aria-hidden="true" viewBox="0 0 120 120" className={`crayon ${className}`}>
+    <svg aria-hidden="true" viewBox="0 0 120 120" style={offbeat} className={`crayon drift ${className}`}>
       <path d="M20 106 L78 44" {...line} strokeWidth="6" />
       <path d="M40 22 C 66 14, 98 36, 100 72 C 92 54, 74 38, 40 22" {...line} strokeWidth="5" />
     </svg>

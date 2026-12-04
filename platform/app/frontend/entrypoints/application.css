@@ -66,6 +66,113 @@ body {
   }
 }
 
+/* Doodles move the way they are drawn: a few poses a second, like a flip book, never smoothly.
+   These animate `transform`, so they add to whatever tilt or flip a doodle has been placed with. */
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0.9) rotate(-5deg);
+  }
+  50% {
+    transform: scale(1.08) rotate(5deg);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(-0.2rem) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(0.2rem) rotate(1.5deg);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1, 0.9) skewX(-3deg);
+  }
+  35% {
+    transform: scale(0.95, 1.08) skewX(4deg);
+  }
+  70% {
+    transform: scale(1.04, 0.97) skewX(-1deg);
+  }
+}
+
+@keyframes needle {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes nudge-down {
+  50% {
+    transform: translateY(0.4rem);
+  }
+}
+
+@keyframes nudge-right {
+  50% {
+    transform: translateX(0.4rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sway {
+    transform-origin: 50% 100%;
+    animation: sway 4.5s steps(5) infinite;
+  }
+
+  .sway-hung {
+    transform-origin: 50% 0;
+    animation: sway 3.6s steps(5) infinite;
+  }
+
+  .twinkle {
+    animation: twinkle 2.6s steps(4) infinite;
+  }
+
+  .drift {
+    animation: drift 5s steps(5) infinite;
+  }
+
+  .flicker {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: flicker 1.3s steps(2) infinite;
+  }
+
+  .needle {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: needle 4s steps(6) infinite;
+  }
+
+  .nudge-down {
+    animation: nudge-down 1.8s steps(4) infinite;
+  }
+
+  .nudge-right {
+    animation: nudge-right 1.8s steps(4) infinite;
+  }
+}
+
 /* WalkStrip.tsx: a sheet of frames stacked top to bottom, stepped through one frame at a time. */
 .walk-strip {
   background: var(--still) 0 0 / 100% 100% no-repeat;

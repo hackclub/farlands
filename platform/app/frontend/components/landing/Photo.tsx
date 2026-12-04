@@ -13,10 +13,14 @@ type Props = {
 // A photo taped straight onto the page at a slight angle. `label` is its alt text.
 // Until it has a `src` it shows a crayon cross, the way you would mark a gap in a sketch.
 export default function Photo({ label, src, tilt = 0, ratio = '3 / 2', className = '' }: Props) {
-  const style: CSSProperties = { rotate: `${tilt}deg` }
+  const style = { '--tilt': `${tilt}deg`, '--lift': `${tilt * 0.4}deg` } as CSSProperties
 
+  // Lifts a little off the page under the pointer, as if you had picked up its corner.
   return (
-    <figure style={style} className={`relative shadow-[0_10px_18px_-8px_rgb(74_36_18_/_0.45)] ${className}`}>
+    <figure
+      style={style}
+      className={`relative rotate-(--tilt) shadow-[0_10px_18px_-8px_rgb(74_36_18_/_0.45)] transition-[rotate,scale,box-shadow] duration-300 ease-out hover:scale-[1.025] hover:rotate-(--lift) hover:shadow-[0_18px_26px_-10px_rgb(74_36_18_/_0.45)] motion-reduce:transition-none ${className}`}
+    >
       <Tape className={`-top-3.5 left-1/2 -translate-x-1/2 ${tilt > 0 ? '-rotate-6' : 'rotate-3'}`} />
 
       {src ? (

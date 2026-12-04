@@ -23,19 +23,34 @@ import {
   Signpost,
   Sparkle,
   Star,
-  Trail,
   TrailMap,
 } from '@/components/landing/Doodles'
 import Faq from '@/components/landing/Faq'
 import Footer from '@/components/landing/Footer'
 import Journey from '@/components/landing/Journey'
 import Photo from '@/components/landing/Photo'
+import Route, { Waypoint } from '@/components/landing/Route'
 import SignupCard from '@/components/landing/SignupCard'
 import Video from '@/components/landing/Video'
 import { about, photos } from '@/lib/landing'
 
 const title = 'text-6xl sm:text-7xl'
 
+// Wide screens have room for one trail all the way down the page; these mark its way.
+const wide = 'hidden xl:block'
+
+// Narrower screens keep the trail to the gaps between sections: one bending stretch across each.
+const BEND = [
+  [7.5, 6],
+  [30, 29],
+  [50, 50],
+  [75, 66],
+  [93, 94],
+]
+
+function Stretch({ flip = false }: { flip?: boolean }) {
+  return BEND.map(([x, y], index) => <Waypoint key={index} start={index === 0} className="xl:hidden" style={{ left: `${flip ? 100 - x : x}%`, top: `${y}%` }} />)
+}
 
 // Rings one phrase in crayon, the way you would circle the important bit of a note.
 function Circled({ text, phrase }: { text: string; phrase: string }) {
@@ -88,12 +103,15 @@ export default function Index() {
           className="pointer-events-none absolute top-[max(100svh,56.25vw,46rem)] left-1/2 z-10 w-[max(100%,56rem)] max-w-none -translate-x-1/2 -translate-y-[calc(100%-1px)] md:top-[max(100svh,56.25vw)]"
         />
 
-        <div className="bg-[length:clamp(30rem,50vw,64rem)]" style={{ backgroundImage: `url(${paper})` }}>
+        <div className="relative isolate bg-[length:clamp(30rem,50vw,64rem)]" style={{ backgroundImage: `url(${paper})` }}>
+          <Route className="text-ink/55" />
+
           <div className="mx-auto max-w-6xl px-6 pt-20 pb-32 sm:pt-28">
             <section id="video" className="relative mx-auto max-w-4xl scroll-mt-10">
               <Sparkle className="absolute -top-10 -left-8 hidden size-14 -rotate-12 text-ember sm:block" />
               <Compass className="absolute top-[42%] -left-44 hidden size-24 -rotate-12 text-river xl:block" />
               <Video />
+              <Waypoint start className={`top-[104%] left-[44%] ${wide}`} />
               <Star className="absolute top-[14%] -right-36 hidden size-16 rotate-12 text-moss xl:block" />
               <PineTree className="absolute right-[6%] -bottom-36 hidden size-24 rotate-6 text-moss sm:block" />
             </section>
@@ -115,6 +133,11 @@ export default function Index() {
                 </p>
               </div>
 
+              <Waypoint className={`top-6 left-[66%] ${wide}`} />
+              <Waypoint className={`top-[11rem] left-[69%] ${wide}`} />
+              <Waypoint className={`top-[20rem] left-[80%] ${wide}`} />
+              <Waypoint className={`top-[30rem] left-[86%] ${wide}`} />
+
               <Mountains className="absolute top-24 right-4 hidden w-64 rotate-3 text-ink/60 lg:block" />
               <Backpack className="absolute top-[24rem] right-72 hidden w-24 -rotate-12 text-ember lg:block" />
               <Boot className="absolute top-[31rem] left-[38%] hidden size-20 rotate-6 text-ink/60 lg:block" />
@@ -126,6 +149,9 @@ export default function Index() {
 
               <div className="relative mt-3 grid grid-cols-2 items-center gap-x-6 gap-y-12 sm:mt-0 sm:gap-x-16 sm:gap-y-16 md:px-10">
                 <Sparkle className="absolute -top-10 left-0 hidden size-12 -scale-x-100 text-ember md:block" />
+                <Waypoint className={`-top-20 left-[92%] ${wide}`} />
+                <Waypoint className={`top-[48%] left-1/2 ${wide}`} />
+                <Waypoint className={`top-[104%] left-[28%] ${wide}`} />
                 <Photo {...photos[0]} className="sm:mt-16" />
                 <Photo {...photos[1]} className="sm:w-4/5 sm:justify-self-end" />
                 <Photo {...photos[2]} className="w-4/5 justify-self-center sm:w-3/5" />
@@ -137,14 +163,21 @@ export default function Index() {
             </section>
 
             <div className="relative mx-auto mt-20 h-40 max-w-xl sm:mt-28 sm:h-56">
-              <Trail className="size-full text-ink/55" />
+              <Stretch />
+              <Waypoint className={`top-[55%] left-[70%] ${wide}`} />
+              <Waypoint className={`top-[95%] left-[5%] ${wide}`} />
               <PineTree className="absolute top-0 right-6 size-16 rotate-6 text-moss sm:size-20" />
               <TrailMap className="absolute bottom-2 -left-64 hidden w-28 rotate-6 text-river lg:block" />
             </div>
 
             <section id="walk" className="relative mt-16 sm:mt-20">
+              <Waypoint className={`top-[17rem] -left-10 ${wide}`} />
+              <Waypoint start className={`top-[17rem] -right-10 ${wide}`} />
+              <Waypoint className={`top-full -right-6 ${wide}`} />
               <BlockTitle className={`${title} rotate-1 sm:text-center`}>The walk</BlockTitle>
-              <p className="mt-5 font-block text-2xl tracking-wide text-river min-[1200px]:hidden">swipe along it →</p>
+              <p className="mt-5 font-block text-2xl tracking-wide text-river min-[1200px]:hidden">
+                swipe along it <span className="nudge-right inline-block">→</span>
+              </p>
               <Sparkle className="absolute -top-2 right-[22%] hidden size-12 rotate-45 text-ember lg:block" />
               <div className="mt-10 sm:mt-14">
                 <Journey />
@@ -152,7 +185,11 @@ export default function Index() {
             </section>
 
             <div className="relative mx-auto mt-16 h-40 max-w-xl sm:mt-24 sm:h-56">
-              <Trail flip className="size-full text-ink/55" />
+              <Stretch flip />
+              <Waypoint className={`top-[20%] left-[140%] ${wide}`} />
+              <Waypoint className={`top-[60%] left-[108%] ${wide}`} />
+              <Waypoint className={`top-[80%] left-[50%] ${wide}`} />
+              <Waypoint className={`top-full left-[-30%] ${wide}`} />
               <div className="absolute top-0 right-0 flex rotate-3 items-end lg:-right-28">
                 <Campfire className="size-16 text-ember sm:size-20" />
                 <Marshmallow className="-ml-2 size-12 -scale-x-100 text-ink/60 sm:size-14" />
@@ -162,6 +199,9 @@ export default function Index() {
             </div>
 
             <section id="faq" className="relative mx-auto mt-16 max-w-3xl sm:mt-20">
+              <Waypoint className={`top-[20%] -left-10 ${wide}`} />
+              <Waypoint className={`top-[60%] -left-16 ${wide}`} />
+              <Waypoint className={`top-full -left-8 ${wide}`} />
               <BlockTitle className={`${title} rotate-1`}>Questions</BlockTitle>
               <QuestionMark className="absolute -top-8 right-2 h-28 rotate-12 text-river sm:right-10 sm:h-36" />
               <Compass className="absolute top-[55%] -left-44 hidden size-20 rotate-12 text-river xl:block" />
@@ -174,7 +214,10 @@ export default function Index() {
 
           <section className="relative px-6 pt-10 pb-20 text-center">
             <div className="relative mx-auto mb-10 h-36 max-w-md sm:h-44">
-              <Trail className="size-full text-ink/55" />
+              <Stretch />
+              <Waypoint className={`top-[10%] left-[10%] ${wide}`} />
+              <Waypoint className={`top-1/2 left-1/2 ${wide}`} />
+              <Waypoint className={`top-[94%] left-[93%] ${wide}`} />
               <Cross className="absolute -right-2 -bottom-6 size-12 text-flag" />
             </div>
             <Backpack className="absolute top-24 left-[12%] hidden w-20 rotate-12 text-ember lg:block" />

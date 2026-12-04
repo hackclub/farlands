@@ -55,7 +55,7 @@ export default function SignupCard() {
         </form>
 
         <a href="#video" className="mt-3 inline-block font-block text-xl tracking-wide text-river underline decoration-wavy decoration-2 underline-offset-4">
-          or watch the video first ↓
+          or watch the video first <span className="nudge-down inline-block">↓</span>
         </a>
 
         <p aria-live="polite" className="text-base text-flag [&:not(:empty)]:mt-3">
