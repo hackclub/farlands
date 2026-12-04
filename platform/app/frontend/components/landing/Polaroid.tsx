@@ -7,12 +7,14 @@ type Props = {
   src?: string
   tilt?: number
   ratio?: string
+  caption?: boolean
   className?: string
 }
 
 // A print taped to the page with its caption pencilled underneath.
+// With `caption` off the label is kept only as alt text and the white foot of the print is left blank.
 // Until it has a `src` it shows a crayon cross, the way you would mark a gap in a sketch.
-export default function Polaroid({ label, src, tilt = 0, ratio = '3 / 2', className = '' }: Props) {
+export default function Polaroid({ label, src, tilt = 0, ratio = '3 / 2', caption = true, className = '' }: Props) {
   const style: CSSProperties = { rotate: `${tilt}deg` }
 
   return (
@@ -30,10 +32,14 @@ export default function Polaroid({ label, src, tilt = 0, ratio = '3 / 2', classN
         </div>
       )}
 
-      <figcaption className="py-2 text-center text-base text-ink/70">
-        {label}
-        {!src && <span className="sr-only"> (photo to come)</span>}
-      </figcaption>
+      {caption ? (
+        <figcaption className="py-2 text-center text-base text-ink/70">
+          {label}
+          {!src && <span className="sr-only"> (photo to come)</span>}
+        </figcaption>
+      ) : (
+        <div className="h-7 sm:h-10" />
+      )}
     </figure>
   )
 }

@@ -1,3 +1,7 @@
+import group from '@/assets/landing/photos/group.webp'
+import rocks from '@/assets/landing/photos/rocks.webp'
+import sunset from '@/assets/landing/photos/sunset.webp'
+
 // All landing page copy and placeholder slots live here.
 // Anything marked TODO is a draft or a gap for the Farlands team to fill.
 
@@ -15,7 +19,8 @@ export const video: { youtubeId?: string; poster?: string; caption: string } = {
 export const about = {
   heading: 'What is Farlands?',
   signoff: 'See you out there,', // TODO: confirm
-  signature: 'the Farlands crew', // TODO: names
+  signature: 'Fiona, Manan, Kartikey, Daamin and Evan',
+  photosNote: 'pics from our previous hike!',
 
   body: [
     'Farlands is a long walk. You pick something you want to exist, and you build it, an hour at a time, until you have spent 100 hours making things.',
@@ -23,18 +28,14 @@ export const about = {
   ],
 }
 
-import group from '@/assets/landing/photos/group.webp'
-import rocks from '@/assets/landing/photos/rocks.webp'
-import sunset from '@/assets/landing/photos/sunset.webp'
-
 // Photos without a `src` show as a gap to fill. `label` doubles as alt text.
 export type Photo = { label: string; src?: string; tilt: number; ratio: string }
 
 export const photos: Photo[] = [
-  { label: 'Up the rocks', src: rocks, tilt: -8, ratio: '16 / 10' },
-  { label: 'Group photo', src: group, tilt: 4, ratio: '3 / 2' },
-  { label: 'Sunset on the trail', src: sunset, tilt: -3, ratio: '3 / 4' },
-  { label: 'The canyon', tilt: 3, ratio: '3 / 2' },
+  { label: 'Hikers climbing a pile of boulders', src: rocks, tilt: -8, ratio: '16 / 10' },
+  { label: 'The group sitting on a rock above a forest', src: group, tilt: 4, ratio: '3 / 2' },
+  { label: 'Hikers on a trail at sunset', src: sunset, tilt: -3, ratio: '3 / 4' },
+  { label: 'Photo to come', tilt: 3, ratio: '3 / 2' },
 ]
 
 // The four stages of the program, left to right, matching the pixel-art strip.
@@ -48,12 +49,6 @@ export const steps = [
   { title: 'Build', body: 'Work on it. Hackatime counts your hours as you go.' },
   { title: 'Prize', body: 'TODO: one line about prizes along the way.' },
   { title: 'Travel', body: 'TODO: one line about the trip at 100 hours.' },
-]
-
-export const prizes: { label: string; src?: string }[] = [
-  { label: 'Prize 1' },
-  { label: 'Prize 2' },
-  { label: 'Prize 3' },
 ]
 
 export const faq: { q: string; a?: string }[] = [
