@@ -77,102 +77,173 @@ const GRASS =
 
 // Three lines of current, each with its own length of dash and its own pace.
 const CURRENT = [
-  { dash: '26 38', run: 64, pace: '5.5s', width: 3 },
-  { dash: '14 44', run: 58, pace: '7s', width: 2.5 },
-  { dash: '18 50', run: 68, pace: '6.2s', width: 2.5 },
+  { dash: '26 38', run: 64, pace: '2.6s', width: 3 },
+  { dash: '14 44', run: 58, pace: '3.3s', width: 2.5 },
+  { dash: '18 50', run: 68, pace: '2.9s', width: 2.5 },
 ]
 
-function River() {
+// Coloured-in drawings are two sheets, as the signpost's boards are: the colour laid down solid,
+// and the crayon lines over it. Both wobble together, slowly, so the colour always reaches the lines.
+function Drawn({ viewBox, className, colour, children }: { viewBox: string; className: string; colour: ReactNode; children: ReactNode }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 1000 340" preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-[340px] w-full overflow-visible">
-      <g className="chalk text-river">
-        <path d={WATER} className="fill-river/65" />
-        <path d={BANKS} {...stroke} strokeWidth="3.5" />
-      </g>
-      {STRANDS.map((strand, index) => {
-        const { dash, run, pace, width } = CURRENT[index]
-        return <path key={strand} d={strand} {...stroke} strokeWidth={width} strokeDasharray={dash} style={{ '--run': `${-run}px`, '--pace': pace } as CSSProperties} className="flow text-paper/75" />
-      })}
-      {/* Stones and grass, scattered along both banks. */}
-      <g className="pencil">
-        <path d={STONES} {...stroke} fill={undefined} strokeWidth="2.5" className="fill-paper-deep text-ink/60" />
-        <path d={GRASS} {...stroke} strokeWidth="2.5" className="text-moss" />
-      </g>
-    </svg>
+    <span aria-hidden="true" className={`block ${className}`}>
+      <span className="relative block">
+        <svg viewBox={viewBox} className="sketch-fill block w-full overflow-visible">
+          {colour}
+        </svg>
+        <svg viewBox={viewBox} className="sketch absolute inset-0 size-full overflow-visible">
+          {children}
+        </svg>
+      </span>
+    </span>
   )
 }
 
-const ink = {
-  stroke: 'currentColor',
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-} as const
-const TRUNK = 'fill-[#7a4a2c]'
+function River() {
+  const box = { 'aria-hidden': true, viewBox: '0 0 1000 340', preserveAspectRatio: 'none' } as const
+  const sheet = 'absolute inset-x-0 top-0 h-[340px] w-full overflow-visible'
+  return (
+    <>
+      <svg {...box} className={`sketch text-river ${sheet}`}>
+        <path d={WATER} className="fill-river/65" />
+        <path d={BANKS} {...stroke} strokeWidth="4" />
+        {/* Stones and grass, scattered along both banks. */}
+        <path d={STONES} {...stroke} fill={undefined} strokeWidth="3" className="fill-paper-deep text-ink/65" />
+        <path d={GRASS} {...stroke} strokeWidth="3" className="text-moss" />
+      </svg>
+      {/* The current is the one thing here that moves smoothly, so it is kept out of the wobble. */}
+      <svg {...box} className={`chalk ${sheet}`}>
+        {STRANDS.map((strand, index) => {
+          const { dash, run, pace, width } = CURRENT[index]
+          return (
+            <path key={strand} d={strand} {...stroke} strokeWidth={width} strokeDasharray={dash} style={{ '--run': `${-run}px`, '--pace': pace } as CSSProperties} className="flow text-paper/85" />
+          )
+        })}
+      </svg>
+    </>
+  )
+}
+
+const ink = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round' } as const
+const BARK = 'fill-[#8a5a36]'
+const LEAF = 'fill-[#a3ad5c]'
 
 // The trees of canyon country, coloured in so the paper's doodles stay behind them.
 // A juniper: short, with a twisted trunk and a scrubby round head.
+const JUNIPER = {
+  trunk: 'M45 97 C 48 86, 41 78, 49 62 L57 62 C 52 78, 59 86, 56 97 Z',
+  head: 'M50 70 C 30 75, 14 62, 23 49 C 12 39, 25 22, 40 27 C 46 12, 67 13, 71 27 C 87 25, 93 44, 81 52 C 90 65, 71 77, 50 70 Z',
+}
+
 function Juniper({ className }: { className: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 100 100" className={`pencil overflow-visible text-ink/75 ${className}`}>
-      <path d="M45 97 C 48 86, 41 78, 49 62 L57 62 C 52 78, 59 86, 56 97 Z" className={TRUNK} {...ink} strokeWidth="3" />
-      <path d="M50 70 C 30 75, 14 62, 23 49 C 12 39, 25 22, 40 27 C 46 12, 67 13, 71 27 C 87 25, 93 44, 81 52 C 90 65, 71 77, 50 70 Z" className="fill-[#7f8f3a]" {...ink} strokeWidth="3" />
-      <path d="M36 44 C 40 40, 44 40, 47 44 M58 36 C 62 32, 66 33, 68 37 M52 56 C 56 53, 60 53, 63 57" fill="none" {...ink} strokeWidth="2.5" className="text-ink/45" />
-    </svg>
+    <Drawn
+      viewBox="0 0 100 100"
+      className={className}
+      colour={
+        <>
+          <path d={JUNIPER.trunk} className={BARK} />
+          <path d={JUNIPER.head} className={LEAF} />
+        </>
+      }
+    >
+      <path d={JUNIPER.trunk} {...ink} strokeWidth="5" className="text-ink/70" />
+      <g className="text-moss">
+        <path d={JUNIPER.head} {...ink} strokeWidth="5" />
+        <path d="M30 52 L42 38 M40 60 L58 38 M56 62 L72 44" {...ink} strokeWidth="4" className="opacity-60" />
+      </g>
+    </Drawn>
   )
 }
 
 // A cottonwood, the big shady tree that grows along the river.
+const COTTONWOOD = {
+  trunk: 'M53 127 C 56 110, 52 98, 56 84 L45 68 L52 65 L61 78 L72 62 L79 66 L67 86 C 65 100, 66 112, 69 127 Z',
+  head: 'M60 80 C 40 88, 13 77, 18 56 C 4 44, 15 21, 36 26 C 40 8, 70 4, 79 20 C 99 14, 115 34, 104 50 C 116 67, 96 87, 78 77 C 72 83, 66 82, 60 80 Z',
+}
+
 function Cottonwood({ className }: { className: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 120 130" className={`pencil overflow-visible text-ink/75 ${className}`}>
-      <path d="M53 127 C 56 110, 52 98, 56 84 L45 68 L52 65 L61 78 L72 62 L79 66 L67 86 C 65 100, 66 112, 69 127 Z" className={TRUNK} {...ink} strokeWidth="3" />
-      <path
-        d="M60 80 C 40 88, 13 77, 18 56 C 4 44, 15 21, 36 26 C 40 8, 70 4, 79 20 C 99 14, 115 34, 104 50 C 116 67, 96 87, 78 77 C 72 83, 66 82, 60 80 Z"
-        className="fill-[#93a548]"
-        {...ink}
-        strokeWidth="3"
-      />
-      <path d="M34 48 C 39 43, 45 43, 49 48 M64 30 C 69 25, 76 26, 79 31 M72 56 C 77 52, 84 53, 87 58 M44 66 C 48 63, 53 63, 56 67" fill="none" {...ink} strokeWidth="2.5" className="text-ink/40" />
-    </svg>
+    <Drawn
+      viewBox="0 0 120 130"
+      className={className}
+      colour={
+        <>
+          <path d={COTTONWOOD.trunk} className={BARK} />
+          <path d={COTTONWOOD.head} className={LEAF} />
+        </>
+      }
+    >
+      <path d="M53 127 C 56 110, 52 98, 56 84 M69 127 C 66 112, 65 100, 67 86 M58 100 L62 116" {...ink} strokeWidth="5" className="text-ink/70" />
+      <g className="text-moss">
+        <path d={COTTONWOOD.head} {...ink} strokeWidth="5" />
+        <path d="M28 58 L46 36 M40 68 L66 34 M60 70 L84 40 M82 66 L96 48" {...ink} strokeWidth="4" className="opacity-60" />
+      </g>
+    </Drawn>
   )
 }
 
 // A ponderosa pine: a tall bare trunk with its needles in clumps near the top.
+const PONDEROSA = {
+  trunk: 'M35 147 C 37 120, 36 90, 38 62 L44 62 C 44 90, 45 120, 47 147 Z',
+  head: 'M40 7 C 30 13, 26 24, 32 30 C 18 34, 15 48, 28 52 C 13 58, 16 75, 32 74 C 40 81, 52 79, 54 72 C 69 70, 69 56, 56 52 C 67 44, 61 32, 50 30 C 56 20, 50 10, 40 7 Z',
+}
+
 function Ponderosa({ className }: { className: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 80 150" className={`pencil overflow-visible text-ink/75 ${className}`}>
-      <path d="M35 147 C 37 120, 36 90, 38 62 L44 62 C 44 90, 45 120, 47 147 Z M41 96 L56 86 M40 110 L27 102" className={TRUNK} {...ink} strokeWidth="3" />
-      <path
-        d="M40 7 C 30 13, 26 24, 32 30 C 18 34, 15 48, 28 52 C 13 58, 16 75, 32 74 C 40 81, 52 79, 54 72 C 69 70, 69 56, 56 52 C 67 44, 61 32, 50 30 C 56 20, 50 10, 40 7 Z"
-        className="fill-[#5f7a33]"
-        {...ink}
-        strokeWidth="3"
-      />
-      <path d="M32 30 C 37 34, 44 34, 50 30 M28 52 C 36 57, 48 57, 56 52" fill="none" {...ink} strokeWidth="2.5" className="text-ink/40" />
-    </svg>
+    <Drawn
+      viewBox="0 0 80 150"
+      className={className}
+      colour={
+        <>
+          <path d={PONDEROSA.trunk} className={BARK} />
+          <path d={PONDEROSA.head} className="fill-[#8c9a4a]" />
+        </>
+      }
+    >
+      <path d={`${PONDEROSA.trunk} M41 98 L56 88 M40 112 L27 104`} {...ink} strokeWidth="4.5" className="text-ink/70" />
+      <g className="text-moss">
+        <path d={PONDEROSA.head} {...ink} strokeWidth="5" />
+        <path d="M30 44 L42 30 M28 66 L46 46 M42 70 L56 56" {...ink} strokeWidth="4" className="opacity-60" />
+      </g>
+    </Drawn>
   )
 }
 
 // A camp on the bank: a tent either side of a fire.
+const CAMP = {
+  red: 'M46 14 L9 72 L84 72 Z',
+  green: 'M192 28 L159 76 L227 76 Z',
+  doors: 'M46 34 L35 72 L57 72 Z M192 46 L183 76 L202 76 Z',
+  flame: 'M122 82 C 109 72, 117 59, 122 48 C 126 59, 136 70, 125 82 Z',
+}
+
 function Camp({ className }: { className: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 240 96" className={`overflow-visible ${className}`}>
-      {/* Each tent's colour and its outline are warped together, so the colour reaches every edge. */}
-      <g className="pencil text-ink/85">
-        <path d="M46 14 L42 5 M46 14 L51 5 M192 28 L188 19 M192 28 L197 20" fill="none" {...ink} strokeWidth="3" />
-        <path d="M46 14 L9 72 L84 72 Z" className="fill-flag" {...ink} strokeWidth="3" />
-        <path d="M46 34 L35 72 L57 72 Z" className="fill-[#6d1a10]" />
-        <path d="M192 28 L159 76 L227 76 Z" className="fill-moss" {...ink} strokeWidth="3" />
-        <path d="M192 46 L183 76 L202 76 Z" className="fill-[#3d4718]" />
-        <path d="M107 86 L137 78 M107 78 L137 86" fill="none" {...ink} strokeWidth="4" />
-        <path d="M99 88 C 100 83, 106 83, 107 88 Z M138 88 C 139 83, 145 83, 146 88 Z" className="fill-paper-deep" {...ink} strokeWidth="2.5" />
+    <Drawn
+      viewBox="0 0 240 96"
+      className={className}
+      colour={
+        <>
+          <path d={CAMP.red} className="fill-flag" />
+          <path d={CAMP.green} className="fill-moss" />
+          <path d={CAMP.doors} className="fill-ink/55" />
+          <path d={CAMP.flame} className="smoulder fill-ember" />
+          <path d="M122 80 C 117 74, 120 68, 122 63 C 124 68, 128 74, 123 80 Z" className="smoulder fill-[#ffd27a]" />
+        </>
+      }
+    >
+      <g className="text-ink/85">
+        <path d={`${CAMP.red} M46 14 L42 5 M46 14 L51 5`} {...ink} strokeWidth="3.5" />
+        <path d={`${CAMP.green} M192 28 L188 19 M192 28 L197 20`} {...ink} strokeWidth="3.5" />
+        <path d="M107 86 L137 78 M107 78 L137 86" {...ink} strokeWidth="4.5" />
       </g>
-      <g className="pencil">
-        <path d="M122 82 C 109 72, 117 59, 122 48 C 126 59, 136 70, 125 82 Z" className="smoulder fill-ember text-flag" {...ink} strokeWidth="2.5" />
-        <path d="M122 80 C 117 74, 120 68, 122 63 C 124 68, 128 74, 123 80 Z" className="smoulder fill-[#ffd27a]" />
-      </g>
-      <path d="M121 38 C 115 30, 127 26, 121 18 C 117 12, 125 8, 123 2" fill="none" {...ink} strokeWidth="2" className="pencil waft text-ink/30" />
-    </svg>
+      {/* A few quick strokes across each tent, light on one side and dark on the other. */}
+      <path d="M22 60 L34 40 M28 66 L40 46 M172 66 L182 50" {...ink} strokeWidth="3.5" className="text-paper/45" />
+      <path d="M62 50 L72 66 M204 54 L214 70" {...ink} strokeWidth="3.5" className="text-ink/35" />
+      <path d={CAMP.flame} {...ink} strokeWidth="3" className="smoulder text-flag" />
+      <path d="M121 38 C 115 30, 127 26, 121 18 C 117 12, 125 8, 123 2" {...ink} strokeWidth="2.5" className="waft text-ink/40" />
+    </Drawn>
   )
 }
 
@@ -204,9 +275,9 @@ export default function Footer() {
         </Skyline>
 
         {/* Trees along the ridge, and birds over the peak. */}
-        <Ponderosa className="absolute bottom-[20%] left-[2.5%] hidden w-9 sm:block" />
-        <Juniper className="absolute bottom-[23%] left-[7%] hidden w-11 sm:block" />
-        <Juniper className="absolute bottom-[15%] left-[92%] hidden w-12 sm:block" />
+        <Ponderosa className="sway-slow absolute bottom-[20%] left-[2.5%] hidden w-9 sm:block" />
+        <Juniper className="sway-slow absolute bottom-[23%] left-[7%] hidden w-11 sm:block" />
+        <Juniper className="sway-slow absolute bottom-[15%] left-[92%] hidden w-12 sm:block" />
         <Birds className="absolute top-[6%] left-[42%] hidden w-24 text-ink/55 sm:block" />
 
         <nav aria-label="Footer" className={`absolute left-[53%] w-72 -translate-x-1/2 pt-5 pb-7 sm:pt-6 sm:pb-9 sm:left-[74%] ${LEDGE}`}>
@@ -264,8 +335,8 @@ export default function Footer() {
       {/* The river and what stands along it, hung from the valley it comes out of (six tenths of the way down the skyline). */}
       <div className="pointer-events-none absolute inset-x-0 top-[calc(clamp(13rem,34svh,18rem)*0.6)] hidden h-0 lg:block">
         <River />
-        <Cottonwood className="absolute top-[44px] left-[66.5%] w-16" />
-        <Juniper className="absolute top-[236px] left-[66.5%] w-10" />
+        <Cottonwood className="sway-slow absolute top-[44px] left-[66.5%] w-16" />
+        <Juniper className="sway-slow absolute top-[236px] left-[66.5%] w-10" />
         <Camp className="absolute top-[100px] right-[4%] w-56 xl:w-64" />
       </div>
     </footer>

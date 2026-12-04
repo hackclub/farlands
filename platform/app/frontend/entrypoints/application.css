@@ -54,6 +54,14 @@ body {
   filter: url(#chalk);
 }
 
+.sketch {
+  filter: url(#sketch);
+}
+
+.sketch-fill {
+  filter: url(#sketch-fill);
+}
+
 @keyframes bob {
   50% {
     translate: 0 -0.5rem;
@@ -195,11 +203,16 @@ body {
   .smoulder {
     transform-box: fill-box;
     transform-origin: 50% 100%;
-    animation: flicker 2.6s steps(3) infinite;
+    animation: flicker 1.9s steps(3) infinite;
   }
 
   .waft {
-    animation: drift 9s steps(6) infinite;
+    animation: drift 6.5s steps(6) infinite;
+  }
+
+  .sway-slow {
+    transform-origin: 50% 100%;
+    animation: sway 7s steps(6) infinite;
   }
 
   .drift {
