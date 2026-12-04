@@ -46,6 +46,10 @@ body {
   filter: url(#pencil);
 }
 
+.jiggle {
+  filter: url(#jiggle);
+}
+
 @keyframes bob {
   50% {
     translate: 0 -0.5rem;
