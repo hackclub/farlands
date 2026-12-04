@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { footer } from '@/lib/landing'
 
 import BlockTitle from './BlockTitle'
+import { Birds, PineTree } from './Doodles'
 
 // Each board is cut to a point and nailed to the post at its own angle.
 const BOARDS = [
@@ -45,6 +46,30 @@ const LEDGE = 'bottom-[36%] sm:bottom-[33%]'
 
 const stroke = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', vectorEffect: 'non-scaling-stroke' } as const
 
+// The river starts high on the mountain's face and runs down it to the foot of the skyline (the
+// first pair of banks, drawn in the skyline's own space), then carries on across the ground below
+// and off the page (the second pair, in a box 1000 wide and 200 tall laid over the top of the ground).
+const SPRING = {
+  water: 'M385 190 C 410 210, 400 235, 436 252 C 470 268, 508 280, 514 300 L 492 300 C 485 285, 450 278, 420 262 C 380 240, 400 215, 385 190 Z',
+  banks: 'M385 190 C 410 210, 400 235, 436 252 C 470 268, 508 280, 514 300 M492 300 C 485 285, 450 278, 420 262 C 380 240, 400 215, 385 190',
+  current: 'M396 212 C 400 236, 440 262, 500 292',
+}
+const REACH = {
+  water: 'M514 0 C 520 14, 590 22, 670 34 C 770 50, 880 40, 1000 68 L 1000 118 C 860 78, 740 84, 640 62 C 560 45, 494 30, 492 0 Z',
+  banks: 'M514 0 C 520 14, 590 22, 670 34 C 770 50, 880 40, 1000 68 M492 0 C 494 30, 560 45, 640 62 C 740 84, 860 78, 1000 118',
+  current: 'M504 6 C 520 30, 600 40, 670 48 C 770 62, 880 58, 1000 92 M560 30 C 640 42, 720 60, 800 62 M700 50 C 800 56, 900 54, 990 80',
+}
+
+function River({ water, banks, current }: typeof SPRING) {
+  return (
+    <g className="crayon text-river">
+      <path d={water} className="fill-river/60" />
+      <path d={banks} {...stroke} strokeWidth="3.5" />
+      <path d={current} {...stroke} strokeWidth="3" strokeDasharray="16 20" className="flow text-paper/80" />
+    </g>
+  )
+}
+
 function Skyline({ d, width, className, children }: { d: string; width: number; className: string; children?: ReactNode }) {
   return (
     <svg aria-hidden="true" viewBox={`0 0 ${width} 300`} preserveAspectRatio="none" className={`absolute inset-0 size-full ${className}`}>
@@ -69,8 +94,18 @@ export default function Footer() {
         <Skyline d={WIDE} width={1000} className="hidden sm:block">
           {/* Snow on the peak, and a few strokes down the cliff faces. */}
           <path d="M262 92 L278 106 L292 90 L308 108 L322 92" {...stroke} strokeWidth="4" />
-          <path d="M560 232 L553 250 M912 238 L908 256 M130 232 L150 206 M430 190 L446 214" {...stroke} strokeWidth="4" />
+          <path d="M560 232 L553 250 M912 238 L908 256 M130 232 L150 206" {...stroke} strokeWidth="4" />
         </Skyline>
+        <svg aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none" className="absolute inset-0 hidden size-full lg:block">
+          <River {...SPRING} />
+        </svg>
+
+        {/* A few trees along the ridge, and birds over the peak. */}
+        <PineTree className="absolute bottom-[19%] left-[2%] hidden w-16 text-moss sm:block" />
+        <PineTree className="absolute bottom-[23%] left-[7.5%] hidden w-12 text-moss sm:block" />
+        <PineTree className="absolute bottom-[25%] left-[54.5%] hidden w-11 text-moss lg:block" />
+        <PineTree className="absolute bottom-[15%] left-[91.5%] hidden w-14 text-moss sm:block" />
+        <Birds className="absolute top-[6%] left-[42%] hidden w-24 text-ink/55 sm:block" />
 
         <nav aria-label="Footer" className={`absolute left-[53%] w-72 -translate-x-1/2 pt-5 pb-7 sm:pt-6 sm:pb-9 sm:left-[74%] ${LEDGE}`}>
           {/* The post: two wobbly sides, coloured in, with some grain and grass at its foot. */}
@@ -102,14 +137,26 @@ export default function Footer() {
         </nav>
       </div>
 
-      <div className="bg-slope px-6 pt-[clamp(1rem,4svh,2.5rem)] pb-[clamp(2rem,6svh,4rem)]">
-        <div className="mx-auto max-w-5xl">
+      <div className="relative bg-slope px-6 pt-[clamp(1rem,4svh,2.5rem)] pb-[clamp(1.25rem,5svh,4rem)]">
+        <svg aria-hidden="true" viewBox="0 0 1000 200" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 hidden h-[200px] w-full lg:block">
+          <River {...REACH} />
+          {/* Stones and reeds on the near bank. */}
+          <g className="crayon">
+            <path d="M588 62 C 590 52, 604 52, 606 62 Z M836 96 C 838 86, 850 86, 853 96 Z" {...stroke} strokeWidth="3" className="text-ink/55" />
+            <path d="M720 92 L718 76 M726 93 L728 80 M732 94 L736 84 M930 118 L928 104 M936 120 L939 108" {...stroke} strokeWidth="3" className="text-moss" />
+          </g>
+        </svg>
+        <div className="relative mx-auto max-w-5xl">
           <BlockTitle as="p" className="text-5xl sm:text-6xl">
             Farlands
           </BlockTitle>
-          <p className="mt-5 max-w-3xl text-xl leading-relaxed text-ink/85 sm:text-2xl">{footer.about}</p>
+          <div className="mt-3 max-w-3xl text-xl leading-relaxed text-ink/85 sm:text-2xl lg:max-w-2xl">
+            {footer.about.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
 
-          <div className="mt-[clamp(2rem,6svh,3.5rem)] flex flex-wrap items-center justify-between gap-x-8 gap-y-3 font-block text-xl tracking-wide text-ink/75">
+          <div className="mt-[clamp(1.25rem,5svh,3.5rem)] flex flex-wrap items-center justify-between gap-x-8 gap-y-3 font-block text-xl tracking-wide text-ink/75">
             <p>Made with ♥︎ by teenagers, for teenagers at Hack Club</p>
             <a href="#top" className="text-river decoration-wavy decoration-1 underline-offset-4 hover:underline">
               back to top ↑

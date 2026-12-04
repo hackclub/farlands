@@ -184,6 +184,17 @@ export function PineTree({ className = '' }: Stroke) {
   )
 }
 
+// Two birds a long way off.
+export function Birds({ className = '' }: Stroke) {
+  const offbeat = useOffbeat()
+  return (
+    <svg aria-hidden="true" viewBox="0 0 120 60" style={offbeat} className={`crayon drift ${className}`}>
+      <path d="M12 34 C 20 22, 30 22, 36 32 C 42 20, 54 20, 60 30" {...line} strokeWidth="4" />
+      <path d="M74 20 C 80 11, 87 11, 92 18 C 97 9, 105 9, 110 16" {...line} strokeWidth="3.5" />
+    </svg>
+  )
+}
+
 export function TrailMap({ className = '' }: Stroke) {
   const offbeat = useOffbeat()
   return (

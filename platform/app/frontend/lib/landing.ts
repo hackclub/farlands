@@ -63,8 +63,10 @@ export const faq: { q: string; a?: string }[] = [
 
 // The footer: what this is, and the three places it points to.
 export const footer = {
-  about:
-    'Farlands is a Hack Club program for teenagers. Hack Club is a 501(c\u200c)(3) nonprofit and a network of 100k+ technical high schoolers who learn by building.',
+  about: [
+    'Farlands is a Hack Club program for teenagers.',
+    'Hack Club is a 501(c\u200c)(3) nonprofit and a network of 100k+ technical high schoolers who learn by building.',
+  ],
   signs: [
     { label: 'Hack Club', href: 'https://hackclub.com', colour: 'fill-ember' },
     { label: 'Slack', href: 'https://hackclub.com/slack/', colour: 'fill-river' },

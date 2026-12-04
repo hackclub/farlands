@@ -162,6 +162,12 @@ body {
   }
 }
 
+@keyframes flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .sway {
     transform-origin: 50% 100%;
@@ -175,6 +181,10 @@ body {
 
   .twinkle {
     animation: twinkle 2.6s steps(4) infinite;
+  }
+
+  .flow {
+    animation: flow 1.8s steps(6) infinite;
   }
 
   .drift {

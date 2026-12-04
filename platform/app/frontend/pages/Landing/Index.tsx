@@ -105,7 +105,7 @@ function Circled({ text, phrase }: { text: string; phrase: string }) {
       {text.slice(0, at)}
       <span className="relative inline-block whitespace-nowrap">
         {phrase}
-        <Ring className="pointer-events-none absolute -inset-x-8 -inset-y-2 h-[calc(100%+1rem)] w-[calc(100%+4rem)] text-ember" />
+        <Ring className="pointer-events-none absolute -inset-x-6 -inset-y-2 h-[calc(100%+1rem)] w-[calc(100%+3rem)] text-ember" />
       </span>
       {text.slice(at + phrase.length)}
     </>
