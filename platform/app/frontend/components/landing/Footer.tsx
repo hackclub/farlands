@@ -43,11 +43,12 @@ function Board({ colour, left }: { colour: string; left: boolean }) {
   )
 }
 
-// The skyline of the mountain, left to right. Both versions rise to a flat shelf
-// (LEDGE of the way up, kept low so the whole footer fits on one screen) for the signpost: the wide one has a peak beside it, the narrow one is all shelf.
+// The skyline of the plateau, left to right. Both versions rise to a flat shelf
+// (LEDGE of the way up, kept low so the whole footer fits on one screen) for the signpost: the wide one has
+// a mesa and a butte beside it, flat-topped and sheer-sided with a canyon cut between them, the narrow one is all shelf.
 const WIDE =
-  'M0 250 C 40 235, 70 245, 110 225 L 200 110 L 232 150 L 290 40 L 352 128 L 372 118 L 425 180 L 462 122 L 500 88 L 528 130 L 545 122 L 588 194 C 592 199, 598 200, 608 200 L 880 197 C 892 197, 897 203, 902 212 L 918 240 L 936 248 L 952 268 L 1000 278'
-const NARROW = 'M0 262 L 30 232 L 45 240 L 70 200 C 73 192, 78 190, 86 190 L 340 188 C 350 188, 353 194, 356 204 L 366 240 L 380 248 L 400 268'
+  'M0 250 C 40 235, 70 245, 110 225 L 148 196 L 158 128 L 176 122 L 184 62 L 248 57 L 262 63 L 342 56 L 350 114 L 370 118 L 378 158 L 425 180 L 450 162 L 457 100 L 546 95 L 553 142 L 571 146 L 588 194 C 592 199, 598 200, 608 200 L 880 197 C 892 197, 897 203, 902 212 L 918 240 L 936 248 L 952 268 L 1000 278'
+const NARROW = 'M0 262 L 20 256 L 26 229 L 58 226 L 66 198 C 70 191, 78 190, 86 190 L 340 188 C 350 188, 353 194, 356 204 L 366 240 L 380 248 L 400 268'
 const LEDGE = 'bottom-[36%] sm:bottom-[33%]'
 
 const stroke = {
@@ -58,7 +59,7 @@ const stroke = {
   vectorEffect: 'non-scaling-stroke',
 } as const
 
-// The river rises in the valley between the two peaks and winds down across the ground and off
+// The river comes out of the canyon between the mesa and the butte and winds down across the ground and off
 // the page. It is drawn in one piece, in a box that starts at the valley: 1000 wide (so across is a
 // share of the page) and 340 tall (so down is in pixels, and the bends keep their shape).
 const WATER =
@@ -286,7 +287,7 @@ function Skyline({ d, width, className, children }: { d: string; width: number; 
   )
 }
 
-// The page ends at a mountain, drawn right across it. The signpost stands on its flat shelf,
+// The page ends at a plateau, drawn right across it. The signpost stands on its flat shelf,
 // one board for each place you can go from here, and the last words are written on its side.
 export default function Footer() {
   return (
@@ -296,12 +297,12 @@ export default function Footer() {
           <path d="M361 214 L359 230 M36 240 L33 254" {...stroke} strokeWidth="4" />
         </Skyline>
         <Skyline d={WIDE} width={1000} className="hidden sm:block">
-          {/* Snow on the peak, and a few strokes down the cliff faces. */}
-          <path d="M262 92 L278 106 L292 90 L308 108 L322 92 M480 106 L490 116 L498 104 L506 116 L514 108" {...stroke} strokeWidth="4" />
-          <path d="M912 238 L908 256 M130 232 L150 206 M380 190 L392 214 M486 150 L498 172" {...stroke} strokeWidth="4" />
+          {/* A band of rock under each rim, and a few strokes down the cliff faces. */}
+          <path d="M194 80 L246 76 M268 82 L336 75 M466 116 L540 112 M166 142 L200 140 M330 132 L362 134" {...stroke} strokeWidth="4" />
+          <path d="M912 238 L908 256 M130 232 L140 214 M216 82 L213 106 M302 80 L305 102 M502 116 L500 136 M388 176 L396 200" {...stroke} strokeWidth="4" />
         </Skyline>
 
-        {/* Trees along the ridge, and birds over the peak. */}
+        {/* Trees along the ridge, and birds over the canyon. */}
         <Ponderosa className="sway-slow absolute bottom-[calc(19.5%-3px)] left-[3.5%] -ml-[18px] hidden w-9 sm:block" />
         <Juniper className="sway-slow absolute bottom-[calc(21.5%-3px)] left-[8%] -ml-[22px] hidden w-11 sm:block" />
         <Juniper className="sway-slow absolute bottom-[calc(18.7%-3px)] left-[92.7%] -ml-6 hidden w-12 sm:block" />
@@ -359,7 +360,7 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* The river and what stands along it, hung from the valley it comes out of (six tenths of the way down the skyline). */}
+      {/* The river and what stands along it, hung from the canyon it comes out of (six tenths of the way down the skyline). */}
       <div className="pointer-events-none absolute inset-x-0 top-[calc(clamp(13rem,34svh,18rem)*0.6)] hidden h-0 lg:block">
         <River />
         <Cottonwood className="sway-slow absolute top-[44px] left-[66.5%] w-16" />
