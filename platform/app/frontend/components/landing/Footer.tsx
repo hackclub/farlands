@@ -43,12 +43,42 @@ function Board({ colour, left }: { colour: string; left: boolean }) {
   )
 }
 
-// The skyline of the plateau, left to right. Both versions rise to a flat shelf
-// (LEDGE of the way up, kept low so the whole footer fits on one screen) for the signpost: the wide one has
-// a mesa and a butte beside it, flat-topped and sheer-sided with a canyon cut between them, the narrow one is all shelf.
+// The ground, left to right. Both versions have a flat shelf (LEDGE of the way up, kept low so the whole
+// footer fits on one screen) for the signpost. The wide one also has a level bench on the left for trees to
+// stand on, and rises to the mouth of the canyon (425 across, six tenths of the way down) where the river comes out.
 const WIDE =
-  'M0 250 C 40 235, 70 245, 110 225 L 148 196 L 158 128 L 176 122 L 184 62 L 248 57 L 262 63 L 342 56 L 350 114 L 370 118 L 378 158 L 425 180 L 450 162 L 457 100 L 546 95 L 553 142 L 571 146 L 588 194 C 592 199, 598 200, 608 200 L 880 197 C 892 197, 897 203, 902 212 L 918 240 L 936 248 L 952 268 L 1000 278'
+  'M0 252 C 14 248, 22 246, 30 246 L 104 244 C 116 242, 124 236, 134 228 C 170 214, 215 210, 262 204 C 320 198, 380 190, 425 182 C 470 190, 520 196, 560 198 C 580 199, 598 200, 608 200 L 880 197 C 892 197, 897 203, 902 212 L 918 240 L 936 248 L 952 268 L 1000 278'
 const NARROW = 'M0 262 L 20 256 L 26 229 L 58 226 L 66 198 C 70 191, 78 190, 86 190 L 340 188 C 350 188, 353 194, 356 204 L 366 240 L 380 248 L 400 268'
+
+// Behind the ground stand two sandstone towers with the canyon between them, far taller than the box they
+// are drawn in: a temple, stepped and sheer, and a peak with a long shoulder. Both are red below and pale above.
+// Each is its whole outline (scree colour, which shows at its foot), the red wall, the blush where red turns
+// pale, the pale rock, and the face in shade.
+type Rock = { outline: string; wall: string; blush: string; pale: string; cap?: string; shade: string }
+const TEMPLE: Rock = {
+  outline:
+    'M132 228 C 138 214, 142 200, 146 186 L 149 150 L 152 104 L 166 100 L 168 70 L 171 40 L 190 36 L 193 -10 L 196 -60 L 236 -64 L 239 -90 L 244 -99 L 298 -102 L 304 -94 L 307 -66 L 350 -63 L 353 -12 L 356 36 L 376 41 L 381 100 L 386 150 C 398 160, 412 172, 425 182',
+  wall:
+    'M146 186 L 149 150 L 152 104 L 166 100 L 168 70 L 171 40 L 190 36 L 356 36 L 376 41 L 381 100 L 386 150 C 370 160, 350 152, 330 162 C 310 170, 290 158, 270 166 C 250 174, 230 162, 210 170 C 190 178, 165 180, 146 186 Z',
+  blush: 'M190 36 L 192 4 C 220 8, 250 0, 280 5 C 310 9, 335 2, 354 4 L 356 36 Z',
+  pale: 'M192 4 L 193 -10 L 196 -60 L 236 -64 L 307 -66 L 350 -63 L 353 -12 L 354 4 C 335 2, 310 9, 280 5 C 250 0, 220 8, 192 4 Z',
+  cap: 'M236 -64 L 239 -90 L 244 -99 L 298 -102 L 304 -94 L 307 -66 Z',
+  shade: 'M322 -65 L 350 -63 L 353 -12 L 356 36 L 376 41 L 381 100 L 386 150 L 354 154 L 348 100 L 342 40 L 330 36 L 326 -10 Z',
+}
+const PEAK: Rock = {
+  outline:
+    'M425 182 C 436 168, 446 154, 454 140 L 457 96 L 461 52 L 476 48 L 479 6 L 484 -36 L 494 -62 L 505 -74 L 520 -77 L 529 -66 L 533 -42 L 549 -38 L 553 -6 L 556 22 L 574 26 L 578 60 L 581 96 L 596 100 L 599 150 C 610 168, 624 186, 640 200',
+  wall:
+    'M454 140 L 457 96 L 461 52 L 476 48 L 479 6 L 480 -4 L 553 -6 L 556 22 L 574 26 L 578 60 L 581 96 L 596 100 L 599 150 C 582 158, 566 148, 550 156 C 534 164, 518 150, 502 156 C 486 162, 468 148, 454 140 Z',
+  blush: 'M480 -4 L 483 -30 C 498 -26, 516 -36, 533 -34 L 549 -38 L 553 -6 Z',
+  pale: 'M483 -30 L 484 -36 L 494 -62 L 505 -74 L 520 -77 L 529 -66 L 533 -42 L 533 -34 C 516 -36, 498 -26, 483 -30 Z',
+  shade: 'M520 -77 L 529 -66 L 533 -42 L 549 -38 L 553 -6 L 556 22 L 574 26 L 578 60 L 581 96 L 596 100 L 599 150 L 568 154 L 560 98 L 552 28 L 540 22 L 532 -34 L 522 -40 Z',
+}
+// Further off, paler: a wall on the left, a tower seen up the canyon, and a long mesa running away to the right.
+const FAR =
+  'M0 300 L 0 176 L 30 172 L 36 146 L 96 142 L 104 166 L 150 170 L 150 300 Z M350 300 L 350 20 L 392 14 L 398 -24 L 440 -28 L 446 10 L 500 16 L 500 300 Z M560 300 L 560 130 L 640 124 L 648 100 L 740 96 L 748 118 L 830 114 L 838 138 L 930 136 L 940 160 L 1000 166 L 1000 300 Z'
+const FAR_RIM =
+  'M0 176 L 30 172 L 36 146 L 96 142 L 104 166 L 146 170 M358 18 L 392 14 L 398 -24 L 440 -28 L 446 10 L 476 14 M600 127 L 640 124 L 648 100 L 740 96 L 748 118 L 830 114 L 838 138 L 930 136 L 940 160 L 1000 166'
 const LEDGE = 'bottom-[36%] sm:bottom-[33%]'
 
 const stroke = {
@@ -59,7 +89,7 @@ const stroke = {
   vectorEffect: 'non-scaling-stroke',
 } as const
 
-// The river comes out of the canyon between the mesa and the butte and winds down across the ground and off
+// The river comes out of the canyon between the two towers and winds down across the ground and off
 // the page. It is drawn in one piece, in a box that starts at the valley: 1000 wide (so across is a
 // share of the page) and 340 tall (so down is in pixels, and the bends keep their shape).
 const WATER =
@@ -275,9 +305,10 @@ function Camp({ className }: { className: string }) {
   )
 }
 
-function Skyline({ d, width, className, children }: { d: string; width: number; className: string; children?: ReactNode }) {
+function Skyline({ d, width, className, back, children }: { d: string; width: number; className: string; back?: ReactNode; children?: ReactNode }) {
   return (
-    <svg aria-hidden="true" viewBox={`0 0 ${width} 300`} preserveAspectRatio="none" className={`absolute inset-0 size-full ${className}`}>
+    <svg aria-hidden="true" viewBox={`0 0 ${width} 300`} preserveAspectRatio="none" className={`absolute inset-0 size-full overflow-visible ${className}`}>
+      {back}
       <path d={`${d} L ${width} 300 L 0 300 Z`} className="fill-slope" />
       <g className="crayon text-ink/65">
         <path d={d} {...stroke} strokeWidth="5" />
@@ -287,7 +318,55 @@ function Skyline({ d, width, className, children }: { d: string; width: number; 
   )
 }
 
-// The page ends at a plateau, drawn right across it. The signpost stands on its flat shelf,
+// The towers and the far cliffs, coloured in solid and then drawn over: the bands the rock is laid down in,
+// the dark streaks that run down from each rim, and scrub on the scree.
+function Towers() {
+  return (
+    <>
+      <path d={FAR} className="fill-haze" />
+      <g className="chalk text-ink/30">
+        <path d={FAR_RIM} {...stroke} strokeWidth="3" />
+        <path d="M44 158 L 92 155 M404 -10 L 436 -13 M656 112 L 736 108 M756 128 L 826 125 M846 148 L 926 146" {...stroke} strokeWidth="2.5" />
+      </g>
+
+      {[TEMPLE, PEAK].map((rock) => (
+        <g key={rock.outline}>
+          <path d={`${rock.outline} L 640 300 L 120 300 Z`} className="fill-scree" />
+          <path d={rock.wall} className="fill-redrock" />
+          <path d={rock.blush} className="fill-blush" />
+          <path d={rock.pale} className="fill-whiterock" />
+          {rock.cap && <path d={rock.cap} className="fill-redrock" />}
+          <path d={rock.shade} className="fill-redrock-deep/30" />
+        </g>
+      ))}
+
+      <g className="crayon">
+        <g className="text-ink/70">
+          <path d={TEMPLE.outline} {...stroke} strokeWidth="5" />
+          <path d={PEAK.outline} {...stroke} strokeWidth="5" />
+          {/* Ledges, where one step of the rock ends and the next begins. */}
+          <path d="M152 104 L 166 100 M190 36 L 356 36 M236 -64 L 307 -66 M476 48 L 500 46 M556 22 L 540 24 M581 96 L 566 98 M533 -42 L 520 -40" {...stroke} strokeWidth="4" />
+        </g>
+        {/* The bands the rock is laid down in. */}
+        <g className="text-redrock-deep">
+          <path d="M176 62 L 240 59 M262 60 L 340 56 M172 88 L 216 86 M246 84 L 372 80 M158 122 L 290 116 M318 114 L 378 112 M156 150 L 250 144 M280 142 L 380 138 M486 14 L 546 12 M466 70 L 520 67 M540 66 L 572 68 M462 100 L 560 96 M462 126 L 520 123 M544 122 L 594 124" {...stroke} strokeWidth="3.5" />
+          <path d="M246 -78 L 296 -81 M243 -88 L 272 -90" {...stroke} strokeWidth="3" />
+        </g>
+        <g className="text-ink/25">
+          <path d="M200 -40 L 252 -43 M272 -42 L 346 -44 M198 -16 L 300 -20 M322 -20 L 350 -19 M492 -50 L 526 -52" {...stroke} strokeWidth="3" />
+        </g>
+        {/* Streaks down the faces from each rim. */}
+        <g className="text-ink/40">
+          <path d="M208 -58 L 206 -24 M228 -60 L 229 -14 M262 -62 L 260 -30 M288 -62 L 290 -18 M330 -60 L 331 -28 M200 40 L 198 76 M236 38 L 238 90 M282 38 L 280 72 M316 38 L 318 96 M366 44 L 368 84 M158 108 L 157 140 M470 54 L 468 92 M500 0 L 502 44 M528 -2 L 530 50 M566 30 L 568 70 M588 104 L 590 134 M506 -68 L 504 -40 M518 -72 L 519 -46" {...stroke} strokeWidth="3" />
+        </g>
+        {/* Scrub on the scree, and a few trees on top of the temple. */}
+        <path d="M172 200 q 5 -10 10 0 M204 190 q 5 -10 10 0 M246 190 q 5 -10 10 0 M300 180 q 5 -10 10 0 M352 174 q 5 -10 10 0 M392 170 q 4 -8 8 0 M452 160 q 4 -8 8 0 M496 172 q 5 -10 10 0 M548 172 q 5 -10 10 0 M596 178 q 5 -10 10 0 M250 -102 q 4 -9 8 0 M266 -103 q 4 -9 8 0 M284 -103 q 4 -9 8 0" {...stroke} strokeWidth="4" className="text-moss" />
+      </g>
+    </>
+  )
+}
+
+// The page ends in canyon country, drawn right across it. The signpost stands on a flat shelf of the ground,
 // one board for each place you can go from here, and the last words are written on its side.
 export default function Footer() {
   return (
@@ -296,17 +375,16 @@ export default function Footer() {
         <Skyline d={NARROW} width={400} className="sm:hidden">
           <path d="M361 214 L359 230 M36 240 L33 254" {...stroke} strokeWidth="4" />
         </Skyline>
-        <Skyline d={WIDE} width={1000} className="hidden sm:block">
-          {/* A band of rock under each rim, and a few strokes down the cliff faces. */}
-          <path d="M194 80 L246 76 M268 82 L336 75 M466 116 L540 112 M166 142 L200 140 M330 132 L362 134" {...stroke} strokeWidth="4" />
-          <path d="M912 238 L908 256 M130 232 L140 214 M216 82 L213 106 M302 80 L305 102 M502 116 L500 136 M388 176 L396 200" {...stroke} strokeWidth="4" />
+        <Skyline d={WIDE} width={1000} className="hidden sm:block" back={<Towers />}>
+          {/* A few strokes where the ground steps down. */}
+          <path d="M912 238 L908 256 M118 246 L112 260 M40 258 L74 256" {...stroke} strokeWidth="4" />
         </Skyline>
 
         {/* Trees along the ridge, and birds over the canyon. */}
         <Ponderosa className="sway-slow absolute bottom-[calc(19.5%-3px)] left-[3.5%] -ml-[18px] hidden w-9 sm:block" />
         <Juniper className="sway-slow absolute bottom-[calc(21.5%-3px)] left-[8%] -ml-[22px] hidden w-11 sm:block" />
         <Juniper className="sway-slow absolute bottom-[calc(18.7%-3px)] left-[92.7%] -ml-6 hidden w-12 sm:block" />
-        <Birds className="absolute top-[6%] left-[42%] hidden w-24 text-ink/55 sm:block" />
+        <Birds className="absolute -top-[52%] left-[39%] hidden w-24 text-ink/55 sm:block" />
 
         <nav aria-label="Footer" className={`absolute left-[53%] w-72 -translate-x-1/2 pt-5 pb-7 sm:pt-6 sm:pb-9 sm:left-[74%] ${LEDGE}`}>
           {/* The post: two wobbly sides, coloured in, with some grain and grass at its foot. */}
