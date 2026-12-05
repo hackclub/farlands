@@ -54,7 +54,7 @@ const NARROW = 'M0 262 L 20 256 L 26 229 L 58 226 L 66 198 C 70 191, 78 190, 86 
 // are drawn in: a temple, stepped and sheer, and a peak with a long shoulder. Both are red below and pale above.
 // Each is its whole outline (scree colour, which shows at its foot), the red wall, the blush where red turns
 // pale, the pale rock, and the face in shade.
-type Rock = { outline: string; wall: string; blush: string; pale: string; cap?: string; shade: string }
+type Rock = { outline: string; wall: string; blush: string; pale: string; cap?: string; shade?: string }
 const TEMPLE: Rock = {
   outline:
     'M132 228 C 138 214, 142 200, 146 186 L 149 150 L 152 104 L 166 100 L 168 70 L 171 40 L 190 36 L 193 -10 L 196 -60 L 236 -64 L 239 -90 L 244 -99 L 298 -102 L 304 -94 L 307 -66 L 350 -63 L 353 -12 L 356 36 L 376 41 L 381 100 L 386 150 C 398 160, 412 172, 425 182',
@@ -338,6 +338,20 @@ function Skyline({ d, width, className, back, children }: { d: string; width: nu
   )
 }
 
+// One tower, coloured in solid. `foot` closes its outline along the bottom, under the ground.
+function Tower({ rock, foot }: { rock: Rock; foot: string }) {
+  return (
+    <>
+      <path d={`${rock.outline} ${foot}`} className="fill-scree" />
+      <path d={rock.wall} className="fill-redrock" />
+      <path d={rock.blush} className="fill-blush" />
+      <path d={rock.pale} className="fill-whiterock" />
+      {rock.cap && <path d={rock.cap} className="fill-redrock" />}
+      {rock.shade && <path d={rock.shade} className="fill-redrock-deep/30" />}
+    </>
+  )
+}
+
 // The towers and the far cliffs, coloured in solid and then drawn over: the bands the rock is laid down in,
 // the dark streaks that run down from each rim, and scrub on the scree.
 function Towers() {
@@ -349,16 +363,8 @@ function Towers() {
         <path d="M44 158 L 92 155 M404 -10 L 436 -13 M656 112 L 736 108 M756 128 L 826 125 M846 148 L 926 146" {...stroke} strokeWidth="2.5" />
       </g>
 
-      {[TEMPLE, PEAK].map((rock) => (
-        <g key={rock.outline}>
-          <path d={`${rock.outline} L 640 300 L 120 300 Z`} className="fill-scree" />
-          <path d={rock.wall} className="fill-redrock" />
-          <path d={rock.blush} className="fill-blush" />
-          <path d={rock.pale} className="fill-whiterock" />
-          {rock.cap && <path d={rock.cap} className="fill-redrock" />}
-          <path d={rock.shade} className="fill-redrock-deep/30" />
-        </g>
-      ))}
+      <Tower rock={TEMPLE} foot="L 425 300 L 120 300 Z" />
+      <Tower rock={PEAK} foot="L 640 300 L 425 300 Z" />
 
       <g className="crayon">
         <g className="text-ink/70">
@@ -386,13 +392,47 @@ function Towers() {
   )
 }
 
+// On a narrow page there is only room for the shelf, so a tower stands at each edge of it, half off the page.
+const LEFT: Rock = {
+  outline: 'M0 -120 L 44 -124 L 48 -60 L 52 20 L 72 26 L 76 110 L 80 170 C 86 182, 92 190, 100 196',
+  wall: 'M0 20 L 52 20 L 72 26 L 76 110 L 80 170 C 60 180, 40 168, 20 176 L 0 178 Z',
+  blush: 'M0 -30 C 16 -26, 34 -34, 49 -30 L 52 20 L 0 20 Z',
+  pale: 'M0 -120 L 44 -124 L 48 -60 L 49 -30 C 34 -34, 16 -26, 0 -30 Z',
+  shade: 'M30 -123 L 44 -124 L 48 -60 L 52 20 L 72 26 L 76 110 L 80 170 L 58 174 L 54 100 L 46 26 L 38 20 L 34 -60 Z',
+}
+const RIGHT: Rock = {
+  outline: 'M318 192 C 326 180, 332 170, 336 158 L 340 90 L 344 30 L 358 26 L 362 -40 L 368 -84 L 380 -100 L 392 -96 L 400 -80',
+  wall: 'M336 158 L 340 90 L 344 30 L 358 26 L 361 -20 L 400 -22 L 400 166 C 384 172, 368 160, 352 166 Z',
+  blush: 'M361 -20 L 363 -50 C 376 -46, 388 -54, 400 -50 L 400 -22 Z',
+  pale: 'M363 -50 L 368 -84 L 380 -100 L 392 -96 L 400 -80 L 400 -50 C 388 -54, 376 -46, 363 -50 Z',
+}
+
+function SideTowers() {
+  return (
+    <>
+      <Tower rock={LEFT} foot="L 100 300 L 0 300 Z" />
+      <Tower rock={RIGHT} foot="L 400 300 L 318 300 Z" />
+      <g className="crayon">
+        <g className="text-ink/70">
+          <path d={LEFT.outline} {...stroke} strokeWidth="5" />
+          <path d={RIGHT.outline} {...stroke} strokeWidth="5" />
+          <path d="M0 20 L 52 20 M358 26 L 400 24" {...stroke} strokeWidth="4" />
+        </g>
+        <path d="M6 54 L 46 52 M10 88 L 68 84 M4 122 L 60 118 M12 152 L 74 148 M348 62 L 394 60 M346 100 L 382 97 M344 134 L 396 130 M366 4 L 396 2" {...stroke} strokeWidth="3.5" className="text-redrock-deep" />
+        <path d="M14 -116 L 13 -70 M30 -118 L 31 -80 M20 24 L 19 62 M62 32 L 63 72 M376 -92 L 375 -62 M384 -16 L 385 22 M368 32 L 369 72" {...stroke} strokeWidth="3" className="text-ink/40" />
+        <path d="M24 196 q 5 -10 10 0 M56 190 q 5 -10 10 0 M350 180 q 5 -10 10 0 M380 184 q 5 -10 10 0" {...stroke} strokeWidth="4" className="text-moss" />
+      </g>
+    </>
+  )
+}
+
 // The page ends in canyon country, drawn right across it. The signpost stands on a flat shelf of the ground,
 // one board for each place you can go from here, and the last words are written on its side.
 export default function Footer() {
   return (
     <footer className="relative mt-36 sm:mt-24">
       <div className="relative h-44 sm:h-[clamp(13rem,34svh,18rem)]">
-        <Skyline d={NARROW} width={400} className="sm:hidden">
+        <Skyline d={NARROW} width={400} className="sm:hidden" back={<SideTowers />}>
           <path d="M361 214 L359 230 M36 240 L33 254" {...stroke} strokeWidth="4" />
         </Skyline>
         <Skyline d={WIDE} width={1000} className="hidden sm:block" back={<Towers />}>
