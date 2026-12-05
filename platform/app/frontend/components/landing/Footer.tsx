@@ -46,8 +46,13 @@ function Board({ colour, left }: { colour: string; left: boolean }) {
 // The ground, left to right. Both versions have a flat shelf (LEDGE of the way up, kept low so the whole
 // footer fits on one screen) for the signpost. The wide one also has a level bench on the left for trees to
 // stand on, and rises to the mouth of the canyon (425 across, six tenths of the way down) where the river comes out.
-const WIDE =
-  'M0 252 C 14 248, 22 246, 30 246 L 104 244 C 116 242, 124 236, 134 228 C 170 214, 215 210, 262 204 C 320 198, 380 190, 425 182 C 470 190, 520 196, 560 198 C 580 199, 598 200, 608 200 L 880 197 C 892 197, 897 203, 902 212 L 918 240 L 936 248 L 952 268 L 1000 278'
+// It is drawn in three runs: firm lines on the open ground either side, and between them the foothills,
+// low mounds lapping one over the next, where the towers' scree runs out into the ground.
+const BENCH = 'M0 252 C 14 248, 22 246, 30 246 L 104 244 C 116 242, 124 236, 134 228'
+const FOOTHILLS =
+  'C 150 214, 176 212, 196 220 C 214 206, 250 202, 276 212 C 296 198, 336 194, 360 202 C 380 190, 408 184, 425 182 C 446 184, 470 188, 488 198 C 510 188, 548 188, 570 200 C 584 196, 598 200, 608 200'
+const SHELF = 'L 880 197 C 892 197, 897 203, 902 212 L 918 240 L 936 248 L 952 268 L 1000 278'
+const WIDE = `${BENCH} ${FOOTHILLS} ${SHELF}`
 const NARROW = 'M0 262 L 20 256 L 26 229 L 58 226 L 66 198 C 70 191, 78 190, 86 190 L 340 188 C 350 188, 353 194, 356 204 L 366 240 L 380 248 L 400 268'
 
 // Behind the ground stand two sandstone towers with the canyon between them, far taller than the box they
@@ -325,16 +330,56 @@ function Camp({ className }: { className: string }) {
   )
 }
 
-function Skyline({ d, width, className, back, children }: { d: string; width: number; className: string; back?: ReactNode; children?: ReactNode }) {
+function Skyline({
+  d,
+  width,
+  className,
+  back,
+  wash,
+  line,
+  children,
+}: {
+  d: string
+  width: number
+  className: string
+  back?: ReactNode
+  wash?: ReactNode
+  line?: ReactNode
+  children?: ReactNode
+}) {
+  const ground = `${d} L ${width} 300 L 0 300 Z`
   return (
     <svg aria-hidden="true" viewBox={`0 0 ${width} 300`} preserveAspectRatio="none" className={`absolute inset-0 size-full overflow-visible ${className}`}>
       {back}
-      <path d={`${d} L ${width} 300 L 0 300 Z`} className="fill-slope" />
+      <path d={ground} className="fill-slope" />
+      {wash && (
+        <>
+          <clipPath id={`ground-${width}`}>
+            <path d={ground} />
+          </clipPath>
+          <g clipPath={`url(#ground-${width})`}>{wash}</g>
+        </>
+      )}
       <g className="crayon text-ink/65">
-        <path d={d} {...stroke} strokeWidth="5" />
+        {line ?? <path d={d} {...stroke} strokeWidth="5" />}
         {children}
       </g>
     </svg>
+  )
+}
+
+// The scree's colour carries on over the foothills and thins out into the ground, so the towers
+// have no hard edge to stand on. It is deepest at the canyon's mouth and gone by the time the writing starts.
+function Apron() {
+  return (
+    <>
+      <radialGradient id="apron">
+        <stop offset="0" stopColor="var(--color-scree)" />
+        <stop offset="0.45" stopColor="var(--color-scree)" stopOpacity="0.7" />
+        <stop offset="1" stopColor="var(--color-scree)" stopOpacity="0" />
+      </radialGradient>
+      <ellipse cx="385" cy="196" rx="330" ry="84" fill="url(#apron)" />
+    </>
   )
 }
 
@@ -435,9 +480,25 @@ export default function Footer() {
         <Skyline d={NARROW} width={400} className="sm:hidden" back={<SideTowers />}>
           <path d="M361 214 L359 230 M36 240 L33 254" {...stroke} strokeWidth="4" />
         </Skyline>
-        <Skyline d={WIDE} width={1000} className="hidden sm:block" back={<Towers />}>
-          {/* A few strokes where the ground steps down. */}
+        <Skyline
+          d={WIDE}
+          width={1000}
+          className="hidden sm:block"
+          back={<Towers />}
+          wash={<Apron />}
+          line={
+            <>
+              <path d={`${BENCH} M608 200 ${SHELF}`} {...stroke} strokeWidth="5" />
+              <path d={`M134 228 ${FOOTHILLS}`} {...stroke} strokeWidth="3.5" className="text-ink/45" />
+            </>
+          }
+        >
+          {/* A few strokes where the ground steps down, and down the near side of each mound. */}
           <path d="M912 238 L908 256 M118 246 L112 260 M40 258 L74 256" {...stroke} strokeWidth="4" />
+          <path d="M197 222 L 190 236 M204 226 L 199 238 M277 214 L 270 228 M284 218 L 280 230 M361 204 L 355 218 M489 200 L 495 214 M482 204 L 486 216 M571 202 L 577 214" {...stroke} strokeWidth="3" className="text-ink/45" />
+          {/* Scrub and stones carry on down onto the ground. */}
+          <path d="M160 238 q 5 -10 10 0 M232 226 q 5 -10 10 0 M318 216 q 5 -10 10 0 M396 204 q 4 -8 8 0 M528 208 q 5 -10 10 0 M250 250 q 4 -8 8 0 M352 240 q 4 -8 8 0" {...stroke} strokeWidth="4" className="text-moss" />
+          <path d="M296 232 q 6 -9 12 0 Z M176 252 q 5 -8 10 0 Z M548 222 q 5 -8 10 0 Z" {...stroke} strokeWidth="3" className="text-ink/60" />
         </Skyline>
 
         {/* Trees on the level ground either side, and birds over the canyon. */}
