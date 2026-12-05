@@ -366,24 +366,41 @@ function Skyline({
   )
 }
 
-// One tower, coloured in solid. `foot` closes its outline along the bottom, and `slope` names the colouring of its skirt.
-function Tower({ rock, foot, slope }: { rock: Rock; foot: string; slope?: string }) {
+// One tower, coloured in solid. `foot` closes its outline along the bottom, `slope` names the colouring of its
+// skirt, and `fade` names a mask that thins the wall out towards its foot so it melts into the skirt under it.
+function Tower({ rock, foot, slope, fade }: { rock: Rock; foot: string; slope?: string; fade?: string }) {
+  const mask = fade && `url(#${fade})`
   return (
     <>
       <path d={`${rock.outline} ${foot}`} className={slope ? undefined : 'fill-scree'} fill={slope && `url(#${slope})`} />
-      <path d={rock.wall} className="fill-redrock" />
+      <path d={rock.wall} className="fill-redrock" mask={mask} />
       <path d={rock.blush} className="fill-blush" />
       <path d={rock.pale} className="fill-whiterock" />
       {rock.cap && <path d={rock.cap} className="fill-redrock" />}
-      {rock.shade && <path d={rock.shade} className="fill-redrock-deep/30" />}
+      {rock.shade && <path d={rock.shade} className="fill-redrock-deep/30" mask={mask} />}
+    </>
+  )
+}
+
+// A wall's foot: solid, then gone, across the line the foot of that wall runs on.
+function Fade({ id, from, to }: { id: string; from: [number, number]; to: [number, number] }) {
+  return (
+    <>
+      <linearGradient id={`${id}-run`} gradientUnits="userSpaceOnUse" x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]}>
+        <stop offset="0" stopColor="white" />
+        <stop offset="1" stopColor="black" />
+      </linearGradient>
+      <mask id={id} maskUnits="userSpaceOnUse" x="0" y="-150" width="1000" height="450">
+        <rect x="0" y="-150" width="1000" height="450" fill={`url(#${id}-run)`} />
+      </mask>
     </>
   )
 }
 
 const SKIRT = (
   <>
-    <stop offset="0" stopColor="var(--color-talus)" />
-    <stop offset="0.4" stopColor="var(--color-scree)" />
+    <stop offset="0.25" stopColor="var(--color-redrock)" />
+    <stop offset="0.65" stopColor="var(--color-scree)" />
     <stop offset="1" stopColor="var(--color-slope)" />
   </>
 )
@@ -405,7 +422,7 @@ function FarCliffs() {
 function Towers() {
   return (
     <>
-      {/* Each skirt goes from red-brown under the wall to the ground's own colour, which it reaches along the line
+      {/* Each skirt goes from the wall's own red, under the wall, to the ground's own colour, which it reaches along the line
           the ground runs on under that tower. So the slope has no edge where it ends, at any point along it. */}
       <linearGradient id="temple-skirt" gradientUnits="userSpaceOnUse" x1="254" y1="151" x2="266" y2="212">
         {SKIRT}
@@ -413,8 +430,10 @@ function Towers() {
       <linearGradient id="peak-skirt" gradientUnits="userSpaceOnUse" x1="546" y1="139" x2="542" y2="190.5">
         {SKIRT}
       </linearGradient>
-      <Tower rock={TEMPLE} foot="L 425 300 L 108 300 Z" slope="temple-skirt" />
-      <Tower rock={PEAK} foot="L 660 300 L 425 300 Z" slope="peak-skirt" />
+      <Fade id="temple-foot" from={[260, 128]} to={[267, 176]} />
+      <Fade id="peak-foot" from={[529, 108]} to={[525, 157]} />
+      <Tower rock={TEMPLE} foot="L 425 300 L 108 300 Z" slope="temple-skirt" fade="temple-foot" />
+      <Tower rock={PEAK} foot="L 660 300 L 425 300 Z" slope="peak-skirt" fade="peak-foot" />
 
       <g className="crayon">
         <g className="text-ink/70">
