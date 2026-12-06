@@ -231,7 +231,7 @@ const nearWater = (x: number, y: number) =>
 // side and at no set distance from it; a few have wandered further out. None lands on another stone, a tree or the camp.
 // The box is stretched across the page, so one unit across is about one and a half down.
 const PLANTED = [
-  [715, 166, 46], [575, 142, 54], [690, 254, 30], // trees: foot, and half the width of the crown
+  [715, 166, 46], [575, 142, 54], [690, 254, 44], // trees: foot, and half the width of the crown
   [868, 205, 95], // the camp: tents and fire
 ]
 function strew(seed: number, count: number) {
@@ -289,6 +289,11 @@ function River() {
   const sheet = 'absolute inset-x-0 top-0 h-[340px] w-full overflow-visible'
   return (
     <>
+      {/* Stones along both banks, on their own sheet so they can boil without hopping up and down. */}
+      <svg {...box} className={`crayon-settled ${sheet}`}>
+        <path d={STONES.outlines} {...stroke} fill={undefined} strokeLinejoin="miter" strokeWidth="3" className="fill-paper-deep text-ink/65" />
+        <path d={STONES.cracks} {...stroke} strokeWidth="2" className="text-ink/45" />
+      </svg>
       <svg {...box} className={`sketch text-river ${sheet}`}>
         <path d={WATER} className="fill-river/65" />
         <path d={BANKS} {...stroke} strokeWidth="4" />
@@ -296,9 +301,7 @@ function River() {
         {/* Darker streaks in the water, under the moving current. */}
         <path d={STRANDS[1]} {...stroke} strokeWidth="3" strokeDasharray="70 110" transform="translate(0 5)" opacity="0.45" />
         <path d={STRANDS[2]} {...stroke} strokeWidth="3" strokeDasharray="50 130" strokeDashoffset="-60" transform="translate(0 -4)" opacity="0.45" />
-        {/* Stones and grass, scattered along both banks. */}
-        <path d={STONES.outlines} {...stroke} fill={undefined} strokeLinejoin="miter" strokeWidth="3" className="fill-paper-deep text-ink/65" />
-        <path d={STONES.cracks} {...stroke} strokeWidth="2" className="text-ink/45" />
+        {/* Grass, scattered along both banks. */}
         <path d={GRASS} {...stroke} strokeWidth="3" className="text-moss" />
       </svg>
       {/* The current is the one thing here that moves smoothly, so it is kept out of the wobble. */}
@@ -661,7 +664,10 @@ function Towers() {
         <path d="M152 204 L 190 200 M206 200 L 240 196 M268 194 L 296 191 M318 190 L 352 185 M454 174 L 470 176 M488 178 L 500 178 M518 178 L 548 178 M572 180 L 600 181" {...stroke} strokeWidth="3.5" className="text-ink/40" />
         {/* Scrub on the skirts, and a few trees on top of the temple. */}
         <path d="M196 186 q 5 -10 10 0 M236 206 q 5 -10 10 0 M280 180 q 5 -10 10 0 M322 204 q 5 -10 10 0 M384 174 q 4 -8 8 0 M458 162 q 4 -8 8 0 M522 168 q 5 -10 10 0 M586 170 q 5 -10 10 0 M226 -107 q 4 -9 8 0 M242 -105 q 4 -9 8 0 M328 -38 q 4 -8 8 0" {...stroke} strokeWidth="4" className="text-moss" />
-        {/* Stones that have come down, thickest at the bottom of the slope and thinning out across the ground. */}
+      </g>
+
+      {/* Stones that have come down, thickest at the bottom of the slope and thinning out across the ground. */}
+      <g className="crayon-settled">
         <path d={SCREE.outlines} {...stroke} fill={undefined} strokeLinejoin="miter" strokeWidth="3" className="fill-paper-deep text-ink/55" />
         <path d={SCREE.cracks} {...stroke} strokeWidth="2" className="text-ink/40" />
       </g>
@@ -799,7 +805,7 @@ export default function Footer() {
           <Cottonwood gust={4} className="w-20" />
         </Planted>
         <Planted at={{ left: '69%', top: 254 }}>
-          <Juniper gust={5} className="w-10" />
+          <Juniper gust={5} className="w-16" />
         </Planted>
         <Camp className="absolute top-[100px] right-[4%] w-56 xl:w-64" />
       </div>

@@ -34,6 +34,20 @@ export default function CrayonDefs() {
           <feComposite in="warped" in2="tooth" operator="in" />
         </filter>
 
+        {/* Crayon for things resting on the ground: it boils side to side as much as any, but hardly up and down,
+            so what sits on the ground stays sitting on it. The warp's sideways channel is used whole; the
+            up-and-down one is pressed towards the middle, where it moves nothing. */}
+        <filter id="crayon-settled" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="noise">
+            {boil && <animate attributeName="seed" values="3;9;14" dur="1.05s" calcMode="discrete" repeatCount="indefinite" />}
+          </feTurbulence>
+          <feColorMatrix in="noise" type="matrix" values="1 0 0 0 0  0 0.25 0 0 0.375  0 0 1 0 0  0 0 0 1 0" result="warp" />
+          <feDisplacementMap in="SourceGraphic" in2="warp" scale="6" xChannelSelector="R" yChannelSelector="G" result="warped" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="8" result="grain" />
+          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.45" result="tooth" />
+          <feComposite in="warped" in2="tooth" operator="in" />
+        </filter>
+
         {/* Crayon that holds still, for big shapes that would be tiring to watch boil. */}
         <filter id="chalk" x="-10%" y="-10%" width="120%" height="120%">
           <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5" result="warp" />

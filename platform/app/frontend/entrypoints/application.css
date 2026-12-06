@@ -52,6 +52,10 @@ body {
   filter: url(#crayon-calm);
 }
 
+.crayon-settled {
+  filter: url(#crayon-settled);
+}
+
 .pencil {
   filter: url(#pencil);
 }
