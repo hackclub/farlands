@@ -53,7 +53,7 @@ const WIDE = `${BENCH} L 425 182 L 660 199 ${SHELF}`
 const NARROW = 'M0 262 L 20 256 L 26 229 L 58 226 L 66 198 C 70 191, 78 190, 86 190 L 340 188 C 350 188, 353 194, 356 204 L 366 240 L 380 248 L 400 268'
 
 // On the ground stand two sandstone towers with the canyon between them, far taller than the box they
-// are drawn in: a temple, stepped and sheer, and a peak with a long shoulder. Both are red below and pale above.
+// are drawn in: a lopsided temple with a pinnacle split off its left side, and a peak with a long shoulder. Both are red below and pale above.
 // They are rock, so nothing about them is quite straight: the edge steps in and out a little on the way up, the
 // colour changes unevenly, and each face has a buttress or two with a cleft beside it. Only a little of each,
 // so they stay simple shapes.
@@ -70,16 +70,16 @@ type Crag = {
 }
 const TEMPLE: Crag = {
   cliff:
-    'M146 186 L 148 160 L 150 130 L 152 106 L 159 101 L 166 101 L 168 78 L 170 58 L 172 41 L 181 38 L 190 38 L 190 20 L 192 0 L 193 -24 L 195 -44 L 197 -59 L 208 -63 L 222 -64 L 235 -63 L 237 -78 L 240 -92 L 246 -99 L 262 -101 L 280 -101 L 298 -101 L 303 -92 L 305 -78 L 306 -67 L 320 -65 L 336 -64 L 349 -63 L 351 -44 L 352 -20 L 354 0 L 355 20 L 356 35 L 366 38 L 376 41 L 377 60 L 379 84 L 381 108 L 383 130 L 386 150',
+    'M146 186 L 148 160 L 149 138 L 151 122 L 156 119 L 157 96 L 158 64 L 160 30 L 162 8 L 165 -6 L 170 -8 L 174 2 L 175 24 L 176 44 L 182 47 L 187 44 L 188 20 L 190 -4 L 192 -30 L 195 -52 L 198 -60 L 206 -63 L 212 -65 L 213 -80 L 215 -96 L 220 -106 L 234 -108 L 248 -104 L 262 -101 L 268 -94 L 270 -78 L 272 -64 L 290 -62 L 306 -64 L 318 -61 L 320 -48 L 321 -40 L 336 -38 L 350 -39 L 352 -20 L 354 0 L 355 10 L 362 13 L 368 14 L 369 36 L 370 60 L 371 80 L 377 83 L 382 84 L 383 106 L 384 130 L 386 150',
   under: 'L 386 162 L 146 198 Z',
   skirt: ['M108 243 C 128 238, 141 218, 146 186', 'M386 150 C 390 168, 404 180, 425 182'],
   shade:
-    'M326 -110 L 400 -110 L 400 166 L 352 166 L 350 120 L 344 80 L 346 44 L 334 36 L 330 0 L 332 -30 Z',
+    'M322 -110 L 400 -110 L 400 166 L 356 166 L 354 120 L 350 84 L 352 20 L 340 12 L 338 -36 L 324 -40 Z',
   clefts:
-    'M258 44 L 268 42 L 272 96 L 266 160 L 256 164 L 260 100 Z M228 -60 L 236 -58 L 238 -10 L 232 30 L 226 30 L 230 -12 Z',
-  lit: 'M176 46 L 192 44 L 190 120 L 180 168 L 172 120 Z',
+    'M187 44 L 196 40 L 198 100 L 192 170 L 184 170 L 188 100 Z M300 44 L 310 42 L 314 96 L 308 160 L 298 164 L 302 100 Z M286 -62 L 294 -60 L 296 -10 L 290 30 L 284 30 L 288 -12 Z',
+  lit: 'M157 96 L 165 -6 L 168 60 L 166 150 L 152 180 Z M200 46 L 216 44 L 214 120 L 204 168 L 196 120 Z',
   stains:
-    'M240 -64 L 247 -64 L 245 -30 L 242 -12 Z M286 -66 L 296 -66 L 293 -40 L 290 -20 Z M214 -60 L 220 -62 L 218 -36 Z M330 -66 L 337 -63 L 335 -34 Z M200 40 L 204 8 L 212 2 L 218 14 L 222 40 Z M262 40 L 268 4 L 276 -4 L 284 10 L 288 40 Z M320 38 L 326 6 L 334 12 L 338 38 Z',
+    'M222 -64 L 229 -64 L 227 -30 L 224 -12 Z M254 -64 L 264 -64 L 261 -40 L 258 -20 Z M330 -38 L 337 -38 L 335 -12 Z M208 40 L 212 8 L 220 2 L 226 14 L 230 40 Z M262 40 L 268 4 L 276 -4 L 284 10 L 288 40 Z M322 38 L 328 14 L 336 18 L 340 38 Z',
 }
 const PEAK: Crag = {
   cliff:
@@ -487,18 +487,18 @@ function Towers() {
         <path d={`${TEMPLE.cliff} ${PEAK.cliff}`} {...stroke} strokeWidth="5" className="text-ink/70" />
         {/* A few cracks, running down the faces from the rims. */}
         <path
-          d="M210 -62 L 209 -40 L 212 -18 L 210 4 M300 -66 L 298 -44 L 301 -22 L 299 0 M232 40 L 234 70 L 231 104 L 233 138 L 231 164 M340 42 L 342 74 L 339 108 L 341 150 M160 108 L 158 136 L 160 168 M186 44 L 184 80 L 187 120 M510 -70 L 508 -40 L 511 -8 L 509 30 L 512 70 L 510 118 M568 30 L 566 62 L 569 96 L 567 122 M474 54 L 472 86 L 474 122"
+          d="M206 -60 L 205 -38 L 208 -16 L 206 6 M300 -62 L 298 -40 L 301 -18 L 299 4 M240 40 L 242 70 L 239 104 L 241 138 L 239 164 M334 30 L 336 64 L 333 100 L 335 150 M163 20 L 161 60 L 163 100 M188 48 L 186 84 L 189 124 L 187 160 M510 -70 L 508 -40 L 511 -8 L 509 30 L 512 70 L 510 118 M568 30 L 566 62 L 569 96 L 567 122 M474 54 L 472 86 L 474 122"
           {...stroke}
           strokeWidth="3"
           className="text-ink/35"
         />
         {/* Ledges, where one step of the rock ends and the next begins, in short broken lengths. */}
-        <path d="M173 42 L 196 40 M214 38 L 250 36 M270 37 L 300 35 M322 36 L 356 34 M151 108 L 166 102 M463 52 L 477 50 M556 24 L 544 26 M582 94 L 570 96 M530 -46 L 520 -44" {...stroke} strokeWidth="4" className="text-ink/60" />
+        <path d="M188 44 L 204 41 M222 39 L 252 36 M300 22 L 330 18 M340 16 L 356 12 M151 122 L 157 119 M371 80 L 362 82 M463 52 L 477 50 M556 24 L 544 26 M582 94 L 570 96 M530 -46 L 520 -44" {...stroke} strokeWidth="4" className="text-ink/60" />
         {/* The beds the rock is laid down in show here and there, not right across. */}
-        <path d="M178 70 L 226 68 M246 74 L 280 72 M300 66 L 370 64 M160 128 L 200 126 M214 120 L 256 118 M272 124 L 330 120 M346 116 L 378 115 M196 150 L 240 147 M300 146 L 336 144 M244 -82 L 270 -84 M282 -80 L 298 -82 M464 100 L 500 98 M516 104 L 560 102 M476 70 L 504 68 M546 66 L 574 68 M486 14 L 506 12 M518 16 L 550 14 M462 126 L 490 124 M548 124 L 594 126" {...stroke} strokeWidth="3" className="text-redrock-deep" />
-        <path d="M200 -34 L 226 -36 M246 -30 L 290 -33 M312 -36 L 346 -34 M198 -8 L 240 -10 M494 -48 L 506 -50 M516 -52 L 528 -50" {...stroke} strokeWidth="3" className="text-ink/20" />
+        <path d="M194 70 L 236 68 M256 74 L 290 72 M310 66 L 366 62 M160 132 L 176 131 M194 124 L 250 120 M272 126 L 330 122 M346 116 L 380 114 M200 152 L 244 149 M300 146 L 340 144 M160 60 L 172 59 M220 -84 L 250 -86 M256 -80 L 266 -81 M464 100 L 500 98 M516 104 L 560 102 M476 70 L 504 68 M546 66 L 574 68 M486 14 L 506 12 M518 16 L 550 14 M462 126 L 490 124 M548 124 L 594 126" {...stroke} strokeWidth="3" className="text-redrock-deep" />
+        <path d="M200 -34 L 226 -36 M246 -30 L 290 -33 M326 -20 L 348 -19 M198 -8 L 240 -10 M280 -44 L 312 -46 M494 -48 L 506 -50 M516 -52 L 528 -50" {...stroke} strokeWidth="3" className="text-ink/20" />
         {/* A few strokes across the faces in shade, and a chip here and there. */}
-        <path d="M354 -10 L 344 4 M372 60 L 358 80 M380 112 L 364 134 M552 -6 L 542 8 M574 48 L 560 68 M592 104 L 578 124" {...stroke} strokeWidth="3" className="text-ink/30" />
+        <path d="M352 -24 L 342 -10 M368 34 L 356 52 M382 104 L 366 126 M552 -6 L 542 8 M574 48 L 560 68 M592 104 L 578 124" {...stroke} strokeWidth="3" className="text-ink/30" />
         <path d="M222 92 l 4 3 M312 96 l 4 2 M318 -14 l 4 2 M526 90 l 4 2 M176 144 l 4 2 M276 -50 l 3 2 M490 40 l 3 3" {...stroke} strokeWidth="3.5" className="text-ink/40" />
 
         {/* The skirts: their edges, running out level with the ground. */}
@@ -513,7 +513,7 @@ function Towers() {
         {/* Part of the way down, a harder band stands out as a broken ledge. */}
         <path d="M152 204 L 190 200 M206 200 L 240 196 M268 194 L 296 191 M318 190 L 352 185 M454 174 L 470 176 M488 178 L 500 178 M518 178 L 548 178 M572 180 L 600 181" {...stroke} strokeWidth="3.5" className="text-ink/40" />
         {/* Scrub on the skirts, and a few trees on top of the temple. */}
-        <path d="M196 186 q 5 -10 10 0 M236 206 q 5 -10 10 0 M280 180 q 5 -10 10 0 M322 204 q 5 -10 10 0 M384 174 q 4 -8 8 0 M458 162 q 4 -8 8 0 M522 168 q 5 -10 10 0 M586 170 q 5 -10 10 0 M248 -99 q 4 -9 8 0 M266 -104 q 4 -9 8 0 M284 -103 q 4 -9 8 0" {...stroke} strokeWidth="4" className="text-moss" />
+        <path d="M196 186 q 5 -10 10 0 M236 206 q 5 -10 10 0 M280 180 q 5 -10 10 0 M322 204 q 5 -10 10 0 M384 174 q 4 -8 8 0 M458 162 q 4 -8 8 0 M522 168 q 5 -10 10 0 M586 170 q 5 -10 10 0 M226 -107 q 4 -9 8 0 M242 -105 q 4 -9 8 0 M328 -38 q 4 -8 8 0" {...stroke} strokeWidth="4" className="text-moss" />
         {/* Stones that have come down, thickest at the bottom of the slope and thinning out across the ground. */}
         <path d="M160 236 q 6 -9 12 0 Z M176 240 q 4 -6 8 0 Z M262 228 q 6 -9 12 0 Z M338 214 q 5 -8 10 0 Z M350 220 q 4 -6 8 0 Z M478 196 q 5 -8 10 0 Z M536 206 q 6 -9 12 0 Z M604 204 q 5 -8 10 0 Z M220 252 q 4 -6 8 0 Z M306 240 q 4 -6 8 0 Z M560 222 q 4 -6 8 0 Z" {...stroke} fill={undefined} strokeWidth="3" className="fill-paper-deep text-ink/55" />
       </g>
