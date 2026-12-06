@@ -265,20 +265,44 @@ const CURRENT = [
 // Coloured-in drawings are two sheets, as the signpost's boards are: the colour laid down solid,
 // and the crayon lines over it. Both are warped the same way, so the colour always reaches the lines, and
 // neither wobbles: what stands on the ground stays put. Anything that moves does so on its own (a head in the wind, a flame).
-function Drawn({ viewBox, className, colour, children }: { viewBox: string; className: string; colour: ReactNode; children: ReactNode }) {
+// A tree's crown is a second pair of sheets laid over the first, so its leaves cover the trunk's lines where they meet.
+function Drawn({
+  viewBox,
+  className,
+  colour,
+  children,
+  crown,
+}: {
+  viewBox: string
+  className: string
+  colour: ReactNode
+  children: ReactNode
+  crown?: { colour: ReactNode; lines: ReactNode }
+}) {
+  const lines = (drawing: ReactNode) => (
+    <svg viewBox={viewBox} className="chalk absolute inset-0 size-full overflow-visible">
+      {drawing}
+      {/* Gone over a second time, a little off the first, the way a quick sketch is. */}
+      <g transform="translate(1.5 -1.5) rotate(1.6)" opacity="0.45">
+        {drawing}
+      </g>
+    </svg>
+  )
   return (
     <span aria-hidden="true" className={`block ${className}`}>
       <span className="relative block">
         <svg viewBox={viewBox} className="chalk-fill block w-full overflow-visible">
           {colour}
         </svg>
-        <svg viewBox={viewBox} className="chalk absolute inset-0 size-full overflow-visible">
-          {children}
-          {/* Gone over a second time, a little off the first, the way a quick sketch is. */}
-          <g transform="translate(1.5 -1.5) rotate(1.6)" opacity="0.45">
-            {children}
-          </g>
-        </svg>
+        {lines(children)}
+        {crown && (
+          <>
+            <svg viewBox={viewBox} className="chalk-fill absolute inset-0 size-full overflow-visible">
+              {crown.colour}
+            </svg>
+            {lines(crown.lines)}
+          </>
+        )}
       </span>
     </span>
   )
@@ -360,17 +384,21 @@ function Juniper({ className, gust }: { className: string; gust: number }) {
         <>
           <ellipse cx="54" cy="97" rx="34" ry="5" className="fill-ink/15" />
           <path d={JUNIPER.trunk} className={BARK} />
-          <path d={JUNIPER.head} className={`${LEAF} ${WIND}`} style={wind} />
         </>
       }
+      crown={{
+        colour: <path d={JUNIPER.head} className={`${LEAF} ${WIND}`} style={wind} />,
+        lines: (
+          <g className={`text-moss ${WIND}`} style={wind}>
+            <path d={JUNIPER.head} {...ink} strokeWidth="5" />
+            <path d="M30 52 L42 38 M40 60 L58 38 M56 62 L72 44" {...ink} strokeWidth="4" className="opacity-60" />
+          </g>
+        ),
+      }}
     >
       <path d="M22 98 C 40 96, 62 99, 84 97" {...ink} strokeWidth="4" className="text-ink/45" />
       <path d="M28 97 L24 87 M34 97 L33 90 M72 97 L77 88 M78 97 L84 91" {...ink} strokeWidth="4" className="text-moss" />
       <path d={JUNIPER.trunk} {...ink} strokeWidth="5" className="text-ink/70" />
-      <g className={`text-moss ${WIND}`} style={wind}>
-        <path d={JUNIPER.head} {...ink} strokeWidth="5" />
-        <path d="M30 52 L42 38 M40 60 L58 38 M56 62 L72 44" {...ink} strokeWidth="4" className="opacity-60" />
-      </g>
     </Drawn>
   )
 }
@@ -391,17 +419,21 @@ function Cottonwood({ className, gust }: { className: string; gust: number }) {
         <>
           <ellipse cx="66" cy="127" rx="44" ry="6" className="fill-ink/15" />
           <path d={COTTONWOOD.trunk} className={BARK} />
-          <path d={COTTONWOOD.head} className={`${LEAF} ${WIND}`} style={wind} />
         </>
       }
+      crown={{
+        colour: <path d={COTTONWOOD.head} className={`${LEAF} ${WIND}`} style={wind} />,
+        lines: (
+          <g className={`text-moss ${WIND}`} style={wind}>
+            <path d={COTTONWOOD.head} {...ink} strokeWidth="5" />
+            <path d="M28 58 L46 36 M40 68 L66 34 M60 70 L84 40 M82 66 L96 48" {...ink} strokeWidth="4" className="opacity-60" />
+          </g>
+        ),
+      }}
     >
       <path d="M24 128 C 48 126, 78 129, 106 127" {...ink} strokeWidth="4" className="text-ink/45" />
       <path d="M30 127 L26 116 M37 127 L36 119 M88 127 L93 117 M96 127 L103 120" {...ink} strokeWidth="4" className="text-moss" />
       <path d="M47 127 C 54 120, 53 98, 56 84 M76 127 C 67 120, 65 100, 67 86 M58 100 L62 116" {...ink} strokeWidth="5" className="text-ink/70" />
-      <g className={`text-moss ${WIND}`} style={wind}>
-        <path d={COTTONWOOD.head} {...ink} strokeWidth="5" />
-        <path d="M28 58 L46 36 M40 68 L66 34 M60 70 L84 40 M82 66 L96 48" {...ink} strokeWidth="4" className="opacity-60" />
-      </g>
     </Drawn>
   )
 }
@@ -422,17 +454,21 @@ function Ponderosa({ className, gust }: { className: string; gust: number }) {
         <>
           <ellipse cx="44" cy="147" rx="30" ry="5" className="fill-ink/15" />
           <path d={PONDEROSA.trunk} className={BARK} />
-          <path d={PONDEROSA.head} className={`fill-[#8c9a4a] ${WIND}`} style={wind} />
         </>
       }
+      crown={{
+        colour: <path d={PONDEROSA.head} className={`fill-[#8c9a4a] ${WIND}`} style={wind} />,
+        lines: (
+          <g className={`text-moss ${WIND}`} style={wind}>
+            <path d={PONDEROSA.head} {...ink} strokeWidth="5" />
+            <path d="M30 44 L42 30 M28 66 L46 46 M42 70 L56 56" {...ink} strokeWidth="4" className="opacity-60" />
+          </g>
+        ),
+      }}
     >
       <path d="M12 148 C 30 146, 52 149, 72 147" {...ink} strokeWidth="4" className="text-ink/45" />
       <path d="M18 147 L14 136 M24 147 L23 140 M60 147 L64 137 M66 147 L72 141" {...ink} strokeWidth="4" className="text-moss" />
       <path d={`${PONDEROSA.trunk} M41 98 L56 88 M40 112 L27 104`} {...ink} strokeWidth="4.5" className="text-ink/70" />
-      <g className={`text-moss ${WIND}`} style={wind}>
-        <path d={PONDEROSA.head} {...ink} strokeWidth="5" />
-        <path d="M30 44 L42 30 M28 66 L46 46 M42 70 L56 56" {...ink} strokeWidth="4" className="opacity-60" />
-      </g>
     </Drawn>
   )
 }
