@@ -101,6 +101,61 @@ const FAR_RIM =
   'M0 176 L 30 172 L 36 146 L 96 142 L 104 166 L 146 170 M358 18 L 392 14 L 398 -24 L 440 -28 L 446 10 L 476 14 M600 127 L 640 124 L 648 100 L 740 96 L 748 118 L 830 114 L 838 138 L 930 136 L 940 160 L 1000 166'
 const LEDGE = 'bottom-[36%] sm:bottom-[33%]'
 
+// Stones are lumps, not domes. Each is a ring of bumps round its top, sitting a little unevenly where it meets the
+// ground, and no two are the same size, squatness or lean. Some have a smaller stone or two fallen against them,
+// and a big one may be cracked. They are rolled from a fixed seed, so the same stones lie in the same places on every visit.
+type Spot = [x: number, y: number, width: number]
+
+function scatter(seed: number, spots: Spot[]) {
+  let state = seed
+  const random = () => {
+    state = (state + 0x6d2b79f5) | 0
+    let t = Math.imul(state ^ (state >>> 15), 1 | state)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+  const between = (low: number, high: number) => low + random() * (high - low)
+  const round = (n: number) => Math.round(n * 10) / 10
+
+  const outlines: string[] = []
+  const cracks: string[] = []
+  const lump = (x: number, y: number, width: number) => {
+    const w = width * between(0.75, 1.45)
+    const h = w * between(0.45, 0.85)
+    const lean = between(-0.25, 0.25) * w
+    const bumps = 4 + Math.floor(random() * 3)
+    const points = [[x, y + between(-0.5, 0.5)]]
+    for (let i = 1; i < bumps; i++) {
+      const angle = Math.PI * (1 - i / bumps)
+      const reach = between(0.8, 1.12)
+      const rise = Math.sin(angle) * h * reach
+      points.push([x + w / 2 + (Math.cos(angle) * w * reach) / 2 + (lean * rise) / h, y - rise])
+    }
+    points.push([x + w, y + between(-0.5, 0.5)])
+    // Smoothed through the midpoints, so the corners round off like worn rock but the lumps stay.
+    let d = `M${round(points[0][0])} ${round(points[0][1])}`
+    for (let i = 1; i < points.length - 1; i++) {
+      const [px, py] = points[i]
+      const [nx, ny] = points[i + 1]
+      const end = i === points.length - 2 ? [nx, ny] : [(px + nx) / 2, (py + ny) / 2]
+      d += ` Q ${round(px)} ${round(py)}, ${round(end[0])} ${round(end[1])}`
+    }
+    outlines.push(`${d} Z`)
+    if (w > 13 && random() < 0.6) {
+      const cx = x + w * between(0.35, 0.65)
+      cracks.push(`M${round(cx)} ${round(y - h * 0.8)} L ${round(cx + between(-2, 2))} ${round(y - h * 0.45)} L ${round(cx + between(-3, 3))} ${round(y - h * 0.2)}`)
+    }
+    return w
+  }
+
+  for (const [x, y, width] of spots) {
+    const w = lump(x, y, width)
+    if (random() < 0.4) lump(x + w * between(0.7, 0.95), y + between(0, 1.5), width * between(0.35, 0.55))
+    if (random() < 0.2) lump(x - width * between(0.3, 0.5), y + between(0.5, 2), width * between(0.3, 0.45))
+  }
+  return { outlines: outlines.join(' '), cracks: cracks.join(' ') }
+}
+
 const stroke = {
   fill: 'none',
   stroke: 'currentColor',
@@ -121,8 +176,10 @@ const STRANDS = [
   'M594 87.2 C 600.9 90.6, 625.1 97.5, 635.6 107.7 C 646.1 117.9, 648 136, 657 148.4 C 665.9 160.8, 671.6 173, 689.2 182.3 C 706.8 191.7, 736.8 197.7, 762.8 204.5 C 788.8 211.3, 818.6 215.4, 845.2 223 C 871.8 230.5, 896.8 242.4, 922.6 249.9 C 948.4 257.4, 987.1 264.9, 1000 267.9',
   'M614.6 125 C 617.5 132, 623.7 153.9, 632.1 167.3 C 640.5 180.7, 645.8 194.7, 664.9 205.5 C 684 216.4, 718.4 224.8, 746.6 232.6 C 774.9 240.3, 806 244, 834.4 252.1 C 862.8 260.2, 889.6 273.4, 917.2 281.2 C 944.8 289.1, 986.2 296.2, 1000 299.2',
 ]
-const STONES =
-  'M596 135.5 C 596.7 122.9, 607.2 122, 610 135.5 Z M668 228.6 C 668.5 220.2, 675.2 219.6, 677 228.6 Z M683 237.8 C 683.8 223.8, 695.8 222.8, 699 237.8 Z M790 263.7 C 790.6 252.5, 799.6 251.7, 802 263.7 Z M905 302.8 C 905.9 287.4, 918.6 286.3, 922 302.8 Z M922 306.4 C 922.4 299.4, 928.4 298.9, 930 306.4 Z M742 179.7 C 742.6 168.5, 752.4 167.7, 755 179.7 Z M880 213.9 C 880.5 205.5, 888 204.9, 890 213.9 Z M960 240.2 C 960.8 227.6, 972 226.7, 975 240.2 Z'
+const STONES = scatter(7, [
+  [596, 135.5, 14], [668, 228.6, 9], [683, 237.8, 16], [790, 263.7, 12], [905, 302.8, 17],
+  [922, 306.4, 8], [742, 179.7, 13], [880, 213.9, 10], [960, 240.2, 15], [636, 162, 7], [842, 244, 8],
+])
 const GRASS =
   'M560 117.1 L560.3 107.5 M565.4 115.6 L566.2 103.9 M636 204.4 L633.3 190.1 M639.8 206 L637.5 193.9 M720 248.1 L718.1 237.8 M724.6 247.5 L725.3 235 M730.1 247 L729.9 232 M846 280.5 L844.5 267.4 M851.3 281.8 L852.6 269.4 M872 288.4 L871.1 273.1 M877.4 289.5 L874.9 275.7 M882.3 288.6 L881.3 277.2 M950 316.5 L952.7 303.7 M953.6 317.5 L954.8 302.5 M700 166.2 L702.3 153.5 M704.2 164 L704.9 152.4 M708.1 166.1 L709.6 153.1 M806 195.6 L806.3 179.4 M811.2 194.2 L809.9 182.7 M826 196.4 L824.1 186.6 M830.5 195.7 L831 186.3 M930 233.2 L928.9 222.2 M935.4 232 L936.3 217.9 M940.5 232.3 L943.2 218.3'
 
@@ -168,7 +225,8 @@ function River() {
         <path d={STRANDS[1]} {...stroke} strokeWidth="3" strokeDasharray="70 110" transform="translate(0 5)" opacity="0.45" />
         <path d={STRANDS[2]} {...stroke} strokeWidth="3" strokeDasharray="50 130" strokeDashoffset="-60" transform="translate(0 -4)" opacity="0.45" />
         {/* Stones and grass, scattered along both banks. */}
-        <path d={STONES} {...stroke} fill={undefined} strokeWidth="3" className="fill-paper-deep text-ink/65" />
+        <path d={STONES.outlines} {...stroke} fill={undefined} strokeWidth="3" className="fill-paper-deep text-ink/65" />
+        <path d={STONES.cracks} {...stroke} strokeWidth="2" className="text-ink/45" />
         <path d={GRASS} {...stroke} strokeWidth="3" className="text-moss" />
       </svg>
       {/* The current is the one thing here that moves smoothly, so it is kept out of the wobble. */}
@@ -532,11 +590,17 @@ function Towers() {
         {/* Scrub on the skirts, and a few trees on top of the temple. */}
         <path d="M196 186 q 5 -10 10 0 M236 206 q 5 -10 10 0 M280 180 q 5 -10 10 0 M322 204 q 5 -10 10 0 M384 174 q 4 -8 8 0 M458 162 q 4 -8 8 0 M522 168 q 5 -10 10 0 M586 170 q 5 -10 10 0 M226 -107 q 4 -9 8 0 M242 -105 q 4 -9 8 0 M328 -38 q 4 -8 8 0" {...stroke} strokeWidth="4" className="text-moss" />
         {/* Stones that have come down, thickest at the bottom of the slope and thinning out across the ground. */}
-        <path d="M160 236 q 6 -9 12 0 Z M176 240 q 4 -6 8 0 Z M262 228 q 6 -9 12 0 Z M338 214 q 5 -8 10 0 Z M350 220 q 4 -6 8 0 Z M478 196 q 5 -8 10 0 Z M536 206 q 6 -9 12 0 Z M604 204 q 5 -8 10 0 Z M220 252 q 4 -6 8 0 Z M306 240 q 4 -6 8 0 Z M560 222 q 4 -6 8 0 Z" {...stroke} fill={undefined} strokeWidth="3" className="fill-paper-deep text-ink/55" />
+        <path d={SCREE.outlines} {...stroke} fill={undefined} strokeWidth="3" className="fill-paper-deep text-ink/55" />
+        <path d={SCREE.cracks} {...stroke} strokeWidth="2" className="text-ink/40" />
       </g>
     </>
   )
 }
+
+const SCREE = scatter(19, [
+  [160, 236, 13], [176, 240, 8], [262, 228, 12], [338, 214, 10], [350, 220, 8], [478, 196, 10],
+  [536, 206, 14], [604, 204, 10], [220, 252, 8], [306, 240, 7], [560, 222, 8], [196, 244, 6], [584, 214, 6],
+])
 
 // On a narrow page there is only room for the shelf, so a tower stands at each edge of it, half off the page.
 type Rock = { outline: string; wall: string; blush: string; pale: string; shade?: string }
