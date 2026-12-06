@@ -132,15 +132,16 @@ const CURRENT = [
 ]
 
 // Coloured-in drawings are two sheets, as the signpost's boards are: the colour laid down solid,
-// and the crayon lines over it. Both wobble together, slowly, so the colour always reaches the lines.
+// and the crayon lines over it. Both are warped the same way, so the colour always reaches the lines, and
+// neither wobbles: what stands on the ground stays put. Anything that moves does so on its own (a head in the wind, a flame).
 function Drawn({ viewBox, className, colour, children }: { viewBox: string; className: string; colour: ReactNode; children: ReactNode }) {
   return (
     <span aria-hidden="true" className={`block ${className}`}>
       <span className="relative block">
-        <svg viewBox={viewBox} className="sketch-fill block w-full overflow-visible">
+        <svg viewBox={viewBox} className="chalk-fill block w-full overflow-visible">
           {colour}
         </svg>
-        <svg viewBox={viewBox} className="sketch absolute inset-0 size-full overflow-visible">
+        <svg viewBox={viewBox} className="chalk absolute inset-0 size-full overflow-visible">
           {children}
           {/* Gone over a second time, a little off the first, the way a quick sketch is. */}
           <g transform="translate(1.5 -1.5) rotate(1.6)" opacity="0.45">
