@@ -43,11 +43,6 @@ body {
   -webkit-text-stroke: 0.065em currentColor;
 }
 
-/* Gone over once more, for lettering on a coloured board. */
-.marker-bold {
-  -webkit-text-stroke: 0.1em currentColor;
-}
-
 /* Lines and shapes drawn "by hand": warped and grainy like the crayon doodles on the paper. */
 .crayon {
   filter: url(#crayon);
@@ -63,10 +58,6 @@ body {
 
 .chalk {
   filter: url(#chalk);
-}
-
-.chalk-fill {
-  filter: url(#chalk-fill);
 }
 
 .sketch {
@@ -189,30 +180,6 @@ body {
   }
 }
 
-/* Footer: smoke goes up from the fire and thins out, and the birds cross a little sky and come back. */
-@keyframes rise {
-  0% {
-    transform: translateY(0.4rem);
-    opacity: 0;
-  }
-  25% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-0.9rem);
-    opacity: 0;
-  }
-}
-
-@keyframes glide {
-  from {
-    transform: translate(-1.5rem, 0.25rem);
-  }
-  to {
-    transform: translate(2.5rem, -0.35rem);
-  }
-}
-
 /* Water is the one thing that moves smoothly: each line of current slides one dash-and-gap along. */
 @keyframes flow {
   to {
@@ -237,14 +204,6 @@ body {
 
   .flow {
     animation: flow var(--pace) linear infinite;
-  }
-
-  .rise {
-    animation: rise 3.6s linear infinite;
-  }
-
-  .glide {
-    animation: glide 16s ease-in-out infinite alternate;
   }
 
   .smoulder {

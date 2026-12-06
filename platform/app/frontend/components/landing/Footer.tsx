@@ -33,7 +33,7 @@ function Board({ colour, left }: { colour: string; left: boolean }) {
         <path d={PLANK} className={colour} />
         <path d={PLANK} className="fill-ink/15" />
       </svg>
-      <svg viewBox="0 0 200 60" preserveAspectRatio="none" className="chalk absolute inset-0 size-full overflow-visible text-ink/85">
+      <svg viewBox="0 0 200 60" preserveAspectRatio="none" className="crayon absolute inset-0 size-full overflow-visible text-ink/85">
         <path d={PLANK} className={colour} {...pen} fill={undefined} strokeWidth="4" />
         <path d="M12 12 C 60 9, 110 11, 160 10" {...pen} strokeWidth="2.5" />
         <path d="M14 22 L30 12 M14 34 L44 13" {...pen} strokeWidth="4" className="text-paper/40" />
@@ -99,9 +99,7 @@ const FAR =
   'M0 300 L 0 176 L 30 172 L 36 146 L 96 142 L 104 166 L 150 170 L 150 300 Z M350 300 L 350 20 L 392 14 L 398 -24 L 440 -28 L 446 10 L 500 16 L 500 300 Z M560 300 L 560 130 L 640 124 L 648 100 L 740 96 L 748 118 L 830 114 L 838 138 L 930 136 L 940 160 L 1000 166 L 1000 300 Z'
 const FAR_RIM =
   'M0 176 L 30 172 L 36 146 L 96 142 L 104 166 L 146 170 M358 18 L 392 14 L 398 -24 L 440 -28 L 446 10 L 476 14 M600 127 L 640 124 L 648 100 L 740 96 L 748 118 L 830 114 L 838 138 L 930 136 L 940 160 L 1000 166'
-// Where there is room for the river, the signpost comes down off the shelf onto the near ground beside the camp
-// (150px below the canyon's mouth), so it stands in front of everything.
-const LEDGE = 'bottom-[36%] sm:bottom-[33%] lg:bottom-[calc(clamp(13rem,34svh,18rem)*0.4_-_150px)]'
+const LEDGE = 'bottom-[36%] sm:bottom-[33%]'
 
 const stroke = {
   fill: 'none',
@@ -136,15 +134,15 @@ const CURRENT = [
 ]
 
 // Coloured-in drawings are two sheets, as the signpost's boards are: the colour laid down solid,
-// and the crayon lines over it. Both are warped the same way, so the colour always reaches the lines.
+// and the crayon lines over it. Both wobble together, slowly, so the colour always reaches the lines.
 function Drawn({ viewBox, className, colour, children }: { viewBox: string; className: string; colour: ReactNode; children: ReactNode }) {
   return (
     <span aria-hidden="true" className={`block ${className}`}>
       <span className="relative block">
-        <svg viewBox={viewBox} className="chalk-fill block w-full overflow-visible">
+        <svg viewBox={viewBox} className="sketch-fill block w-full overflow-visible">
           {colour}
         </svg>
-        <svg viewBox={viewBox} className="chalk absolute inset-0 size-full overflow-visible">
+        <svg viewBox={viewBox} className="sketch absolute inset-0 size-full overflow-visible">
           {children}
           {/* Gone over a second time, a little off the first, the way a quick sketch is. */}
           <g transform="translate(1.5 -1.5) rotate(1.6)" opacity="0.45">
@@ -161,7 +159,7 @@ function River() {
   const sheet = 'absolute inset-x-0 top-0 h-[340px] w-full overflow-visible'
   return (
     <>
-      <svg {...box} className={`chalk text-river ${sheet}`}>
+      <svg {...box} className={`sketch text-river ${sheet}`}>
         <path d={WATER} className="fill-river/65" />
         <path d={BANKS} {...stroke} strokeWidth="4" />
         <path d={BANKS} {...stroke} strokeWidth="2.5" transform="translate(3 4)" opacity="0.5" />
@@ -199,6 +197,9 @@ function Planted({ at, className = '', children }: { at: CSSProperties; classNam
   )
 }
 
+// Only the head of a tree moves in the wind. The trunk stays where it is rooted.
+const WIND = 'sway-slow [transform-box:fill-box]'
+
 // The trees of canyon country, coloured in so the paper's doodles stay behind them.
 // A juniper: short, with a twisted trunk and a scrubby round head.
 const JUNIPER = {
@@ -215,14 +216,14 @@ function Juniper({ className }: { className: string }) {
         <>
           <ellipse cx="54" cy="97" rx="34" ry="5" className="fill-ink/15" />
           <path d={JUNIPER.trunk} className={BARK} />
-          <path d={JUNIPER.head} className={LEAF} />
+          <path d={JUNIPER.head} className={`${LEAF} ${WIND}`} />
         </>
       }
     >
       <path d="M22 98 C 40 96, 62 99, 84 97" {...ink} strokeWidth="4" className="text-ink/45" />
       <path d="M28 97 L24 87 M34 97 L33 90 M72 97 L77 88 M78 97 L84 91" {...ink} strokeWidth="4" className="text-moss" />
       <path d={JUNIPER.trunk} {...ink} strokeWidth="5" className="text-ink/70" />
-      <g className="text-moss">
+      <g className={`text-moss ${WIND}`}>
         <path d={JUNIPER.head} {...ink} strokeWidth="5" />
         <path d="M30 52 L42 38 M40 60 L58 38 M56 62 L72 44" {...ink} strokeWidth="4" className="opacity-60" />
       </g>
@@ -245,14 +246,14 @@ function Cottonwood({ className }: { className: string }) {
         <>
           <ellipse cx="66" cy="127" rx="44" ry="6" className="fill-ink/15" />
           <path d={COTTONWOOD.trunk} className={BARK} />
-          <path d={COTTONWOOD.head} className={LEAF} />
+          <path d={COTTONWOOD.head} className={`${LEAF} ${WIND}`} />
         </>
       }
     >
       <path d="M24 128 C 48 126, 78 129, 106 127" {...ink} strokeWidth="4" className="text-ink/45" />
       <path d="M30 127 L26 116 M37 127 L36 119 M88 127 L93 117 M96 127 L103 120" {...ink} strokeWidth="4" className="text-moss" />
       <path d="M47 127 C 54 120, 53 98, 56 84 M76 127 C 67 120, 65 100, 67 86 M58 100 L62 116" {...ink} strokeWidth="5" className="text-ink/70" />
-      <g className="text-moss">
+      <g className={`text-moss ${WIND}`}>
         <path d={COTTONWOOD.head} {...ink} strokeWidth="5" />
         <path d="M28 58 L46 36 M40 68 L66 34 M60 70 L84 40 M82 66 L96 48" {...ink} strokeWidth="4" className="opacity-60" />
       </g>
@@ -275,14 +276,14 @@ function Ponderosa({ className }: { className: string }) {
         <>
           <ellipse cx="44" cy="147" rx="30" ry="5" className="fill-ink/15" />
           <path d={PONDEROSA.trunk} className={BARK} />
-          <path d={PONDEROSA.head} className="fill-[#8c9a4a]" />
+          <path d={PONDEROSA.head} className={`fill-[#8c9a4a] ${WIND}`} />
         </>
       }
     >
       <path d="M12 148 C 30 146, 52 149, 72 147" {...ink} strokeWidth="4" className="text-ink/45" />
       <path d="M18 147 L14 136 M24 147 L23 140 M60 147 L64 137 M66 147 L72 141" {...ink} strokeWidth="4" className="text-moss" />
       <path d={`${PONDEROSA.trunk} M41 98 L56 88 M40 112 L27 104`} {...ink} strokeWidth="4.5" className="text-ink/70" />
-      <g className="text-moss">
+      <g className={`text-moss ${WIND}`}>
         <path d={PONDEROSA.head} {...ink} strokeWidth="5" />
         <path d="M30 44 L42 30 M28 66 L46 46 M42 70 L56 56" {...ink} strokeWidth="4" className="opacity-60" />
       </g>
@@ -339,7 +340,7 @@ function Camp({ className }: { className: string }) {
       </g>
       {/* Sparks, and a thread of smoke. */}
       <path d="M108 40 L106 35 M138 44 L141 39 M131 30 L132 25" {...ink} strokeWidth="2.5" className="twinkle origin-center text-ember [transform-box:fill-box]" />
-      <path d="M122 28 C 116 22, 128 18, 122 11 C 118 6, 126 3, 124 -3" {...ink} strokeWidth="2.5" className="rise text-ink/40" />
+      <path d="M122 28 C 116 22, 128 18, 122 11 C 118 6, 126 3, 124 -3" {...ink} strokeWidth="2.5" className="waft text-ink/40" />
     </Drawn>
   )
 }
@@ -364,7 +365,7 @@ function Skyline({
     <svg aria-hidden="true" viewBox={`0 0 ${width} 300`} preserveAspectRatio="none" className={`absolute inset-0 size-full overflow-visible ${className}`}>
       {back}
       <path d={`${d} L ${width} 300 L 0 300 Z`} className="fill-slope" />
-      <g className="chalk text-ink/65">
+      <g className="crayon text-ink/65">
         {line ?? <path d={d} {...stroke} strokeWidth="5" />}
         {children}
       </g>
@@ -429,7 +430,7 @@ function Towers() {
       <Crag id="temple" crag={TEMPLE} foot="L 414 300 L 108 300 Z" />
       <Crag id="peak" crag={PEAK} foot="L 660 300 L 438 300 Z" />
 
-      <g className="chalk">
+      <g className="crayon">
         <path d={`${TEMPLE.cliff} ${PEAK.cliff}`} {...stroke} strokeWidth="5" className="text-ink/70" />
         {/* A hard edge round each face that catches the light, and along the ragged line where the pale rock turns red. */}
         <path d={`${TEMPLE.lit} ${PEAK.lit}`} {...stroke} strokeWidth="2.5" className="text-ink/40" />
@@ -490,7 +491,7 @@ function SideTowers() {
     <>
       <Tower rock={LEFT} foot="L 100 300 L 0 300 Z" />
       <Tower rock={RIGHT} foot="L 400 300 L 318 300 Z" />
-      <g className="chalk">
+      <g className="crayon">
         <g className="text-ink/70">
           <path d={LEFT.outline} {...stroke} strokeWidth="5" />
           <path d={RIGHT.outline} {...stroke} strokeWidth="5" />
@@ -509,8 +510,6 @@ function SideTowers() {
 export default function Footer() {
   return (
     <footer className="relative mt-36 sm:mt-24">
-      {/* Clean sky: the paper's doodles thin out over the last screen and are gone behind the scene. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-[75svh] bottom-0 -z-10 bg-linear-to-b from-paper/0 via-paper via-50% to-paper" />
       <div className="relative h-44 sm:h-[clamp(13rem,34svh,18rem)]">
         <Skyline d={NARROW} width={400} className="sm:hidden" back={<SideTowers />}>
           <path d="M361 214 L359 230 M36 240 L33 254" {...stroke} strokeWidth="4" />
@@ -546,13 +545,13 @@ export default function Footer() {
         </Planted>
         <Birds className="absolute -top-[52%] left-[39%] hidden w-24 text-ink/55 sm:block" />
 
-        <nav aria-label="Footer" className={`absolute left-[53%] z-10 w-72 -translate-x-1/2 pt-5 pb-7 sm:pt-6 sm:pb-9 sm:left-[74%] lg:left-[72%] ${LEDGE}`}>
+        <nav aria-label="Footer" className={`absolute left-[53%] w-72 -translate-x-1/2 pt-5 pb-7 sm:pt-6 sm:pb-9 sm:left-[74%] ${LEDGE}`}>
           {/* The post: two wobbly sides, coloured in, with some grain and grass at its foot. */}
           <svg
             aria-hidden="true"
             viewBox="0 0 40 300"
             preserveAspectRatio="none"
-            className="chalk absolute top-0 bottom-0 left-1/2 h-full w-10 -translate-x-1/2 rotate-1 overflow-visible text-ink/75"
+            className="crayon absolute top-0 bottom-0 left-1/2 h-full w-10 -translate-x-1/2 rotate-1 overflow-visible text-ink/75"
           >
             <path d="M13 6 C 16 2, 25 2, 27 6 C 29 100, 26 200, 28 298 L12 298 C 14 200, 11 100, 13 6 Z" className="fill-[#7a4a2c]" {...pen} fill={undefined} strokeWidth="3.5" />
             <path d="M18 30 C 19 60, 17 90, 18 120 M22 150 C 23 190, 21 230, 22 270" {...pen} strokeWidth="2.5" className="text-ink/40" />
@@ -566,7 +565,7 @@ export default function Footer() {
                   <a href={sign.href} className="relative block transition-transform hover:scale-105 hover:-rotate-2">
                     <Board colour={sign.colour} left={board.left} />
                     <span
-                      className={`marker-bold relative block pt-2.5 pb-2 font-block text-xl tracking-wider whitespace-nowrap text-white uppercase [text-shadow:1px_2px_0_rgb(74_36_18_/_0.7)] sm:pt-3 sm:pb-2.5 sm:text-2xl ${board.pad}`}
+                      className={`marker jiggle relative block pt-2.5 pb-2 font-block text-xl tracking-wider whitespace-nowrap text-paper uppercase [text-shadow:1px_2px_0_rgb(74_36_18_/_0.7)] sm:pt-3 sm:pb-2.5 sm:text-2xl ${board.pad}`}
                     >
                       {sign.label}
                     </span>
@@ -601,11 +600,17 @@ export default function Footer() {
       {/* The river and what stands along it, hung from the canyon it comes out of (six tenths of the way down the skyline). */}
       <div className="pointer-events-none absolute inset-x-0 top-[calc(clamp(13rem,34svh,18rem)*0.6)] hidden h-0 lg:block">
         <River />
-        {/* One big cottonwood on the near bank, well back from the water. */}
-        <Planted at={{ left: '50%', top: 196 }}>
-          <Cottonwood className="w-24" />
+        {/* Cottonwoods on the banks, each a little back from the water, and a juniper further down. */}
+        <Planted at={{ left: '71.5%', top: 166 }}>
+          <Cottonwood className="w-16" />
         </Planted>
-        <Camp className="absolute top-[108px] right-[4%] w-56 xl:w-64" />
+        <Planted at={{ left: '57.5%', top: 142 }}>
+          <Cottonwood className="w-20" />
+        </Planted>
+        <Planted at={{ left: '69%', top: 254 }}>
+          <Juniper className="w-10" />
+        </Planted>
+        <Camp className="absolute top-[100px] right-[4%] w-56 xl:w-64" />
       </div>
     </footer>
   )

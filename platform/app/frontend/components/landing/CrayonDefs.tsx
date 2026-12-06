@@ -32,12 +32,6 @@ export default function CrayonDefs() {
           <feComposite in="warped" in2="tooth" operator="in" />
         </filter>
 
-        {/* The same warp as the still crayon with none of its grain, for the colour under still lines. */}
-        <filter id="chalk-fill" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5" result="warp" />
-          <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" />
-        </filter>
-
         {/* Crayon that boils slowly, and the same slow wobble without the grain for the colour under it. */}
         <filter id="sketch" x="-10%" y="-10%" width="120%" height="120%">
           <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="warp">
