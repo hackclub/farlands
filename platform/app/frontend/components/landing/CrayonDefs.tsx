@@ -43,10 +43,35 @@ export default function CrayonDefs() {
           <feComposite in="warped" in2="tooth" operator="in" />
         </filter>
 
-        {/* The still crayon's warp with none of its grain, for the colour under lines that hold still. */}
+        {/* The still crayon's warp, for the colour under lines that hold still, with a coat of crayon over it. */}
         <filter id="chalk-fill" x="-10%" y="-10%" width="120%" height="120%">
           <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5" result="warp" />
-          <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" />
+          <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" result="warped" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="8" result="grain" />
+          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0.29  0 0 0 0 0.14  0 0 0 0 0.07  0 0 0 -2.2 1.3" result="speck" />
+          <feComposite in="speck" in2="warped" operator="in" result="on" />
+          <feComponentTransfer in="on" result="coat">
+            <feFuncA type="linear" slope="0.4" />
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode in="warped" />
+            <feMergeNode in="coat" />
+          </feMerge>
+        </filter>
+
+        {/* A coat of crayon over anything coloured in: the paper's tooth shows through as darker specks, and the
+            shape underneath stays solid. Everything coloured in the footer has it, so it all looks done by one hand. */}
+        <filter id="coat" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="8" result="grain" />
+          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0.29  0 0 0 0 0.14  0 0 0 0 0.07  0 0 0 -2.2 1.3" result="speck" />
+          <feComposite in="speck" in2="SourceAlpha" operator="in" result="on" />
+          <feComponentTransfer in="on" result="coat">
+            <feFuncA type="linear" slope="0.4" />
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode in="SourceGraphic" />
+            <feMergeNode in="coat" />
+          </feMerge>
         </filter>
 
         {/* Crayon that boils slowly, and the same slow wobble without the grain for the colour under it. */}

@@ -30,8 +30,10 @@ function Board({ colour, left }: { colour: string; left: boolean }) {
       {/* Laid down solid first, so nothing behind shows through the crayon's grain. */}
       <svg viewBox="0 0 200 60" preserveAspectRatio="none" className="pencil absolute inset-0 size-full overflow-visible">
         <path d={PLANK} transform="translate(4 7)" className="fill-ink" />
-        <path d={PLANK} className={colour} />
-        <path d={PLANK} className="fill-ink/15" />
+        <g className="coat">
+          <path d={PLANK} className={colour} />
+          <path d={PLANK} className="fill-ink/15" />
+        </g>
       </svg>
       <svg viewBox="0 0 200 60" preserveAspectRatio="none" className="crayon absolute inset-0 size-full overflow-visible text-ink/85">
         <path d={PLANK} className={colour} {...pen} fill={undefined} strokeWidth="4" />
@@ -392,10 +394,12 @@ function Tower({ rock, foot }: { rock: Rock; foot: string }) {
   return (
     <>
       <path d={`${rock.outline} ${foot}`} className="fill-scree" />
-      <path d={rock.wall} className="fill-redrock" />
-      <path d={rock.blush} className="fill-blush" />
-      <path d={rock.pale} className="fill-whiterock" />
-      {rock.shade && <path d={rock.shade} className="fill-redrock-deep/30" />}
+      <g className="coat">
+        <path d={rock.wall} className="fill-redrock" />
+        <path d={rock.blush} className="fill-blush" />
+        <path d={rock.pale} className="fill-whiterock" />
+        {rock.shade && <path d={rock.shade} className="fill-redrock-deep/30" />}
+      </g>
     </>
   )
 }
@@ -425,7 +429,7 @@ function Crag({ id, crag, foot }: { id: string; crag: Crag; foot: string }) {
         <path d={wall} />
       </clipPath>
       <path d={`${crag.skirt[0]} ${crag.cliff.replace('M', 'L')} ${crag.skirt[1].replace('M', 'L')} ${foot}`} fill={`url(#${id}-skirt)`} />
-      <g mask={mask}>
+      <g mask={mask} className="coat">
         <path d={wall} fill={`url(#${id}-rock)`} />
         <g clipPath={`url(#${id}-wall)`}>
           <path d={crag.stains} className="fill-redrock/45" />
@@ -455,7 +459,7 @@ const FADE = (
 function FarCliffs() {
   return (
     <>
-      <path d={FAR} className="fill-haze" />
+      <path d={FAR} className="coat fill-haze" />
       <g className="chalk text-ink/30">
         <path d={FAR_RIM} {...stroke} strokeWidth="3" />
         <path d="M44 158 L 92 155 M404 -10 L 436 -13 M656 112 L 736 108 M756 128 L 826 125 M846 148 L 926 146" {...stroke} strokeWidth="2.5" />

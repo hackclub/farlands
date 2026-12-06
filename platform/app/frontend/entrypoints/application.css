@@ -68,6 +68,10 @@ body {
   filter: url(#chalk-fill);
 }
 
+.coat {
+  filter: url(#coat);
+}
+
 .sketch {
   filter: url(#sketch);
 }
