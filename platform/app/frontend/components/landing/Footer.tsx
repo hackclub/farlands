@@ -196,8 +196,17 @@ function Planted({ at, className = '', children }: { at: CSSProperties; classNam
   )
 }
 
-// Only the head of a tree moves in the wind. The trunk stays where it is rooted.
-const WIND = 'sway-slow [transform-box:fill-box]'
+// Only the head of a tree moves in the wind. The trunk stays where it is rooted. No two trees keep time: each has
+// its own gust, which is how far it leans, how long it takes over it, and how far into it it starts.
+const WIND = 'wind [transform-box:fill-box]'
+const GUSTS = [
+  [2.4, 6.3, 0.8],
+  [3.2, 4.9, 3.1],
+  [1.8, 8.6, 5.7],
+  [2.8, 7.4, 2.2],
+  [2.1, 5.6, 4.4],
+  [3.4, 9.3, 6.9],
+].map(([lean, gust, start]) => ({ '--lean': `${lean}deg`, '--gust': `${gust}s`, animationDelay: `${-start}s` }) as CSSProperties)
 
 // The trees of canyon country, coloured in so the paper's doodles stay behind them.
 // A juniper: short, with a twisted trunk and a scrubby round head.
@@ -206,7 +215,8 @@ const JUNIPER = {
   head: 'M50 70 C 30 75, 14 62, 23 49 C 12 39, 25 22, 40 27 C 46 12, 67 13, 71 27 C 87 25, 93 44, 81 52 C 90 65, 71 77, 50 70 Z',
 }
 
-function Juniper({ className }: { className: string }) {
+function Juniper({ className, gust }: { className: string; gust: number }) {
+  const wind = GUSTS[gust % GUSTS.length]
   return (
     <Drawn
       viewBox="0 0 100 97"
@@ -215,14 +225,14 @@ function Juniper({ className }: { className: string }) {
         <>
           <ellipse cx="54" cy="97" rx="34" ry="5" className="fill-ink/15" />
           <path d={JUNIPER.trunk} className={BARK} />
-          <path d={JUNIPER.head} className={`${LEAF} ${WIND}`} />
+          <path d={JUNIPER.head} className={`${LEAF} ${WIND}`} style={wind} />
         </>
       }
     >
       <path d="M22 98 C 40 96, 62 99, 84 97" {...ink} strokeWidth="4" className="text-ink/45" />
       <path d="M28 97 L24 87 M34 97 L33 90 M72 97 L77 88 M78 97 L84 91" {...ink} strokeWidth="4" className="text-moss" />
       <path d={JUNIPER.trunk} {...ink} strokeWidth="5" className="text-ink/70" />
-      <g className={`text-moss ${WIND}`}>
+      <g className={`text-moss ${WIND}`} style={wind}>
         <path d={JUNIPER.head} {...ink} strokeWidth="5" />
         <path d="M30 52 L42 38 M40 60 L58 38 M56 62 L72 44" {...ink} strokeWidth="4" className="opacity-60" />
       </g>
@@ -236,7 +246,8 @@ const COTTONWOOD = {
   head: 'M60 80 C 40 88, 13 77, 18 56 C 4 44, 15 21, 36 26 C 40 8, 70 4, 79 20 C 99 14, 115 34, 104 50 C 116 67, 96 87, 78 77 C 72 83, 66 82, 60 80 Z',
 }
 
-function Cottonwood({ className }: { className: string }) {
+function Cottonwood({ className, gust }: { className: string; gust: number }) {
+  const wind = GUSTS[gust % GUSTS.length]
   return (
     <Drawn
       viewBox="0 0 120 127"
@@ -245,14 +256,14 @@ function Cottonwood({ className }: { className: string }) {
         <>
           <ellipse cx="66" cy="127" rx="44" ry="6" className="fill-ink/15" />
           <path d={COTTONWOOD.trunk} className={BARK} />
-          <path d={COTTONWOOD.head} className={`${LEAF} ${WIND}`} />
+          <path d={COTTONWOOD.head} className={`${LEAF} ${WIND}`} style={wind} />
         </>
       }
     >
       <path d="M24 128 C 48 126, 78 129, 106 127" {...ink} strokeWidth="4" className="text-ink/45" />
       <path d="M30 127 L26 116 M37 127 L36 119 M88 127 L93 117 M96 127 L103 120" {...ink} strokeWidth="4" className="text-moss" />
       <path d="M47 127 C 54 120, 53 98, 56 84 M76 127 C 67 120, 65 100, 67 86 M58 100 L62 116" {...ink} strokeWidth="5" className="text-ink/70" />
-      <g className={`text-moss ${WIND}`}>
+      <g className={`text-moss ${WIND}`} style={wind}>
         <path d={COTTONWOOD.head} {...ink} strokeWidth="5" />
         <path d="M28 58 L46 36 M40 68 L66 34 M60 70 L84 40 M82 66 L96 48" {...ink} strokeWidth="4" className="opacity-60" />
       </g>
@@ -266,7 +277,8 @@ const PONDEROSA = {
   head: 'M40 7 C 30 13, 26 24, 32 30 C 18 34, 15 48, 28 52 C 13 58, 16 75, 32 74 C 40 81, 52 79, 54 72 C 69 70, 69 56, 56 52 C 67 44, 61 32, 50 30 C 56 20, 50 10, 40 7 Z',
 }
 
-function Ponderosa({ className }: { className: string }) {
+function Ponderosa({ className, gust }: { className: string; gust: number }) {
+  const wind = GUSTS[gust % GUSTS.length]
   return (
     <Drawn
       viewBox="0 0 80 147"
@@ -275,14 +287,14 @@ function Ponderosa({ className }: { className: string }) {
         <>
           <ellipse cx="44" cy="147" rx="30" ry="5" className="fill-ink/15" />
           <path d={PONDEROSA.trunk} className={BARK} />
-          <path d={PONDEROSA.head} className={`fill-[#8c9a4a] ${WIND}`} />
+          <path d={PONDEROSA.head} className={`fill-[#8c9a4a] ${WIND}`} style={wind} />
         </>
       }
     >
       <path d="M12 148 C 30 146, 52 149, 72 147" {...ink} strokeWidth="4" className="text-ink/45" />
       <path d="M18 147 L14 136 M24 147 L23 140 M60 147 L64 137 M66 147 L72 141" {...ink} strokeWidth="4" className="text-moss" />
       <path d={`${PONDEROSA.trunk} M41 98 L56 88 M40 112 L27 104`} {...ink} strokeWidth="4.5" className="text-ink/70" />
-      <g className={`text-moss ${WIND}`}>
+      <g className={`text-moss ${WIND}`} style={wind}>
         <path d={PONDEROSA.head} {...ink} strokeWidth="5" />
         <path d="M30 44 L42 30 M28 66 L46 46 M42 70 L56 56" {...ink} strokeWidth="4" className="opacity-60" />
       </g>
@@ -574,13 +586,13 @@ export default function Footer() {
 
         {/* Trees on the level ground either side, and birds over the canyon. */}
         <Planted at={{ left: '4.5%', top: '82%' }} className="hidden sm:block">
-          <Ponderosa className="w-9" />
+          <Ponderosa gust={0} className="w-9" />
         </Planted>
         <Planted at={{ left: '8.6%', top: '81.5%' }} className="hidden sm:block">
-          <Juniper className="w-11" />
+          <Juniper gust={1} className="w-11" />
         </Planted>
         <Planted at={{ left: '86%', top: '65.7%' }} className="hidden md:block">
-          <Juniper className="w-12" />
+          <Juniper gust={2} className="w-12" />
         </Planted>
         <Birds className="absolute -top-[52%] left-[39%] hidden w-24 text-ink/55 sm:block" />
 
@@ -641,13 +653,13 @@ export default function Footer() {
         <River />
         {/* Cottonwoods on the banks, each a little back from the water, and a juniper further down. */}
         <Planted at={{ left: '71.5%', top: 166 }}>
-          <Cottonwood className="w-16" />
+          <Cottonwood gust={3} className="w-16" />
         </Planted>
         <Planted at={{ left: '57.5%', top: 142 }}>
-          <Cottonwood className="w-20" />
+          <Cottonwood gust={4} className="w-20" />
         </Planted>
         <Planted at={{ left: '69%', top: 254 }}>
-          <Juniper className="w-10" />
+          <Juniper gust={5} className="w-10" />
         </Planted>
         <Camp className="absolute top-[100px] right-[4%] w-56 xl:w-64" />
       </div>

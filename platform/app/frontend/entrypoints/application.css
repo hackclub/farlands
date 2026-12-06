@@ -188,6 +188,24 @@ body {
   }
 }
 
+/* Footer: a tree's head in the wind. It leans over, comes part of the way back, and leans again,
+   never the same way twice running. Each tree sets how far (--lean) and how long (--gust). */
+@keyframes wind {
+  0%,
+  100% {
+    transform: rotate(calc(var(--lean) * -1));
+  }
+  28% {
+    transform: rotate(calc(var(--lean) * 0.7));
+  }
+  52% {
+    transform: rotate(calc(var(--lean) * -0.2));
+  }
+  76% {
+    transform: rotate(var(--lean));
+  }
+}
+
 /* Water is the one thing that moves smoothly: each line of current slides one dash-and-gap along. */
 @keyframes flow {
   to {
@@ -224,9 +242,9 @@ body {
     animation: drift 6.5s steps(6) infinite;
   }
 
-  .sway-slow {
+  .wind {
     transform-origin: 50% 100%;
-    animation: sway 7s steps(6) infinite;
+    animation: wind var(--gust, 7s) steps(3) infinite;
   }
 
   .drift {
