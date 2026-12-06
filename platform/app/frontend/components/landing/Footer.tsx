@@ -106,7 +106,7 @@ const LEDGE = 'bottom-[36%] sm:bottom-[33%]'
 // and a big one may be cracked. They are rolled from a fixed seed, so the same stones lie in the same places on every visit.
 type Spot = [x: number, y: number, width: number]
 
-function scatter(seed: number, spots: Spot[]) {
+function scatter(seed: number, spots: Spot[], keepOut?: (x: number, y: number) => boolean) {
   let state = seed
   const random = () => {
     state = (state + 0x6d2b79f5) | 0
@@ -133,6 +133,19 @@ function scatter(seed: number, spots: Spot[]) {
       points.push([x + w / 2 + (Math.cos(angle) * w * reach) / 2 + (lean * rise) / h, y - rise])
     }
     points.push([x + w, y + between(-0.5, 0.5)])
+    // A stone that would land in the water is moved up or down the bank, by as little as it takes, until it is clear.
+    // Its corners and the middle of each face are tried, so a bank can't slip between two corners.
+    if (keepOut) {
+      const edges = points.map(([px, py], i) => {
+        const [nx, ny] = points[(i + 1) % points.length]
+        return [(px + nx) / 2, (py + ny) / 2]
+      })
+      const wet = (dy: number) => [...points, ...edges].some(([px, py]) => keepOut(px, py + dy))
+      const dy = [0, 3, -3, 6, -6, 9, -9, 12, -12, 15, -15, 18, -18, 22, -22, 26, -26, 30, -30].find((step) => !wet(step))
+      if (dy === undefined) return w
+      for (const point of points) point[1] += dy
+      y += dy
+    }
     // Straight faces from corner to corner: broken rock, sharp where it broke.
     outlines.push(`M${points.map(([px, py]) => `${round(px)} ${round(py)}`).join(' L ')} Z`)
     if (w > 13 && random() < 0.6) {
@@ -170,10 +183,50 @@ const STRANDS = [
   'M594 87.2 C 600.9 90.6, 625.1 97.5, 635.6 107.7 C 646.1 117.9, 648 136, 657 148.4 C 665.9 160.8, 671.6 173, 689.2 182.3 C 706.8 191.7, 736.8 197.7, 762.8 204.5 C 788.8 211.3, 818.6 215.4, 845.2 223 C 871.8 230.5, 896.8 242.4, 922.6 249.9 C 948.4 257.4, 987.1 264.9, 1000 267.9',
   'M614.6 125 C 617.5 132, 623.7 153.9, 632.1 167.3 C 640.5 180.7, 645.8 194.7, 664.9 205.5 C 684 216.4, 718.4 224.8, 746.6 232.6 C 774.9 240.3, 806 244, 834.4 252.1 C 862.8 260.2, 889.6 273.4, 917.2 281.2 C 944.8 289.1, 986.2 296.2, 1000 299.2',
 ]
+// The water as a ring of points, walked along each curve of its outline, so a stone can be tested against it.
+const SHORE = (() => {
+  const numbers = WATER.match(/-?[\d.]+/g)!.map(Number)
+  const commands = WATER.match(/[MCLZ]/g)!
+  const ring: number[][] = []
+  let at = 0
+  for (const command of commands) {
+    if (command === 'M' || command === 'L') {
+      ring.push(numbers.slice(at, at + 2))
+      at += 2
+    } else if (command === 'C') {
+      const [x0, y0] = ring[ring.length - 1]
+      const [x1, y1, x2, y2, x3, y3] = numbers.slice(at, at + 6)
+      at += 6
+      for (let t = 0.125; t <= 1; t += 0.125) {
+        const u = 1 - t
+        ring.push([
+          u * u * u * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3,
+          u * u * u * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3,
+        ])
+      }
+    }
+  }
+  return ring
+})()
+
+function inWater(x: number, y: number) {
+  let inside = false
+  for (let i = 0, j = SHORE.length - 1; i < SHORE.length; j = i++) {
+    const [xi, yi] = SHORE[i]
+    const [xj, yj] = SHORE[j]
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside
+  }
+  return inside
+}
+
+// Kept clear of the banks as well as the water: the bank line is drawn twice, the second copy a little down and right.
+const nearWater = (x: number, y: number) =>
+  [[0, 0], [-8, 0], [8, 0], [0, -7], [0, 7], [-6, -5], [6, 5], [-6, 5], [6, -5]].some(([dx, dy]) => inWater(x + dx, y + dy))
+
 const STONES = scatter(7, [
   [596, 135.5, 14], [668, 228.6, 9], [683, 237.8, 16], [790, 263.7, 12], [905, 302.8, 17],
-  [922, 306.4, 8], [742, 179.7, 13], [880, 213.9, 10], [960, 240.2, 15], [636, 162, 7], [842, 244, 8],
-])
+  [922, 306.4, 8], [742, 179.7, 13], [880, 213.9, 10], [960, 240.2, 15],
+], nearWater)
 const GRASS =
   'M560 117.1 L560.3 107.5 M565.4 115.6 L566.2 103.9 M636 204.4 L633.3 190.1 M639.8 206 L637.5 193.9 M720 248.1 L718.1 237.8 M724.6 247.5 L725.3 235 M730.1 247 L729.9 232 M846 280.5 L844.5 267.4 M851.3 281.8 L852.6 269.4 M872 288.4 L871.1 273.1 M877.4 289.5 L874.9 275.7 M882.3 288.6 L881.3 277.2 M950 316.5 L952.7 303.7 M953.6 317.5 L954.8 302.5 M700 166.2 L702.3 153.5 M704.2 164 L704.9 152.4 M708.1 166.1 L709.6 153.1 M806 195.6 L806.3 179.4 M811.2 194.2 L809.9 182.7 M826 196.4 L824.1 186.6 M830.5 195.7 L831 186.3 M930 233.2 L928.9 222.2 M935.4 232 L936.3 217.9 M940.5 232.3 L943.2 218.3'
 
