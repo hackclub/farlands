@@ -101,7 +101,7 @@ const FAR_RIM =
   'M0 176 L 30 172 L 36 146 L 96 142 L 104 166 L 146 170 M358 18 L 392 14 L 398 -24 L 440 -28 L 446 10 L 476 14 M600 127 L 640 124 L 648 100 L 740 96 L 748 118 L 830 114 L 838 138 L 930 136 L 940 160 L 1000 166'
 const LEDGE = 'bottom-[36%] sm:bottom-[33%]'
 
-// Stones are lumps, not domes. Each is a ring of bumps round its top, sitting a little unevenly where it meets the
+// Stones are broken rock, not domes. Each is a few straight faces meeting at sharp corners, sitting a little unevenly where it meets the
 // ground, and no two are the same size, squatness or lean. Some have a smaller stone or two fallen against them,
 // and a big one may be cracked. They are rolled from a fixed seed, so the same stones lie in the same places on every visit.
 type Spot = [x: number, y: number, width: number]
@@ -123,24 +123,18 @@ function scatter(seed: number, spots: Spot[]) {
     const w = width * between(0.75, 1.45)
     const h = w * between(0.45, 0.85)
     const lean = between(-0.25, 0.25) * w
-    const bumps = 4 + Math.floor(random() * 3)
+    const corners = 3 + Math.floor(random() * 3)
     const points = [[x, y + between(-0.5, 0.5)]]
-    for (let i = 1; i < bumps; i++) {
-      const angle = Math.PI * (1 - i / bumps)
-      const reach = between(0.8, 1.12)
+    for (let i = 1; i < corners; i++) {
+      // Corners are spread unevenly round the top, so the faces come out long and short.
+      const angle = Math.PI * (1 - (i + between(-0.35, 0.35)) / corners)
+      const reach = between(0.7, 1.2)
       const rise = Math.sin(angle) * h * reach
       points.push([x + w / 2 + (Math.cos(angle) * w * reach) / 2 + (lean * rise) / h, y - rise])
     }
     points.push([x + w, y + between(-0.5, 0.5)])
-    // Smoothed through the midpoints, so the corners round off like worn rock but the lumps stay.
-    let d = `M${round(points[0][0])} ${round(points[0][1])}`
-    for (let i = 1; i < points.length - 1; i++) {
-      const [px, py] = points[i]
-      const [nx, ny] = points[i + 1]
-      const end = i === points.length - 2 ? [nx, ny] : [(px + nx) / 2, (py + ny) / 2]
-      d += ` Q ${round(px)} ${round(py)}, ${round(end[0])} ${round(end[1])}`
-    }
-    outlines.push(`${d} Z`)
+    // Straight faces from corner to corner: broken rock, sharp where it broke.
+    outlines.push(`M${points.map(([px, py]) => `${round(px)} ${round(py)}`).join(' L ')} Z`)
     if (w > 13 && random() < 0.6) {
       const cx = x + w * between(0.35, 0.65)
       cracks.push(`M${round(cx)} ${round(y - h * 0.8)} L ${round(cx + between(-2, 2))} ${round(y - h * 0.45)} L ${round(cx + between(-3, 3))} ${round(y - h * 0.2)}`)
@@ -225,7 +219,7 @@ function River() {
         <path d={STRANDS[1]} {...stroke} strokeWidth="3" strokeDasharray="70 110" transform="translate(0 5)" opacity="0.45" />
         <path d={STRANDS[2]} {...stroke} strokeWidth="3" strokeDasharray="50 130" strokeDashoffset="-60" transform="translate(0 -4)" opacity="0.45" />
         {/* Stones and grass, scattered along both banks. */}
-        <path d={STONES.outlines} {...stroke} fill={undefined} strokeWidth="3" className="fill-paper-deep text-ink/65" />
+        <path d={STONES.outlines} {...stroke} fill={undefined} strokeLinejoin="miter" strokeWidth="3" className="fill-paper-deep text-ink/65" />
         <path d={STONES.cracks} {...stroke} strokeWidth="2" className="text-ink/45" />
         <path d={GRASS} {...stroke} strokeWidth="3" className="text-moss" />
       </svg>
@@ -590,7 +584,7 @@ function Towers() {
         {/* Scrub on the skirts, and a few trees on top of the temple. */}
         <path d="M196 186 q 5 -10 10 0 M236 206 q 5 -10 10 0 M280 180 q 5 -10 10 0 M322 204 q 5 -10 10 0 M384 174 q 4 -8 8 0 M458 162 q 4 -8 8 0 M522 168 q 5 -10 10 0 M586 170 q 5 -10 10 0 M226 -107 q 4 -9 8 0 M242 -105 q 4 -9 8 0 M328 -38 q 4 -8 8 0" {...stroke} strokeWidth="4" className="text-moss" />
         {/* Stones that have come down, thickest at the bottom of the slope and thinning out across the ground. */}
-        <path d={SCREE.outlines} {...stroke} fill={undefined} strokeWidth="3" className="fill-paper-deep text-ink/55" />
+        <path d={SCREE.outlines} {...stroke} fill={undefined} strokeLinejoin="miter" strokeWidth="3" className="fill-paper-deep text-ink/55" />
         <path d={SCREE.cracks} {...stroke} strokeWidth="2" className="text-ink/40" />
       </g>
     </>
