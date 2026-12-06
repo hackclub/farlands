@@ -483,7 +483,7 @@ function Towers() {
       <Crag id="temple" crag={TEMPLE} foot="L 425 300 L 108 300 Z" />
       <Crag id="peak" crag={PEAK} foot="L 660 300 L 425 300 Z" />
 
-      <g className="crayon">
+      <g className="crayon-calm">
         <path d={`${TEMPLE.cliff} ${PEAK.cliff}`} {...stroke} strokeWidth="5" className="text-ink/70" />
         {/* A few cracks, running down the faces from the rims. */}
         <path

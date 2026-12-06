@@ -48,6 +48,10 @@ body {
   filter: url(#crayon);
 }
 
+.crayon-calm {
+  filter: url(#crayon-calm);
+}
+
 .pencil {
   filter: url(#pencil);
 }
