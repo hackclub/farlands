@@ -48,7 +48,7 @@ export default function SignupCard() {
 
           <button
             type="submit"
-            className="rotate-2 bg-ember px-4 pt-1.5 pb-1 marker font-block text-2xl font-black tracking-wide text-white uppercase shadow-[1px_1px_0_var(--color-flag),2px_2px_0_var(--color-flag),3px_3px_0_var(--color-flag),4px_4px_0_var(--color-flag),5px_5px_0_var(--color-flag)] transition-transform hover:-rotate-1 active:translate-1 active:shadow-none"
+            className="rotate-2 cursor-pointer bg-ember px-4 pt-1.5 pb-1 marker font-block text-2xl font-black tracking-wide text-white uppercase shadow-[1px_1px_0_var(--color-flag),2px_2px_0_var(--color-flag),3px_3px_0_var(--color-flag),4px_4px_0_var(--color-flag),5px_5px_0_var(--color-flag)] transition-transform hover:-rotate-1 active:translate-1 active:shadow-none"
           >
             Sign up
           </button>
