@@ -106,7 +106,7 @@ const LEDGE = 'bottom-[36%] sm:bottom-[33%]'
 // and a big one may be cracked. They are rolled from a fixed seed, so the same stones lie in the same places on every visit.
 type Spot = [x: number, y: number, width: number]
 
-function scatter(seed: number, spots: Spot[], keepOut?: (x: number, y: number) => boolean) {
+function seeded(seed: number) {
   let state = seed
   const random = () => {
     state = (state + 0x6d2b79f5) | 0
@@ -114,7 +114,11 @@ function scatter(seed: number, spots: Spot[], keepOut?: (x: number, y: number) =
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296
   }
-  const between = (low: number, high: number) => low + random() * (high - low)
+  return { random, between: (low: number, high: number) => low + random() * (high - low) }
+}
+
+function scatter(seed: number, spots: Spot[], keepOut?: (x: number, y: number) => boolean) {
+  const { random, between } = seeded(seed)
   const round = (n: number) => Math.round(n * 10) / 10
 
   const outlines: string[] = []
@@ -223,10 +227,31 @@ function inWater(x: number, y: number) {
 const nearWater = (x: number, y: number) =>
   [[0, 0], [-8, 0], [8, 0], [0, -7], [0, 7], [-6, -5], [6, 5], [-6, 5], [6, -5]].some(([dx, dy]) => inWater(x + dx, y + dy))
 
-const STONES = scatter(7, [
-  [596, 135.5, 14], [668, 228.6, 9], [683, 237.8, 16], [790, 263.7, 12], [905, 302.8, 17],
-  [922, 306.4, 8], [742, 179.7, 13], [880, 213.9, 10], [960, 240.2, 15],
-], nearWater)
+// Where the river's stones lie is rolled too, so the two banks don't match. Most lie near the water, on either
+// side and at no set distance from it; a few have wandered further out. None lands on another stone, a tree or the camp.
+// The box is stretched across the page, so one unit across is about one and a half down.
+const PLANTED = [
+  [715, 166, 46], [575, 142, 54], [690, 254, 30], // trees: foot, and half the width of the crown
+  [868, 205, 95], // the camp: tents and fire
+]
+function strew(seed: number, count: number) {
+  const { random, between } = seeded(seed)
+  const spots: Spot[] = []
+  for (let tries = 0; spots.length < count && tries < 2000; tries++) {
+    const x = between(455, 985)
+    const y = between(25, 332)
+    const reach = random() < 0.75 ? between(8, 30) : between(30, 70)
+    const byWater = [-reach, reach].some((dy) => inWater(x, y + dy))
+    const clear =
+      !inWater(x, y) &&
+      PLANTED.every(([px, py, half]) => Math.abs(x + 8 - px) > half || y < py - 60 || y > py + 12) &&
+      spots.every(([sx, sy]) => Math.hypot((x - sx) * 1.5, y - sy) > 46)
+    if (byWater && clear) spots.push([x, y, between(8, 17)])
+  }
+  return spots
+}
+
+const STONES = scatter(7, strew(23, 12), nearWater)
 const GRASS =
   'M560 117.1 L560.3 107.5 M565.4 115.6 L566.2 103.9 M636 204.4 L633.3 190.1 M639.8 206 L637.5 193.9 M720 248.1 L718.1 237.8 M724.6 247.5 L725.3 235 M730.1 247 L729.9 232 M846 280.5 L844.5 267.4 M851.3 281.8 L852.6 269.4 M872 288.4 L871.1 273.1 M877.4 289.5 L874.9 275.7 M882.3 288.6 L881.3 277.2 M950 316.5 L952.7 303.7 M953.6 317.5 L954.8 302.5 M700 166.2 L702.3 153.5 M704.2 164 L704.9 152.4 M708.1 166.1 L709.6 153.1 M806 195.6 L806.3 179.4 M811.2 194.2 L809.9 182.7 M826 196.4 L824.1 186.6 M830.5 195.7 L831 186.3 M930 233.2 L928.9 222.2 M935.4 232 L936.3 217.9 M940.5 232.3 L943.2 218.3'
 
