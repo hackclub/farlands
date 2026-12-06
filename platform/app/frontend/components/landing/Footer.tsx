@@ -54,35 +54,42 @@ const NARROW = 'M0 262 L 20 256 L 26 229 L 58 226 L 66 198 C 70 191, 78 190, 86 
 
 // On the ground stand two sandstone towers with the canyon between them, far taller than the box they
 // are drawn in: a temple, stepped and sheer, and a peak with a long shoulder. Both are red below and pale above.
-// Each is its whole outline, the red wall, the blush where red turns pale, the pale rock, and the face in shade.
-// A cliff does not meet the ground at a corner. It stands on a skirt of softer rock and fallen stone, steep under
-// the wall and flattening as it runs out, so the wide towers' outlines end level with the ground. `cliff` is the
-// part of the outline that is wall and `skirt` the part that is slope, which is drawn more lightly.
-type Rock = { outline: string; cliff?: string; skirt?: string; wall: string; blush: string; pale: string; cap?: string; shade?: string }
-const TEMPLE_CLIFF =
-  'M146 186 L 149 150 L 152 104 L 166 100 L 168 70 L 171 40 L 190 36 L 193 -10 L 196 -60 L 236 -64 L 239 -90 L 244 -99 L 298 -102 L 304 -94 L 307 -66 L 350 -63 L 353 -12 L 356 36 L 376 41 L 381 100 L 386 150'
-const PEAK_CLIFF =
-  'M454 140 L 457 96 L 461 52 L 476 48 L 479 6 L 484 -36 L 494 -62 L 505 -74 L 520 -77 L 529 -66 L 533 -42 L 549 -38 L 553 -6 L 556 22 L 574 26 L 578 60 L 581 96 L 596 100 L 599 150'
-const TEMPLE: Rock = {
-  outline: `M108 243 C 128 238, 141 218, ${TEMPLE_CLIFF.slice(1)} C 390 168, 404 180, 425 182`,
-  cliff: TEMPLE_CLIFF,
-  skirt: 'M108 243 C 128 238, 141 218, 146 186 M386 150 C 390 168, 404 180, 425 182',
-  wall:
-    'M146 186 L 149 150 L 152 104 L 166 100 L 168 70 L 171 40 L 190 36 L 356 36 L 376 41 L 381 100 L 386 150 C 370 160, 350 152, 330 162 C 310 170, 290 158, 270 166 C 250 174, 230 162, 210 170 C 190 178, 165 180, 146 186 Z',
-  blush: 'M190 36 L 192 4 C 220 8, 250 0, 280 5 C 310 9, 335 2, 354 4 L 356 36 Z',
-  pale: 'M192 4 L 193 -10 L 196 -60 L 236 -64 L 307 -66 L 350 -63 L 353 -12 L 354 4 C 335 2, 310 9, 280 5 C 250 0, 220 8, 192 4 Z',
-  cap: 'M236 -64 L 239 -90 L 244 -99 L 298 -102 L 304 -94 L 307 -66 Z',
-  shade: 'M322 -65 L 350 -63 L 353 -12 L 356 36 L 376 41 L 381 100 L 386 150 L 354 154 L 348 100 L 342 40 L 330 36 L 326 -10 Z',
+// They are rock, so nothing about them is straight: the edge jogs in and out all the way up, the colour
+// changes unevenly, and the faces are broken into buttresses with clefts between them.
+// A cliff does not meet the ground at a corner either. It stands on a skirt of softer rock and fallen stone,
+// steep under the wall and flattening as it runs out, so each outline ends level with the ground.
+type Crag = {
+  cliff: string // the wall's edge, from its foot on the left, over the top, to its foot on the right
+  under: string // closes the wall along the bottom, below where it has faded away
+  skirt: [string, string] // the slope's edge on each side, from the ground to the wall and from the wall to the ground
+  shade: string // the face turned away from the light
+  clefts: string // recesses between buttresses, darker
+  lit: string // faces that catch the light
+  stains: string // red run down over the pale rock, and red standing up into it
 }
-const PEAK: Rock = {
-  outline: `M425 182 C 444 180, 452 164, ${PEAK_CLIFF.slice(1)} C 603 180, 624 196, 660 199`,
-  cliff: PEAK_CLIFF,
-  skirt: 'M425 182 C 444 180, 452 164, 454 140 M599 150 C 603 180, 624 196, 660 199',
-  wall:
-    'M454 140 L 457 96 L 461 52 L 476 48 L 479 6 L 480 -4 L 553 -6 L 556 22 L 574 26 L 578 60 L 581 96 L 596 100 L 599 150 C 582 158, 566 148, 550 156 C 534 164, 518 150, 502 156 C 486 162, 468 148, 454 140 Z',
-  blush: 'M480 -4 L 483 -30 C 498 -26, 516 -36, 533 -34 L 549 -38 L 553 -6 Z',
-  pale: 'M483 -30 L 484 -36 L 494 -62 L 505 -74 L 520 -77 L 529 -66 L 533 -42 L 533 -34 C 516 -36, 498 -26, 483 -30 Z',
-  shade: 'M520 -77 L 529 -66 L 533 -42 L 549 -38 L 553 -6 L 556 22 L 574 26 L 578 60 L 581 96 L 596 100 L 599 150 L 568 154 L 560 98 L 552 28 L 540 22 L 532 -34 L 522 -40 Z',
+const TEMPLE: Crag = {
+  cliff:
+    'M146 186 L 147 168 L 151 160 L 149 142 L 153 124 L 151 108 L 158 100 L 166 102 L 167 84 L 171 76 L 169 58 L 173 42 L 181 38 L 190 40 L 189 22 L 193 12 L 191 -8 L 195 -22 L 194 -44 L 198 -58 L 206 -64 L 214 -60 L 224 -66 L 234 -63 L 236 -76 L 240 -84 L 239 -94 L 246 -100 L 256 -97 L 266 -104 L 280 -100 L 290 -105 L 299 -99 L 302 -88 L 306 -80 L 305 -68 L 316 -64 L 326 -69 L 338 -62 L 349 -64 L 352 -48 L 350 -30 L 354 -14 L 353 6 L 357 22 L 356 34 L 366 38 L 377 42 L 376 60 L 380 74 L 379 96 L 383 112 L 382 132 L 386 150',
+  under: 'L 386 162 L 146 198 Z',
+  skirt: ['M108 243 C 128 238, 141 218, 146 186', 'M386 150 C 390 168, 404 180, 425 182'],
+  shade:
+    'M326 -69 L 338 -62 L 349 -64 L 352 -48 L 350 -30 L 354 -14 L 353 6 L 357 22 L 356 34 L 366 38 L 377 42 L 376 60 L 380 74 L 379 96 L 383 112 L 382 132 L 386 150 L 386 162 L 352 166 L 350 120 L 344 80 L 346 44 L 334 36 L 330 0 L 332 -30 Z',
+  clefts:
+    'M196 44 L 206 46 L 210 110 L 204 168 L 194 170 L 198 100 Z M258 44 L 268 42 L 272 96 L 266 160 L 256 164 L 260 100 Z M306 40 L 314 42 L 318 120 L 312 158 L 304 158 L 308 96 Z M228 -60 L 236 -58 L 238 -10 L 232 30 L 226 30 L 230 -12 Z M270 -62 L 278 -60 L 280 -14 L 274 28 L 268 28 L 272 -16 Z',
+  lit: 'M153 124 L 166 104 L 168 150 L 160 180 L 150 184 Z M176 46 L 192 44 L 190 120 L 180 168 L 172 120 Z M212 46 L 226 44 L 228 110 L 220 150 L 212 110 Z',
+  stains:
+    'M240 -64 L 247 -64 L 245 -30 L 242 -12 Z M286 -66 L 296 -66 L 293 -40 L 290 -20 Z M214 -60 L 220 -62 L 218 -36 Z M330 -66 L 337 -63 L 335 -34 Z M200 40 L 204 8 L 212 2 L 218 14 L 222 40 Z M262 40 L 268 4 L 276 -4 L 284 10 L 288 40 Z M320 38 L 326 6 L 334 12 L 338 38 Z',
+}
+const PEAK: Crag = {
+  cliff:
+    'M454 140 L 455 124 L 459 114 L 457 96 L 461 82 L 460 62 L 463 52 L 470 47 L 477 50 L 478 34 L 482 24 L 480 6 L 484 -8 L 483 -24 L 487 -38 L 492 -52 L 491 -60 L 498 -68 L 506 -72 L 512 -79 L 521 -76 L 527 -68 L 531 -58 L 530 -46 L 536 -40 L 548 -39 L 550 -26 L 554 -16 L 553 2 L 557 12 L 556 24 L 566 24 L 575 28 L 576 44 L 580 58 L 579 78 L 582 94 L 590 96 L 597 101 L 596 118 L 600 132 L 599 150',
+  under: 'L 599 162 L 454 154 Z',
+  skirt: ['M425 182 C 444 180, 452 164, 454 140', 'M599 150 C 603 180, 624 196, 660 199'],
+  shade:
+    'M527 -68 L 531 -58 L 530 -46 L 536 -40 L 548 -39 L 550 -26 L 554 -16 L 553 2 L 557 12 L 556 24 L 566 24 L 575 28 L 576 44 L 580 58 L 579 78 L 582 94 L 590 96 L 597 101 L 596 118 L 600 132 L 599 150 L 599 162 L 566 160 L 562 100 L 556 40 L 544 30 L 540 -10 L 534 -36 L 526 -44 Z',
+  clefts: 'M494 -30 L 502 -28 L 506 40 L 500 120 L 492 148 L 496 60 Z M522 0 L 530 4 L 534 70 L 528 146 L 520 150 L 524 70 Z',
+  lit: 'M461 82 L 472 52 L 476 120 L 468 146 L 458 144 Z M482 24 L 492 6 L 494 60 L 486 110 L 480 70 Z',
+  stains: 'M500 -30 L 504 -52 L 510 -58 L 514 -44 L 516 -26 Z M486 -8 L 490 -30 L 496 -20 L 496 -4 Z M532 -30 L 538 -38 L 544 -20 L 544 -4 Z',
 }
 // Further off, paler: a wall on the left, a tower seen up the canyon, and a long mesa running away to the right.
 const FAR =
@@ -366,33 +373,53 @@ function Skyline({
   )
 }
 
-// One tower, coloured in solid. `foot` closes its outline along the bottom, `slope` names the colouring of its
-// skirt, and `fade` names a mask that thins the wall out towards its foot so it melts into the skirt under it.
-function Tower({ rock, foot, slope, fade }: { rock: Rock; foot: string; slope?: string; fade?: string }) {
-  const mask = fade && `url(#${fade})`
+// One of the narrow page's towers, coloured in solid. `foot` closes its outline along the bottom.
+function Tower({ rock, foot }: { rock: Rock; foot: string }) {
   return (
     <>
-      <path d={`${rock.outline} ${foot}`} className={slope ? undefined : 'fill-scree'} fill={slope && `url(#${slope})`} />
-      <path d={rock.wall} className="fill-redrock" mask={mask} />
+      <path d={`${rock.outline} ${foot}`} className="fill-scree" />
+      <path d={rock.wall} className="fill-redrock" />
       <path d={rock.blush} className="fill-blush" />
       <path d={rock.pale} className="fill-whiterock" />
-      {rock.cap && <path d={rock.cap} className="fill-redrock" />}
-      {rock.shade && <path d={rock.shade} className="fill-redrock-deep/30" mask={mask} />}
+      {rock.shade && <path d={rock.shade} className="fill-redrock-deep/30" />}
     </>
   )
 }
 
-// A wall's foot: solid, then gone, across the line the foot of that wall runs on.
-function Fade({ id, from, to }: { id: string; from: [number, number]; to: [number, number] }) {
+// A run of colour between two points, in the drawing's own measure.
+function Run({ id, from, to, children }: { id: string; from: [number, number]; to: [number, number]; children: ReactNode }) {
+  return (
+    <linearGradient id={id} gradientUnits="userSpaceOnUse" x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]}>
+      {children}
+    </linearGradient>
+  )
+}
+
+// One of the wide page's towers, coloured in. `id` names what it is coloured with:
+// `-rock` is the wall's colour from its top down, `-skirt` goes from the wall's red to the ground's own colour, reaching
+// it along the line the ground runs on under that tower, and `-foot` thins the wall out across the line its foot runs on.
+// So the red runs down the wall, through the skirt and into the ground in one piece, with no edge anywhere.
+function Crag({ id, crag, foot }: { id: string; crag: Crag; foot: string }) {
+  const mask = `url(#${id}-foot)`
+  const wall = `${crag.cliff} ${crag.under}`
   return (
     <>
-      <linearGradient id={`${id}-run`} gradientUnits="userSpaceOnUse" x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]}>
-        <stop offset="0" stopColor="white" />
-        <stop offset="1" stopColor="black" />
-      </linearGradient>
-      <mask id={id} maskUnits="userSpaceOnUse" x="0" y="-150" width="1000" height="450">
-        <rect x="0" y="-150" width="1000" height="450" fill={`url(#${id}-run)`} />
+      <mask id={`${id}-foot`} maskUnits="userSpaceOnUse" x="0" y="-150" width="1000" height="450">
+        <rect x="0" y="-150" width="1000" height="450" fill={`url(#${id}-fade)`} />
       </mask>
+      <clipPath id={`${id}-wall`}>
+        <path d={wall} />
+      </clipPath>
+      <path d={`${crag.skirt[0]} ${crag.cliff.replace('M', 'L')} ${crag.skirt[1].replace('M', 'L')} ${foot}`} fill={`url(#${id}-skirt)`} />
+      <g mask={mask}>
+        <path d={wall} fill={`url(#${id}-rock)`} />
+        <g clipPath={`url(#${id}-wall)`}>
+          <path d={crag.stains} className="fill-redrock/55" />
+          <path d={crag.lit} className="fill-whiterock/25" />
+          <path d={crag.clefts} className="fill-redrock-deep/30" />
+          <path d={crag.shade} className="fill-redrock-deep/30" />
+        </g>
+      </g>
     </>
   )
 }
@@ -402,6 +429,12 @@ const SKIRT = (
     <stop offset="0.25" stopColor="var(--color-redrock)" />
     <stop offset="0.65" stopColor="var(--color-scree)" />
     <stop offset="1" stopColor="var(--color-slope)" />
+  </>
+)
+const FADE = (
+  <>
+    <stop offset="0" stopColor="white" />
+    <stop offset="1" stopColor="black" />
   </>
 )
 
@@ -417,46 +450,58 @@ function FarCliffs() {
   )
 }
 
-// The towers, coloured in solid and then drawn over: the bands the rock is laid down in, the dark streaks
-// that run down from each rim, and what is on the skirts.
+// The towers, coloured in and then drawn over.
 function Towers() {
   return (
     <>
-      {/* Each skirt goes from the wall's own red, under the wall, to the ground's own colour, which it reaches along the line
-          the ground runs on under that tower. So the slope has no edge where it ends, at any point along it. */}
-      <linearGradient id="temple-skirt" gradientUnits="userSpaceOnUse" x1="254" y1="151" x2="266" y2="212">
+      {/* The temple is pale under a red cap, the peak pale to its top. Each turns red further down. */}
+      <Run id="temple-rock" from={[0, -104]} to={[0, 60]}>
+        <stop offset="0.2" stopColor="var(--color-redrock)" />
+        <stop offset="0.27" stopColor="var(--color-whiterock)" />
+        <stop offset="0.5" stopColor="var(--color-whiterock)" />
+        <stop offset="0.72" stopColor="var(--color-blush)" />
+        <stop offset="0.95" stopColor="var(--color-redrock)" />
+      </Run>
+      <Run id="peak-rock" from={[0, -80]} to={[0, 30]}>
+        <stop offset="0.3" stopColor="var(--color-whiterock)" />
+        <stop offset="0.6" stopColor="var(--color-blush)" />
+        <stop offset="1" stopColor="var(--color-redrock)" />
+      </Run>
+      <Run id="temple-skirt" from={[254, 151]} to={[266, 212]}>
         {SKIRT}
-      </linearGradient>
-      <linearGradient id="peak-skirt" gradientUnits="userSpaceOnUse" x1="546" y1="139" x2="542" y2="190.5">
+      </Run>
+      <Run id="peak-skirt" from={[546, 139]} to={[542, 190.5]}>
         {SKIRT}
-      </linearGradient>
-      <Fade id="temple-foot" from={[260, 128]} to={[267, 176]} />
-      <Fade id="peak-foot" from={[529, 108]} to={[525, 157]} />
-      <Tower rock={TEMPLE} foot="L 425 300 L 108 300 Z" slope="temple-skirt" fade="temple-foot" />
-      <Tower rock={PEAK} foot="L 660 300 L 425 300 Z" slope="peak-skirt" fade="peak-foot" />
+      </Run>
+      <Run id="temple-fade" from={[260, 128]} to={[267, 176]}>
+        {FADE}
+      </Run>
+      <Run id="peak-fade" from={[529, 108]} to={[525, 157]}>
+        {FADE}
+      </Run>
+      <Crag id="temple" crag={TEMPLE} foot="L 425 300 L 108 300 Z" />
+      <Crag id="peak" crag={PEAK} foot="L 660 300 L 425 300 Z" />
 
       <g className="crayon">
-        <g className="text-ink/70">
-          <path d={TEMPLE_CLIFF} {...stroke} strokeWidth="5" />
-          <path d={PEAK_CLIFF} {...stroke} strokeWidth="5" />
-          {/* Ledges, where one step of the rock ends and the next begins. */}
-          <path d="M152 104 L 166 100 M190 36 L 356 36 M236 -64 L 307 -66 M476 48 L 500 46 M556 22 L 540 24 M581 96 L 566 98 M533 -42 L 520 -40" {...stroke} strokeWidth="4" />
-        </g>
-        {/* The bands the rock is laid down in. */}
-        <g className="text-redrock-deep">
-          <path d="M176 62 L 240 59 M262 60 L 340 56 M172 88 L 216 86 M246 84 L 372 80 M158 122 L 290 116 M318 114 L 378 112 M156 150 L 250 144 M280 142 L 380 138 M486 14 L 546 12 M466 70 L 520 67 M540 66 L 572 68 M462 100 L 560 96 M462 126 L 520 123 M544 122 L 594 124" {...stroke} strokeWidth="3.5" />
-          <path d="M246 -78 L 296 -81 M243 -88 L 272 -90" {...stroke} strokeWidth="3" />
-        </g>
-        <g className="text-ink/25">
-          <path d="M200 -40 L 252 -43 M272 -42 L 346 -44 M198 -16 L 300 -20 M322 -20 L 350 -19 M492 -50 L 526 -52" {...stroke} strokeWidth="3" />
-        </g>
-        {/* Streaks down the faces from each rim. */}
-        <g className="text-ink/40">
-          <path d="M208 -58 L 206 -24 M228 -60 L 229 -14 M262 -62 L 260 -30 M288 -62 L 290 -18 M330 -60 L 331 -28 M200 40 L 198 76 M236 38 L 238 90 M282 38 L 280 72 M316 38 L 318 96 M366 44 L 368 84 M158 108 L 157 140 M470 54 L 468 92 M500 0 L 502 44 M528 -2 L 530 50 M566 30 L 568 70 M588 104 L 590 134 M506 -68 L 504 -40 M518 -72 L 519 -46" {...stroke} strokeWidth="3" />
-        </g>
+        <path d={`${TEMPLE.cliff} ${PEAK.cliff}`} {...stroke} strokeWidth="5" className="text-ink/70" />
+        {/* Cracks, running down the faces from each rim, never straight. */}
+        <path
+          d="M210 -62 L 208 -44 L 212 -30 L 209 -12 L 213 6 M252 -64 L 255 -46 L 251 -28 L 254 -8 M300 -66 L 297 -48 L 301 -30 L 298 -10 L 302 10 M340 -62 L 337 -40 L 341 -22 M186 44 L 183 66 L 187 84 L 184 110 L 188 132 L 185 160 M232 40 L 235 62 L 231 88 L 234 112 L 230 140 L 233 164 M290 40 L 287 60 L 291 86 L 288 112 L 292 150 M340 42 L 343 66 L 339 92 L 342 124 L 338 152 M368 46 L 365 70 L 369 96 L 366 126 M160 108 L 157 128 L 161 150 L 158 172 M262 -98 L 260 -84 L 263 -72 M286 -100 L 288 -84 M474 54 L 471 76 L 475 98 L 472 124 M510 -70 L 507 -50 L 511 -30 L 508 -6 L 512 20 L 509 50 L 513 80 L 510 120 M540 -34 L 543 -10 L 539 16 L 542 44 L 538 80 L 541 130 M568 30 L 565 56 L 569 84 L 566 120 M590 100 L 587 124 L 591 142 M496 -50 L 499 -30 L 495 -10"
+          {...stroke}
+          strokeWidth="3"
+          className="text-ink/45"
+        />
+        {/* Ledges, where one step of the rock ends and the next begins, in short broken lengths. */}
+        <path d="M173 42 L 196 40 M214 38 L 250 36 M270 37 L 300 35 M322 36 L 356 34 M151 108 L 166 102 M463 52 L 477 50 M556 24 L 544 26 M582 94 L 570 96 M530 -46 L 520 -44" {...stroke} strokeWidth="4" className="text-ink/60" />
+        {/* The beds the rock is laid down in show here and there, not right across. */}
+        <path d="M178 70 L 226 68 M246 74 L 280 72 M300 66 L 370 64 M160 128 L 200 126 M214 120 L 256 118 M272 124 L 330 120 M346 116 L 378 115 M196 150 L 240 147 M300 146 L 336 144 M244 -82 L 270 -84 M282 -80 L 298 -82 M464 100 L 500 98 M516 104 L 560 102 M476 70 L 504 68 M546 66 L 574 68 M486 14 L 506 12 M518 16 L 550 14 M462 126 L 490 124 M548 124 L 594 126" {...stroke} strokeWidth="3" className="text-redrock-deep" />
+        <path d="M200 -34 L 226 -36 M246 -30 L 290 -33 M312 -36 L 346 -34 M198 -8 L 240 -10 M494 -48 L 506 -50 M516 -52 L 528 -50" {...stroke} strokeWidth="3" className="text-ink/20" />
+        {/* The faces in shade are scribbled over, and the rock is chipped and pitted all over. */}
+        <path d="M352 -40 L 344 -28 M354 -10 L 344 4 M362 46 L 352 60 M372 60 L 358 80 M378 84 L 362 106 M380 112 L 364 134 M382 134 L 370 150 M548 -30 L 540 -18 M552 -6 L 542 8 M566 34 L 556 48 M574 48 L 560 68 M578 72 L 564 92 M592 104 L 578 124 M596 124 L 584 142" {...stroke} strokeWidth="3" className="text-ink/30" />
+        <path d="M222 92 l 4 3 M250 54 l 3 4 M312 96 l 4 2 M206 -20 l 3 3 M318 -14 l 4 2 M490 40 l 3 3 M526 90 l 4 2 M560 110 l 3 3 M176 144 l 4 2 M276 -50 l 3 2 M326 80 l 3 4 M204 136 l 4 1 M500 -40 l 3 2 M472 110 l 4 2" {...stroke} strokeWidth="3.5" className="text-ink/45" />
 
         {/* The skirts: their edges, running out level with the ground. */}
-        <path d={`${TEMPLE.skirt} ${PEAK.skirt}`} {...stroke} strokeWidth="4" className="text-ink/50" />
+        <path d={[...TEMPLE.skirt, ...PEAK.skirt].join(' ')} {...stroke} strokeWidth="4" className="text-ink/50" />
         {/* Gullies, steep under the wall and fanning out as they come down. */}
         <path
           d="M178 182 C 174 198, 164 214, 146 228 M216 176 C 214 194, 206 212, 192 228 M258 170 C 258 190, 254 208, 247 224 M300 166 C 302 184, 304 202, 308 216 M340 162 C 344 180, 352 194, 364 206 M372 158 C 378 170, 390 181, 406 187 M476 152 C 472 166, 462 178, 446 185 M508 158 C 508 174, 506 188, 501 200 M544 158 C 548 174, 555 187, 564 198 M580 156 C 588 172, 602 186, 626 196"
@@ -467,7 +512,7 @@ function Towers() {
         {/* Part of the way down, a harder band stands out as a broken ledge. */}
         <path d="M152 204 L 190 200 M206 200 L 240 196 M268 194 L 296 191 M318 190 L 352 185 M454 174 L 470 176 M488 178 L 500 178 M518 178 L 548 178 M572 180 L 600 181" {...stroke} strokeWidth="3.5" className="text-ink/40" />
         {/* Scrub on the skirts, and a few trees on top of the temple. */}
-        <path d="M196 186 q 5 -10 10 0 M236 206 q 5 -10 10 0 M280 180 q 5 -10 10 0 M322 204 q 5 -10 10 0 M384 174 q 4 -8 8 0 M458 162 q 4 -8 8 0 M522 168 q 5 -10 10 0 M586 170 q 5 -10 10 0 M250 -102 q 4 -9 8 0 M266 -103 q 4 -9 8 0 M284 -103 q 4 -9 8 0" {...stroke} strokeWidth="4" className="text-moss" />
+        <path d="M196 186 q 5 -10 10 0 M236 206 q 5 -10 10 0 M280 180 q 5 -10 10 0 M322 204 q 5 -10 10 0 M384 174 q 4 -8 8 0 M458 162 q 4 -8 8 0 M522 168 q 5 -10 10 0 M586 170 q 5 -10 10 0 M248 -99 q 4 -9 8 0 M266 -104 q 4 -9 8 0 M284 -103 q 4 -9 8 0" {...stroke} strokeWidth="4" className="text-moss" />
         {/* Stones that have come down, thickest at the bottom of the slope and thinning out across the ground. */}
         <path d="M160 236 q 6 -9 12 0 Z M176 240 q 4 -6 8 0 Z M262 228 q 6 -9 12 0 Z M338 214 q 5 -8 10 0 Z M350 220 q 4 -6 8 0 Z M478 196 q 5 -8 10 0 Z M536 206 q 6 -9 12 0 Z M604 204 q 5 -8 10 0 Z M220 252 q 4 -6 8 0 Z M306 240 q 4 -6 8 0 Z M560 222 q 4 -6 8 0 Z" {...stroke} fill={undefined} strokeWidth="3" className="fill-paper-deep text-ink/55" />
       </g>
@@ -476,6 +521,7 @@ function Towers() {
 }
 
 // On a narrow page there is only room for the shelf, so a tower stands at each edge of it, half off the page.
+type Rock = { outline: string; wall: string; blush: string; pale: string; shade?: string }
 const LEFT: Rock = {
   outline: 'M0 -120 L 44 -124 L 48 -60 L 52 20 L 72 26 L 76 110 L 80 170 C 86 182, 92 190, 100 196',
   wall: 'M0 20 L 52 20 L 72 26 L 76 110 L 80 170 C 60 180, 40 168, 20 176 L 0 178 Z',
