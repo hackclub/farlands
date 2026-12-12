@@ -129,7 +129,7 @@ export default function Index() {
           />
 
           <div className="relative flex flex-col items-center px-5 pt-[4svh] md:items-start md:px-[1.5vw] md:pt-[1vw]">
-            <h1 className="bob w-full max-w-md md:w-[37vw] md:max-w-none">
+            <h1 className="bob w-full max-w-sm md:w-[32vw] md:max-w-none">
               <img src={logo} alt="Farlands, a Hack Club program" className="w-full" />
             </h1>
 
