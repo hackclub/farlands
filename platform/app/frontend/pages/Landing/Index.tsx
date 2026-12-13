@@ -33,6 +33,7 @@ import Journey from '@/components/landing/Journey'
 import Photo from '@/components/landing/Photo'
 import Route, { Trace, Waypoint } from '@/components/landing/Route'
 import SignupCard from '@/components/landing/SignupCard'
+import SignupForm from '@/components/landing/SignupForm'
 import Video from '@/components/landing/Video'
 import { about, photos } from '@/lib/landing'
 
@@ -278,14 +279,9 @@ export default function Index() {
             </div>
             <Backpack className="absolute top-24 left-[12%] hidden w-20 rotate-12 text-ember lg:block" />
             <BlockTitle className="text-7xl sm:text-9xl">Start walking</BlockTitle>
-            <div className="relative mx-auto mt-10 w-fit">
-              <a
-                href="#top"
-                className="marker inline-block -rotate-2 bg-ember px-6 pt-2 pb-1.5 font-block text-3xl font-black tracking-wide text-white uppercase shadow-[1px_1px_0_var(--color-flag),2px_2px_0_var(--color-flag),3px_3px_0_var(--color-flag),4px_4px_0_var(--color-flag),5px_5px_0_var(--color-flag),6px_6px_0_var(--color-flag)] transition-transform hover:rotate-1 active:translate-1 active:shadow-none"
-              >
-                Sign up
-              </a>
-              <Sparkle className="absolute -top-8 -right-12 size-12 rotate-45 text-river" />
+            <div className="relative mx-auto mt-12 max-w-lg text-left text-base sm:text-[1.25rem]">
+              <SignupForm id="signup-email-end" />
+              <Sparkle className="absolute -top-10 -right-14 hidden size-12 rotate-45 text-river sm:block" />
             </div>
           </section>
 
