@@ -128,14 +128,16 @@ export default function Index() {
             className="absolute inset-0 size-full object-cover object-[57%_50%] md:object-center"
           />
 
-          <div className="relative flex flex-col items-center px-5 pt-[4svh] md:items-start md:px-[1.5vw] md:pt-[2.6vw]">
-            {/* Capped by the window's height too, so on a short wide window the card still clears the torn edge. */}
-            <h1 className="w-full max-w-sm md:w-[min(32vw,50svh)] md:max-w-none">
+          {/* The logo is the centrepiece and the card sits under it. On wide screens the two share the
+              height above the torn edge (about 3vw of it at the bottom), with even space around them. */}
+          <div className="relative flex flex-col items-center px-5 pt-[4svh] md:h-[calc(100%-3vw)] md:items-start md:justify-evenly md:px-[1.5vw] md:pt-0">
+            <h1 className="w-full max-w-md md:w-[34vw] md:max-w-none">
               <img src={logo} alt="Farlands, a Hack Club program" className="w-full" />
             </h1>
 
-            {/* Clear of the logo, tape and all: the tape on the card's top reaches up about 1.8vw. */}
-            <div className="mt-10 w-full max-w-md md:mt-[2.8vw] md:ml-[2vw] md:w-[min(33rem,35vw)] md:max-w-none">
+            {/* On wide screens the card scales with the page (it's sized in em, from this font size),
+                so it fits under the logo at any window size. The padding on top is room for its tape. */}
+            <div className="mt-10 w-full max-w-sm md:mt-0 md:ml-[2vw] md:w-[28em] md:max-w-none md:pt-[0.8em] md:text-[min(1rem,1vw)]">
               <SignupCard />
             </div>
           </div>
