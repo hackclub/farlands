@@ -133,7 +133,8 @@ export default function Index() {
               <img src={logo} alt="Farlands, a Hack Club program" className="w-full" />
             </h1>
 
-            <div className="mt-1 w-full max-w-md md:mt-[0.4vw] md:ml-[2vw] md:w-[min(33rem,35vw)] md:max-w-none">
+            {/* Clear of the logo, tape and all: the tape on the card's top reaches up about 1.8vw. */}
+            <div className="mt-10 w-full max-w-md md:mt-[3.4vw] md:ml-[2vw] md:w-[min(33rem,35vw)] md:max-w-none">
               <SignupCard />
             </div>
           </div>
@@ -144,6 +145,7 @@ export default function Index() {
         <div
           aria-hidden
           className="pointer-events-none absolute top-[max(100svh,56.25vw,46rem)] left-1/2 z-10 flex w-[max(100%,56rem)] -translate-x-1/2 -translate-y-[calc(100%-1px)] md:top-[max(100svh,56.25vw)]"
+          style={{ filter: 'url(#hard-edge)' }}
         >
           <img src={paperEdge} alt="" className="w-1/2 max-w-none" />
           <img src={paperEdge} alt="" className="w-1/2 max-w-none -scale-x-100" />

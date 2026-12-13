@@ -88,6 +88,14 @@ export default function CrayonDefs() {
           </feMerge>
         </filter>
 
+        {/* A hard edge where the art was feathered: the half-see-through fringe snaps to solid or
+            gone, keeping about a pixel of softening so the edge isn't jagged. */}
+        <filter id="hard-edge" colorInterpolationFilters="sRGB">
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="8" intercept="-3.5" />
+          </feComponentTransfer>
+        </filter>
+
         {/* Crayon that boils slowly, and the same slow wobble without the grain for the colour under it. */}
         <filter id="sketch" x="-10%" y="-10%" width="120%" height="120%">
           <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="warp">
