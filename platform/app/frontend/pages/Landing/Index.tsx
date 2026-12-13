@@ -128,13 +128,14 @@ export default function Index() {
             className="absolute inset-0 size-full object-cover object-[57%_50%] md:object-center"
           />
 
-          <div className="relative flex flex-col items-center px-5 pt-[4svh] md:items-start md:px-[1.5vw] md:pt-[1vw]">
-            <h1 className="w-full max-w-sm md:w-[32vw] md:max-w-none">
+          <div className="relative flex flex-col items-center px-5 pt-[4svh] md:items-start md:px-[1.5vw] md:pt-[2.6vw]">
+            {/* Capped by the window's height too, so on a short wide window the card still clears the torn edge. */}
+            <h1 className="w-full max-w-sm md:w-[min(32vw,50svh)] md:max-w-none">
               <img src={logo} alt="Farlands, a Hack Club program" className="w-full" />
             </h1>
 
             {/* Clear of the logo, tape and all: the tape on the card's top reaches up about 1.8vw. */}
-            <div className="mt-10 w-full max-w-md md:mt-[3.4vw] md:ml-[2vw] md:w-[min(33rem,35vw)] md:max-w-none">
+            <div className="mt-10 w-full max-w-md md:mt-[2.8vw] md:ml-[2vw] md:w-[min(33rem,35vw)] md:max-w-none">
               <SignupCard />
             </div>
           </div>
