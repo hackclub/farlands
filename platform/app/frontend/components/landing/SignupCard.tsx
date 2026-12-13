@@ -25,12 +25,15 @@ export default function SignupCard() {
         style={{ backgroundImage: `url(${paper})` }}
         className="bg-paper bg-[length:38em] px-[1.5em] pt-[1.75em] pb-[1.5em] [clip-path:polygon(0_3%,5%_0,31%_2%,62%_0,96%_1.5%,100%_6%,99%_48%,100%_95%,95%_100%,61%_98%,29%_100%,3%_98.5%,0_93%,1%_50%)] sm:px-[2em] sm:pt-[2.25em] sm:pb-[2em]"
       >
-        <p className="marker font-block text-[1.875em] leading-tight tracking-wide text-balance sm:text-[2em]">{hero.tagline}</p>
-        <div className="mt-[0.6em] hidden space-y-[0.4em] text-[1.25em] leading-snug text-ink/85 sm:block">
-          {hero.blurb.map((line) => (
-            <p key={line}>{line}</p>
+        <p className="marker font-block text-[1.875em] leading-tight tracking-wide text-balance sm:text-[2em] md:text-[1.5em] md:text-wrap">
+          {hero.tagline.map((line, i) => (
+            <span key={line} className="md:block md:whitespace-nowrap">
+              {i > 0 && ' '}
+              {line}
+            </span>
           ))}
-        </div>
+        </p>
+        <p className="mt-[0.6em] hidden text-[1.25em] leading-snug text-ink/85 sm:block">{hero.blurb}</p>
 
         <form onSubmit={submit} className="mt-[1.25em] flex items-end gap-[1em]">
           <div className="relative min-w-0 flex-1">

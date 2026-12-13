@@ -7,8 +7,9 @@ import sunset from '@/assets/landing/photos/sunset.webp'
 // Anything marked TODO is a draft or a gap for the Farlands team to fill.
 
 export const hero = {
-  tagline: "We're hiking up the Grand Canyon, and you're invited!",
-  blurb: ['Work on your own projects for 100 hours, then come hike the Grand Canyon with us.', 'A Hack Club program for teenagers.'],
+  // One line each on wide screens.
+  tagline: ["We're hiking up the Grand Canyon,", "and you're invited!"],
+  blurb: 'Work on your own projects for 100 hours, then come hike the Grand Canyon with us.',
 }
 
 // The launch video. `file` is a video file's address and plays in the page's own player;
