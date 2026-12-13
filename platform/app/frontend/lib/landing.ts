@@ -9,7 +9,7 @@ import sunset from '@/assets/landing/photos/sunset.webp'
 export const hero = {
   // One line each on wide screens.
   tagline: ["We're hiking up the Grand Canyon,", "and you're invited!"],
-  blurb: 'Work on your own projects for 100 hours, then come hike the Grand Canyon with us.',
+  blurb: 'Work on your own projects for 100 hours, then come hike the Grand Canyon with 30 other teenagers.',
 }
 
 // The launch video. `file` is a video file's address and plays in the page's own player;
