@@ -136,8 +136,9 @@ export default function Index() {
             </h1>
 
             {/* On wide screens the card scales with the page (it's sized in em, from this font size),
-                so it fits under the logo at any window size. The padding on top is room for its tape. */}
-            <div className="mt-10 w-full max-w-sm md:mt-0 md:ml-[2vw] md:w-[32em] md:max-w-none md:pt-[0.8em] md:text-[min(1rem,1vw)]">
+                as wide as the logo and lined up under it. The padding on top is room for its tape; the
+                margin below lifts it a little off the torn edge. */}
+            <div className="mt-10 w-full max-w-sm md:mt-0 md:mb-[1.5vw] md:w-[34em] md:max-w-none md:pt-[0.8em] md:text-[1vw]">
               <SignupCard />
             </div>
           </div>

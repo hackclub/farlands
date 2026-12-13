@@ -25,7 +25,7 @@ export default function SignupCard() {
         style={{ backgroundImage: `url(${paper})` }}
         className="bg-paper bg-[length:38em] px-[1.5em] pt-[1.75em] pb-[1.5em] [clip-path:polygon(0_3%,5%_0,31%_2%,62%_0,96%_1.5%,100%_6%,99%_48%,100%_95%,95%_100%,61%_98%,29%_100%,3%_98.5%,0_93%,1%_50%)] sm:px-[2em] sm:pt-[2.25em] sm:pb-[2em]"
       >
-        <p className="marker font-block text-[1.875em] leading-tight tracking-wide text-balance sm:text-[2em] md:text-[1.5em] md:text-wrap">
+        <p className="marker font-block text-[1.875em] leading-tight tracking-wide text-balance sm:text-[2em] md:text-[1.75em] md:text-wrap">
           {hero.tagline.map((line, i) => (
             <span key={line} className="md:block md:whitespace-nowrap">
               {i > 0 && ' '}

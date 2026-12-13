@@ -8,7 +8,7 @@ import sunset from '@/assets/landing/photos/sunset.webp'
 
 export const hero = {
   // One line each on wide screens.
-  tagline: ["We're hiking up the Grand Canyon,", "and you're invited!"],
+  tagline: ["We're hiking the Grand Canyon,", "and you're invited!"],
   blurb: 'Work on your own projects for 100 hours, then come hike the Grand Canyon with 30 other teenagers.',
 }
 
