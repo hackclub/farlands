@@ -129,7 +129,7 @@ export default function Index() {
           />
 
           <div className="relative flex flex-col items-center px-5 pt-[4svh] md:items-start md:px-[1.5vw] md:pt-[1vw]">
-            <h1 className="bob w-full max-w-sm md:w-[32vw] md:max-w-none">
+            <h1 className="w-full max-w-sm md:w-[32vw] md:max-w-none">
               <img src={logo} alt="Farlands, a Hack Club program" className="w-full" />
             </h1>
 
@@ -139,12 +139,15 @@ export default function Index() {
           </div>
         </section>
 
-        {/* Torn paper edge, sitting on the bottom of the hero. */}
-        <img
-          src={paperEdge}
-          alt=""
-          className="pointer-events-none absolute top-[max(100svh,56.25vw,46rem)] left-1/2 z-10 w-[max(100%,56rem)] max-w-none -translate-x-1/2 -translate-y-[calc(100%-1px)] md:top-[max(100svh,56.25vw)]"
-        />
+        {/* Torn paper edge, sitting on the bottom of the hero: two lengths of it end to end, the
+            second mirrored so the tear runs on through the join without a step. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute top-[max(100svh,56.25vw,46rem)] left-1/2 z-10 flex w-[max(100%,56rem)] -translate-x-1/2 -translate-y-[calc(100%-1px)] md:top-[max(100svh,56.25vw)]"
+        >
+          <img src={paperEdge} alt="" className="w-1/2 max-w-none" />
+          <img src={paperEdge} alt="" className="w-1/2 max-w-none -scale-x-100" />
+        </div>
 
         <div className="relative isolate bg-[length:clamp(30rem,50vw,64rem)]" style={{ backgroundImage: `url(${paper})` }}>
           <Route className="text-ink/55" />

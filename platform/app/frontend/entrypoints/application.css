@@ -84,22 +84,7 @@ body {
   filter: url(#sketch-fill);
 }
 
-@keyframes bob {
-  50% {
-    translate: 0 -0.5rem;
-    rotate: -0.6deg;
-  }
-}
-
-.bob {
-  animation: bob 5s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .bob {
-    animation: none;
-  }
-
   html {
     scroll-behavior: auto;
   }
