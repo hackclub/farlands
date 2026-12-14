@@ -44,7 +44,7 @@ jobs:
           working-directory: platform
 
       - name: Prepare RuboCop cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         env:
           DEPENDENCIES_HASH: ${{ hashFiles('platform/.ruby-version', '**/.rubocop.yml', '**/.rubocop_todo.yml', 'platform/Gemfile.lock') }}
         with:
